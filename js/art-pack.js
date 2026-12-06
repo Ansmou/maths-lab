@@ -175,4 +175,22 @@ ART.props.sandcastle='<path d="M10 92 H90 V50 H80 V38 H70 V50 H60 V38 H50 V28 H4
 ART.props.spinner='<circle cx="50" cy="52" r="40" fill="#fff6dc" stroke="#3b2a1d" stroke-width="4"/><path d="M50 52 L50 12 A40 40 0 0 1 90 52Z" fill="#e2574c"/><path d="M50 52 L90 52 A40 40 0 0 1 50 92Z" fill="#f2b134"/><path d="M50 52 L50 92 A40 40 0 0 1 10 52Z" fill="#3f87c9"/><path d="M50 52 L10 52 A40 40 0 0 1 50 12Z" fill="#5fa84f"/><path d="M50 52 L70 30" stroke="#3b2a1d" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="52" r="6" fill="#3b2a1d"/>';
 ART.props.balloon='<path d="M50 6 Q86 8 84 40 Q82 62 50 76 Q18 62 16 40 Q14 8 50 6Z" fill="#e2574c"/><path d="M34 14 Q24 24 26 40" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/><path d="M42 76 L46 86 M58 76 L54 86" stroke="#6b4a2a" stroke-width="2.5"/><rect x="42" y="86" width="16" height="10" rx="2" fill="#a96a2a"/>';
 ART.props.bun='<ellipse cx="50" cy="66" rx="40" ry="24" fill="#d99a52"/><path d="M14 60 Q16 28 50 26 Q84 28 86 60 Q50 46 14 60Z" fill="#e8b46a"/><path d="M30 54 Q50 36 70 54 M38 46 Q50 38 62 46" fill="none" stroke="#a96a2a" stroke-width="4" stroke-linecap="round"/><g fill="#fff6dc"><circle cx="34" cy="66" r="2.6"/><circle cx="52" cy="72" r="2.6"/><circle cx="68" cy="64" r="2.6"/></g>';
+/* ---------- World 1 gadgets (hang on the gadget wall) ---------- */
+(function(){
+  var i,r,c,h;
+  h='<rect x="2" y="50" width="10" height="12" rx="3" fill="#8a5a34"/><rect x="88" y="50" width="10" height="12" rx="3" fill="#8a5a34"/><rect x="6" y="28" width="88" height="56" rx="8" fill="#a9763f"/><rect x="10" y="32" width="80" height="48" rx="5" fill="#c99a62"/>';
+  for(r=0;r<2;r++)for(c=0;c<5;c++)h+='<circle cx="'+(21+c*15.5)+'" cy="'+(46+r*22)+'" r="7" fill="#fff6dc" stroke="#8a5a34" stroke-width="2"/><circle cx="'+(21+c*15.5)+'" cy="'+(47+r*22)+'" r="3.2" fill="'+(c%2?'#9aa5ad':'#b8a58a')+'"/>';
+  ART.props['ten-cup-tray']=h;
+  h='<rect x="6" y="24" width="88" height="62" rx="8" fill="#a9763f"/><rect x="10" y="28" width="80" height="54" rx="5" fill="#c99a62"/>';
+  for(r=0;r<3;r++)for(c=0;c<4;c++)h+='<rect x="'+(17+c*17)+'" y="'+(33+r*16)+'" width="15" height="14" rx="2" fill="'+((r+c)%2?'#3f87c9':'#5fa84f')+'" stroke="#fff" stroke-width="1.5"/>';
+  ART.props['tile-tray']=h+'<rect x="78" y="68" width="10" height="10" rx="2" fill="#e2574c" transform="rotate(14 83 73)"/>';
+  h='';
+  for(r=0;r<3;r++)for(c=0;c<3;c++)h+='<rect x="'+(6+c*12)+'" y="'+(46+r*12)+'" width="11" height="11" rx="1.5" fill="#f2b134" stroke="#c98a22" stroke-width="1.4"/>';
+  ART.props['square-cube-blocks']=h+'<path d="M72 28 L94 38 L72 48 L50 38Z" fill="#8fd0f5"/><path d="M50 38 L72 48 L72 82 L50 72Z" fill="#3f87c9"/><path d="M94 38 L72 48 L72 82 L94 72Z" fill="#2e6ea8"/><path d="M50 38 L72 48 L94 38 M72 48 V82" fill="none" stroke="#fff" stroke-width="1.6" opacity=".6"/>';
+  ART.props['twin-flash-timer']='<rect x="12" y="22" width="76" height="68" rx="10" fill="#6b7480"/><rect x="18" y="28" width="64" height="56" rx="7" fill="#4a5360"/><circle cx="34" cy="46" r="11" fill="#ffd27a"/><circle cx="66" cy="46" r="11" fill="#e2574c"/><circle cx="34" cy="46" r="18" fill="#ffd27a" opacity=".2"/><circle cx="66" cy="46" r="18" fill="#e2574c" opacity=".2"/><circle cx="50" cy="72" r="10" fill="#fff6dc"/><path d="M50 72 L50 65 M50 72 L56 75" stroke="#3b2a1d" stroke-width="2.4" stroke-linecap="round"/><rect x="38" y="10" width="24" height="14" rx="4" fill="#c9962a"/>';
+  h='<rect x="42" y="6" width="16" height="88" rx="5" fill="#7a5a3a"/><rect x="26" y="52" width="48" height="42" fill="#3f8fc9" opacity=".55"/><path d="M26 52 q6 -5 12 0 t12 0 t12 0 t12 0" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/><rect x="42" y="36" width="16" height="7" fill="#e2574c"/>';
+  for(i=0;i<6;i++)h+='<path d="M36 '+(14+i*14)+' H42" stroke="#3b2a1d" stroke-width="2.4"/>';
+  ART.props['tide-pole']=h+'<path d="M62 40 H76" stroke="#e2574c" stroke-width="2.4"/><text x="80" y="44" font-size="14" font-weight="700" fill="#3b2a1d" font-family="Quicksand,sans-serif">0</text>';
+  ART.props['brass-bracket-key']='<path d="M24 26 Q6 50 24 74" fill="none" stroke="#c9962a" stroke-width="9" stroke-linecap="round"/><path d="M48 26 Q66 50 48 74" fill="none" stroke="#c9962a" stroke-width="9" stroke-linecap="round"/><rect x="48" y="45" width="46" height="9" rx="3" fill="#c9962a"/><rect x="76" y="54" width="8" height="12" rx="2" fill="#c9962a"/><rect x="87" y="54" width="7" height="16" rx="2" fill="#c9962a"/><circle cx="36" cy="50" r="3" fill="#a67b1c"/>';
+})();
 })();
