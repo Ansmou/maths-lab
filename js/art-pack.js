@@ -101,28 +101,28 @@ function windowArt(world,sky){
 /* ---------- the workshop (home): the round room at the foot of the lighthouse ---------- */
 ART.scenes.workshop=function(o){
   var jars='',cols=['#9aa5ad','#c9b79a','#8f7f6a','#b8c4cc','#a8896a'],i;
-  for(i=0;i<5;i++){var jx=236+i*58;
+  for(i=0;i<2;i++){var jx=480+i*44;
     jars+='<rect x="'+jx+'" y="62" width="34" height="42" rx="7" fill="#d8eef2" opacity=".75" stroke="#7aa6b0" stroke-width="2"/><rect x="'+(jx+4)+'" y="56" width="26" height="8" rx="3" fill="#a9763f"/>'
       +'<g fill="'+cols[i]+'"><circle cx="'+(jx+10)+'" cy="96" r="6"/><circle cx="'+(jx+22)+'" cy="96" r="6"/><circle cx="'+(jx+16)+'" cy="86" r="6"/><circle cx="'+(jx+26)+'" cy="85" r="5"/><circle cx="'+(jx+8)+'" cy="85" r="5"/></g>';}
   return '<rect width="800" height="340" fill="#c99a6b"/>'
     +'<g stroke="#b8885a" stroke-width="2" opacity=".7"><path d="M120 0 V266 M240 0 V266 M360 0 V266 M480 0 V266 M600 0 V266 M720 0 V266"/></g>'
     +'<rect x="0" y="0" width="70" height="266" fill="#3b2a1d" opacity=".14"/><rect x="730" y="0" width="70" height="266" fill="#3b2a1d" opacity=".14"/>'
     +'<rect x="0" y="34" width="800" height="12" fill="#8a5a34"/><rect x="0" y="108" width="800" height="8" fill="#8a5a34" opacity=".0"/>'
-    +'<rect x="224" y="104" width="300" height="9" rx="3" fill="#8a5a34"/>'+jars
-    +'<rect x="36" y="76" width="176" height="114" rx="7" fill="#3c5a4a" stroke="#8a5a34" stroke-width="9"/>'
+    +'<rect x="470" y="104" width="100" height="9" rx="3" fill="#8a5a34"/>'+jars
+    +'<g transform="translate(209 23) scale(.75)"><rect x="36" y="76" width="160" height="114" rx="7" fill="#3c5a4a" stroke="#8a5a34" stroke-width="9"/>'
     +'<g fill="#f3f1e6" font-family="Quicksand,sans-serif" font-weight="700"><text x="54" y="106" font-size="22">1 2 3 4 5</text><text x="54" y="134" font-size="22">6 × 7 = 42</text></g>'
-    +'<path d="M150 178 L158 156 L166 178Z M152 178 H164" fill="none" stroke="#f3f1e6" stroke-width="2.4" stroke-linejoin="round"/><path d="M158 156 V150 M150 152 L144 150 M166 152 L172 150" stroke="#f3f1e6" stroke-width="2.4" stroke-linecap="round"/>'
-    +windowArt(o.world,o.sky)
-    +'<rect x="706" y="146" width="84" height="104" rx="6" fill="#b98a5c" stroke="#8a5a34" stroke-width="5"/><g fill="#6b4426"><circle cx="724" cy="166" r="3"/><circle cx="752" cy="166" r="3"/><circle cx="778" cy="166" r="3"/><circle cx="724" cy="200" r="3"/><circle cx="752" cy="200" r="3"/><circle cx="778" cy="200" r="3"/></g>'
-    +'<rect x="14" y="228" width="210" height="14" rx="4" fill="#8a5a34"/><rect x="26" y="242" width="10" height="26" fill="#6b4426"/><rect x="202" y="242" width="10" height="26" fill="#6b4426"/>'
-    +'<g fill="#a8b2ba"><circle cx="60" cy="220" r="8"/><circle cx="76" cy="222" r="6"/><circle cx="48" cy="223" r="5"/></g>'
+    +'<path d="M150 178 L158 156 L166 178Z M152 178 H164" fill="none" stroke="#f3f1e6" stroke-width="2.4" stroke-linejoin="round"/><path d="M158 156 V150 M150 152 L144 150 M166 152 L172 150" stroke="#f3f1e6" stroke-width="2.4" stroke-linecap="round"/></g>'
+    +'<g transform="translate(-230 -12)">'+windowArt(o.world,o.sky)+'</g>'
+    +'<g transform="translate(-116 0)"><rect x="706" y="146" width="84" height="104" rx="6" fill="#b98a5c" stroke="#8a5a34" stroke-width="5"/><g fill="#6b4426"><circle cx="724" cy="166" r="3"/><circle cx="752" cy="166" r="3"/><circle cx="778" cy="166" r="3"/><circle cx="724" cy="200" r="3"/><circle cx="752" cy="200" r="3"/><circle cx="778" cy="200" r="3"/></g></g>'
+    +'<g transform="translate(98 0)"><rect x="14" y="228" width="120" height="14" rx="4" fill="#8a5a34"/><rect x="26" y="242" width="10" height="26" fill="#6b4426"/><rect x="112" y="242" width="10" height="26" fill="#6b4426"/>'
+    +'<g fill="#a8b2ba"><circle cx="60" cy="220" r="8"/><circle cx="76" cy="222" r="6"/><circle cx="48" cy="223" r="5"/></g></g>'
     +'<rect x="0" y="266" width="800" height="74" fill="#9a6b43"/><g stroke="#85592f" stroke-width="2"><path d="M0 290 H800 M0 316 H800"/><path d="M90 266 v24 M250 266 v24 M410 266 v24 M570 266 v24 M730 266 v24 M170 290 v26 M330 290 v26 M490 290 v26 M650 290 v26 M60 316 v24 M260 316 v24 M460 316 v24 M660 316 v24"/></g>'
-    +'<g><path d="M760 252 L746 296 M760 252 L774 296 M760 252 L760 298" stroke="#6b4426" stroke-width="4" stroke-linecap="round"/><g transform="rotate(-24 760 246)"><rect x="728" y="236" width="52" height="14" rx="4" fill="#c9962a"/><rect x="772" y="233" width="14" height="20" rx="4" fill="#a67b1c"/></g></g>'
+    +'<g transform="translate(-130 0)"><path d="M760 252 L746 296 M760 252 L774 296 M760 252 L760 298" stroke="#6b4426" stroke-width="4" stroke-linecap="round"/><g transform="rotate(-24 760 246)"><rect x="728" y="236" width="52" height="14" rx="4" fill="#c9962a"/><rect x="772" y="233" width="14" height="20" rx="4" fill="#a67b1c"/></g></g>'
     +(o.inner||'');
 };
 
 /* ---------- the quay: harbour wall, the lighthouse door with its lock panel, the tide pole ---------- */
-ART.scenes.quay=function(o){
+function quayScene(o,lit){
   var s=o.sky||((!o.world||o.world==='number')?'dusk':'day'),stormy=(!o.world||o.world==='number');
   var g=s==='night'?'<stop offset="0" stop-color="#070b24"/><stop offset="1" stop-color="#2b3a6e"/>'
        :(s==='dusk'?'<stop offset="0" stop-color="#4a4f86"/><stop offset=".6" stop-color="#d9876a"/><stop offset="1" stop-color="#ffc27a"/>'
@@ -132,27 +132,29 @@ ART.scenes.quay=function(o){
     +(s==='night'?stars(STARS):(s==='dusk'?'<circle cx="560" cy="190" r="26" fill="#ffd27a" opacity=".8"/>':'<circle cx="640" cy="60" r="26" fill="#fff3b0"/>'))
     +'<g fill="#fff" opacity="'+(s==='night'?.12:.5)+'"><ellipse cx="260" cy="60" rx="52" ry="14"/><ellipse cx="300" cy="50" rx="30" ry="11"/><ellipse cx="520" cy="86" rx="46" ry="12"/></g>'
     +'<rect y="170" width="800" height="80" fill="'+sea+'"/><g stroke="#fff" stroke-width="2" opacity=".25" fill="none"><path d="M200 190 q20 -6 40 0 t40 0"/><path d="M420 204 q20 -6 40 0 t40 0"/><path d="M620 188 q20 -6 40 0 t40 0"/></g>'
-    +'<g><path d="M508 226 Q516 244 540 244 L596 244 Q612 244 618 226Z" fill="#2a4d8f"/><rect x="540" y="206" width="36" height="22" rx="4" fill="#f4f1e8"/><rect x="546" y="212" width="8" height="8" fill="#2b3a6e"/><rect x="560" y="212" width="8" height="8" fill="#2b3a6e"/><rect x="574" y="190" width="4" height="18" fill="#6b7480"/><circle cx="576" cy="188" r="4" fill="#ffd27a"/></g>'
-    +'<rect y="236" width="800" height="30" fill="#8f8a84"/><g stroke="#76716b" stroke-width="2"><path d="M0 250 H800"/><path d="M60 236 v14 M150 236 v14 M240 236 v14 M330 236 v14 M420 236 v14 M510 236 v14 M600 236 v14 M690 236 v14 M105 250 v16 M195 250 v16 M285 250 v16 M375 250 v16 M465 250 v16 M555 250 v16 M645 250 v16 M735 250 v16"/></g><rect y="232" width="800" height="7" fill="#a39e97"/>'
+    +(lit?'<g transform="translate(46 34) scale(.7)">':'<g transform="translate(225 89) scale(.4)">')+'<path d="M508 226 Q516 244 540 244 L596 244 Q612 244 618 226Z" fill="#2a4d8f"/><rect x="540" y="206" width="36" height="22" rx="4" fill="#f4f1e8"/><rect x="546" y="212" width="8" height="8" fill="#2b3a6e"/><rect x="560" y="212" width="8" height="8" fill="#2b3a6e"/><rect x="574" y="190" width="4" height="18" fill="#6b7480"/><circle cx="576" cy="188" r="4" fill="#ffd27a"/><circle cx="576" cy="188" r="16" fill="#ffd27a" opacity=".25"/></g>'
+    +(lit?'<path d="M275 22 L800 70 L800 200Z" fill="#fff3b0" opacity=".28"/><circle cx="255" cy="22" r="46" fill="#ffe27a" opacity=".45"/>':'')+'<rect y="236" width="800" height="30" fill="#8f8a84"/><g stroke="#76716b" stroke-width="2"><path d="M0 250 H800"/><path d="M60 236 v14 M150 236 v14 M240 236 v14 M330 236 v14 M420 236 v14 M510 236 v14 M600 236 v14 M690 236 v14 M105 250 v16 M195 250 v16 M285 250 v16 M375 250 v16 M465 250 v16 M555 250 v16 M645 250 v16 M735 250 v16"/></g><rect y="232" width="800" height="7" fill="#a39e97"/>'
     +'<rect y="266" width="800" height="74" fill="#6f6a66"/><g stroke="#5c5753" stroke-width="2" fill="none"><path d="M0 290 H800 M0 316 H800"/><path d="M70 266 v24 M200 266 v24 M340 266 v24 M480 266 v24 M620 266 v24 M760 266 v24 M130 290 v26 M270 290 v26 M410 290 v26 M550 290 v26 M690 290 v26"/></g>'
-    +'<g><path d="M30 266 L46 40 H94 L110 266Z" fill="#f2efe6"/><path d="M34 226 L38 184 H102 L106 226Z M41 150 L44 112 H96 L99 150Z M47 84 L49 60 H91 L93 84Z" fill="#d94b3d"/><rect x="36" y="32" width="68" height="10" rx="3" fill="#3b3f4a"/><rect x="50" y="10" width="40" height="24" rx="3" fill="#2b2f4a" stroke="#c9962a" stroke-width="3"/><path d="M46 12 L70 -4 L94 12Z" fill="#3b3f4a"/><rect x="56" y="214" width="28" height="52" rx="14" fill="#6b4426"/><rect x="88" y="218" width="22" height="30" rx="3" fill="#c9962a"/><g fill="#3b2a1d"><circle cx="94" cy="226" r="3"/><circle cx="104" cy="226" r="3"/><circle cx="94" cy="234" r="3"/><circle cx="104" cy="234" r="3"/><circle cx="94" cy="242" r="3"/><circle cx="104" cy="242" r="3"/></g></g>'
-    +'<g><rect x="144" y="130" width="6" height="136" fill="#3b3f4a"/><rect x="138" y="122" width="18" height="12" rx="3" fill="#ffd27a"/><circle cx="147" cy="128" r="22" fill="#ffd27a" opacity=".22"/><rect x="646" y="130" width="6" height="136" fill="#3b3f4a"/><rect x="640" y="122" width="18" height="12" rx="3" fill="#ffd27a"/><circle cx="649" cy="128" r="22" fill="#ffd27a" opacity=".22"/></g>'
-    +'<g><rect x="702" y="44" width="14" height="222" rx="4" fill="#7a5a3a"/><rect x="702" y="146" width="14" height="8" fill="#e2574c"/>';
+    +'<g transform="translate(185 0)"><path d="M30 266 L46 40 H94 L110 266Z" fill="#f2efe6"/><path d="M34 226 L38 184 H102 L106 226Z M41 150 L44 112 H96 L99 150Z M47 84 L49 60 H91 L93 84Z" fill="#d94b3d"/><rect x="36" y="32" width="68" height="10" rx="3" fill="#3b3f4a"/><rect x="50" y="10" width="40" height="24" rx="3" fill="'+(lit?'#fff3b0':'#2b2f4a')+'" stroke="#c9962a" stroke-width="3"/><path d="M46 12 L70 -4 L94 12Z" fill="#3b3f4a"/><rect x="56" y="214" width="28" height="52" rx="14" fill="#6b4426"/><rect x="88" y="218" width="22" height="30" rx="3" fill="#c9962a"/><g fill="#3b2a1d"><circle cx="94" cy="226" r="3"/><circle cx="104" cy="226" r="3"/><circle cx="94" cy="234" r="3"/><circle cx="104" cy="234" r="3"/><circle cx="94" cy="242" r="3"/><circle cx="104" cy="242" r="3"/></g></g>'
+    +'<g><rect x="124" y="130" width="6" height="136" fill="#3b3f4a"/><rect x="118" y="122" width="18" height="12" rx="3" fill="#ffd27a"/><circle cx="127" cy="128" r="22" fill="#ffd27a" opacity=".22"/><rect x="646" y="130" width="6" height="136" fill="#3b3f4a"/><rect x="640" y="122" width="18" height="12" rx="3" fill="#ffd27a"/><circle cx="649" cy="128" r="22" fill="#ffd27a" opacity=".22"/></g>'
+    +'<g transform="translate(-154 0)"><rect x="702" y="44" width="14" height="222" rx="4" fill="#7a5a3a"/><rect x="702" y="146" width="14" height="8" fill="#e2574c"/>';
   for(i=-5;i<=5;i++){y=150-i*18;h+='<path d="M696 '+y+' H702" stroke="#3b2a1d" stroke-width="2"/>';}
-  h+='<g fill="#f6efe0" font-family="Quicksand,sans-serif" font-weight="700" font-size="11"><text x="722" y="54">5</text><text x="722" y="154">0</text><text x="722" y="238">-5</text></g></g>'
+  h+='<g fill="#f6efe0" font-family="Quicksand,sans-serif" font-weight="700" font-size="11" text-anchor="end"><text x="690" y="54">5</text><text x="690" y="154">0</text><text x="690" y="238">-5</text></g></g>'
     +(stormy?'<g fill="#7aa9d4" opacity=".4"><ellipse cx="300" cy="300" rx="38" ry="5"/><ellipse cx="520" cy="322" rx="46" ry="5"/><ellipse cx="170" cy="318" rx="30" ry="4"/></g>'+rain(34,5):'')
     +(o.inner||'');
   return h;
-};
+}
+ART.scenes.quay=function(o){return quayScene(o,false);};
+ART.scenes.quaylit=function(o){return quayScene(o,true);};
 
 /* ---------- the lamp room at the top of the lighthouse (lit = the lamp is on) ---------- */
 function lampRoom(o,lit){
   var h='<rect width="800" height="340" fill="#2a2f4d"/><g stroke="#232744" stroke-width="2"><path d="M0 60 H800 M0 140 H800 M0 220 H800"/><path d="M90 0 V266 M270 0 V266 M450 0 V266 M630 0 V266 M170 60 V140 M360 140 V220 M540 60 V140 M720 140 V220"/></g>'
     +'<rect x="0" y="0" width="70" height="266" fill="#000" opacity=".2"/><rect x="730" y="0" width="70" height="266" fill="#000" opacity=".2"/>';
-  [[96,96],[704,96]].forEach(function(p){h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="40" fill="#c9962a"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="33" fill="#0e1330"/>'+stars([[p[0]-14,p[1]-12],[p[0]+10,p[1]-18],[p[0]+16,p[1]+6],[p[0]-8,p[1]+16]])+'<path d="M'+(p[0]-33)+' '+(p[1]+14)+' H'+(p[0]+33)+'" stroke="#1d2a5e" stroke-width="12"/>';});
-  h+='<g><rect x="16" y="168" width="110" height="82" rx="6" fill="#5a3a22" stroke="#c9962a" stroke-width="4"/>';
-  for(var i=0;i<6;i++){var cx=44+(i%3)*34,cy=192+Math.floor(i/3)*38;h+='<circle cx="'+cx+'" cy="'+cy+'" r="11" fill="'+(lit||i<5?'#ffd27a':'#3b2a1d')+'" stroke="#c9962a" stroke-width="3"/>';}
-  h+='</g>'+gear(690,206,34,'#c9962a')+gear(742,168,22,'#b88620')
+  [[160,96],[640,96]].forEach(function(p){h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="40" fill="#c9962a"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="33" fill="#0e1330"/>'+stars([[p[0]-14,p[1]-12],[p[0]+10,p[1]-18],[p[0]+16,p[1]+6],[p[0]-8,p[1]+16]])+'<path d="M'+(p[0]-33)+' '+(p[1]+14)+' H'+(p[0]+33)+'" stroke="#1d2a5e" stroke-width="12"/>';});
+  h+='<g><rect x="234" y="64" width="96" height="82" rx="6" fill="#5a3a22" stroke="#c9962a" stroke-width="4"/>';
+  for(var i=0;i<6;i++){var cx=258+(i%3)*29,cy=88+Math.floor(i/3)*34;h+='<circle cx="'+cx+'" cy="'+cy+'" r="10" fill="'+(lit||i<5?'#ffd27a':'#3b2a1d')+'" stroke="#c9962a" stroke-width="3"/>';}
+  h+='</g>'+gear(522,118,34,'#c9962a')+gear(572,84,22,'#b88620')
     +'<rect x="0" y="266" width="800" height="74" fill="#6b4a2a"/><g stroke="#5a3a22" stroke-width="2"><path d="M0 290 H800 M0 316 H800"/><path d="M110 266 v24 M300 266 v24 M500 266 v24 M690 266 v24 M200 290 v26 M400 290 v26 M600 290 v26"/></g>';
   var glass=lit?'#fff3b0':'#cfd8e3';
   h+='<g><rect x="350" y="112" width="100" height="14" rx="4" fill="#c9962a"/><rect x="340" y="124" width="120" height="10" rx="3" fill="#a67b1c"/>'

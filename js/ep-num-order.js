@@ -52,7 +52,7 @@ NEXT.episode({
 
   hook:[
     {who:'pip',face:'cheer',say:'Twenty! I added 2 and 3, then times 4. Reading in order is how I read everything. I even counted 64 steps twice, so I know numbers!'},
-    {who:'juno',face:'smug',say:'Reading order is not maths, Pip. One sum, two answers, and the lock takes only one. Code name: Operation Fourteen.'},
+    {who:'juno',face:'smug',say:'A sum is not always read like a sentence, Pip. One sum, two answers, and the lock takes only one. Code name: Operation Fourteen.'},
     {who:'orla',face:'happy',say:'Ahoy, you two! I know a fishy sum. Yesterday I bought 2 single fish and 3 boxes with 4 fish in each box. How many fish did I carry home?'},
     {who:'pip',face:'worry',say:'Two singles, then three boxes, four in each... Twenty? Fourteen? Now even the fish are arguing! Wait, wait, wait!'},
     {who:'nibs',face:'happy',say:'Fish! I vote fish. Squawk.'},
@@ -131,8 +131,8 @@ NEXT.episode({
           var at=i?1.8:.6;
           if(t>=at){
             ctx.globalAlpha=Math.min(1,(t-at)*4);
-            dot(x+20,y+106+i*28,5,col);
-            txt(steps[i],x+32,y+112+i*28,18,'#17395c','left','800');
+            dot(x+20,y+100+i*25,5,col);
+            txt(steps[i],x+32,y+106+i*25,18,'#17395c','left','800');
             ctx.globalAlpha=1;
           }
         }
@@ -236,7 +236,7 @@ NEXT.episode({
       opts:['3 × 4 goes first: × ranks above +',{t:'He is right: 2 + 3 goes first, then × 4',m:'ops-ltr'},{t:'3 × 4 goes first: it has the bigger numbers',m:'ops-bigfirst'}],a:0,
       why:'The sign decides, not the reading order or the size of the numbers. × ranks above +, so 3 × 4 = 12 goes first, and then 2 + 12 = 14.'},
     {type:'num',c:'ops-order',q:'Work out 10 − 2 × 3.',a:4,min:0,max:30,step:1,wrong:{'24':'ops-ltr'},
-      why:'× goes first: 2 × 3 = 6. Then 10 − 6 = 4. Going left to right gives 24, which is wrong.'},
+      why:'× goes first: 2 × 3 = 6. Then 10 − 6 = 4. Going left to right gives 24, the Left-to-Right machine’s answer.'},
     {c:'ops-brackets',uses:['brackets'],q:'Work out (10 − 2) × 3. Which answer is right?',
       opts:['24, brackets go first',{t:'4, because × goes first',m:'ops-nobrackets'},'28, because 10 × 3 comes first'],a:0,
       why:'Brackets first: 10 − 2 = 8. Then 8 × 3 = 24. Without the brackets, 10 − 2 × 3 would be 4.'},
@@ -250,8 +250,8 @@ NEXT.episode({
   ],
 
   recall:[
-    {type:'num',c:'sqc-square',q:'A square floor has 6 tiles along each side. How many tiles cover the whole floor?',a:36,unit:'tiles',min:0,max:40,step:1,wrong:{'12':'sqc-double','20':'sqc-edge'},
-      why:'6 rows of 6 tiles make 6 × 6 = 36 tiles.'},
+    {type:'num',c:'sqc-square',q:'36 tiles make a square floor. How many tiles long is each side? (That is the square root of 36.)',a:6,unit:'tiles',min:0,max:20,step:1,wrong:{'18':'sqc-roothalf'},
+      why:'Try sides: 5 × 5 = 25 is too few, 6 × 6 = 36 is just right. So each side is 6 tiles long. Half of 36 is 18, and 18 × 18 is far too many.'},
     {c:'mul-common',q:'Two bells ring every 2 minutes and every 3 minutes. When do they first ring together?',
       opts:['After 6 minutes',{t:'After 5 minutes, 2 + 3',m:'mul-add'},{t:'After 2 minutes',m:'mul-smaller'}],a:0,
       why:'One bell rings at 2, 4, 6. The other rings at 3, 6. The first shared time is 6.'},
@@ -262,7 +262,7 @@ NEXT.episode({
   gadget:{id:'brass-bracket-key',name:'Brass Bracket Key',line:'Shaped like a bracket. It means: do this part first.'},
 
   next:{beats:[
-    {who:'narrator',scene:'quay',say:'The great lamp blazes. Its beam sweeps across the bay, and Orla’s ferry chugs home under it.'},
+    {who:'narrator',scene:'quaylit',say:'The great lamp blazes. Its beam sweeps across the bay, and Orla’s ferry chugs home under it.'},
     {who:'orla',face:'cheer',say:'Ahoy! There comes my ferry, safe and sound. Thank you, number-crew!'},
     {who:'narrator',scene:'workshop',say:'Back in the workshop, one last note drops out of the lock: <b>To whoever solves my locks: well done. Signed, Dot, age 15.</b>'},
     {who:'dot',face:'wow',say:'Me? I built these locks fifty years ago... and forgot all about them!'},

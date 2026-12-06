@@ -270,7 +270,7 @@ NEXT.episode({
 
   why:[
     {q:'But WHY does the 2 in 243 mean crates, and not just 2?',a:'A digit counts groups of the place it stands in. In the crates place, a 2 means 2 crates. Move it to the loose place and it would mean 2 single pebbles.'},
-    {q:'But WHY do we pack in tens? Why not in sevens?',a:'Long ago, people counted on their ten fingers, so grouping in tens became the habit. Every number you meet is written that way.'},
+    {q:'But WHY do we pack in tens? Why not in sevens?',a:'Long ago, many people counted on their ten fingers, so grouping in tens became the habit. The way we write numbers today grew from that.'},
     {q:'But WHY keep the 0 in 1206? Zero is nothing!',a:'The 0 says there are no cups here. Take it out and 1206 squashes into 126, which is a different number of pebbles.'},
     {q:'But WHY does grouping not change how many pebbles there are?',a:'Nothing is added and nothing is taken away. The pebbles only move into cups and crates, so they are easier to read.'}
   ],
@@ -301,7 +301,7 @@ NEXT.episode({
       opts:['305',{t:'35',m:'plv-dropzero'},{t:'503',m:'plv-backwards'},{t:'3005',m:'plv-chunks'}],a:0,
       why:'3 crates are 300, 0 cups are 0 and 5 loose shells are 5. So the stall has 305 shells. The 0 holds the empty cups place.'},
     {c:'plv-zero',q:'Which one is two hundred and six, written in digits?',
-      opts:['206',{t:'20006',m:'plv-chunks'},{t:'26',m:'plv-dropzero'}],a:0,
+      opts:['206',{t:'2006',m:'plv-chunks'},{t:'26',m:'plv-dropzero'}],a:0,
       why:'Two hundreds, no tens and six ones make 206. The 0 holds the empty tens place.'},
     {type:'fill',c:'plv-groups',q:'In 4721, the 7 is worth ___.',
       bank:['700',{t:'7',m:'plv-facevalue'},'70','7000'],a:'700',

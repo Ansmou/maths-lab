@@ -92,9 +92,9 @@ var STG=PACK.stage||{people:{},small:{}};
    PACK.stage.withGuest={people:{},small:{},guest:[x,scale]} picks the spots by hand, otherwise it is worked out. PACK.cast[key].scale sizes a guest.
    SPEECH BUBBLES: inside a chapter whoever speaks (not the narrator) gets a bubble over their head: three bouncing dots while the line types,
    then an emoji for their face. The home bench, word book and riddles show no bubbles and always use the home scene. */
-var ST={on:false,world:null,scene:null,guest:null};
-function stageOn(d){ST.on=true;ST.world=d.world||null;ST.scene=d.scene||null;ST.guest=d.guest||null;}
-function stageOff(){ST.on=false;ST.world=null;ST.scene=null;ST.guest=null;}
+var ST={on:false,world:null,scene:null,guest:null,sky:null};
+function stageOn(d){ST.on=true;ST.world=d.world||null;ST.scene=d.scene||null;ST.guest=d.guest||null;ST.sky=d.sky||null;}
+function stageOff(){ST.on=false;ST.world=null;ST.scene=null;ST.guest=null;ST.sky=null;}
 function isGuest(id){return !!(id&&id!=='narrator'&&CAST[id]&&!(STG.people&&STG.people[id])&&!(STG.small&&STG.small[id]));}
 var EMO={happy:'😄',think:'🤔',wow:'❗',cheer:'🎉',smug:'😏'};
 /* a comic speech bubble over a speaker's head: three bouncing dots while typing, an emoji when the line is done (CSS swaps them) */
@@ -118,9 +118,10 @@ function guestLayout(){
   Object.keys(STG.small||{}).forEach(function(k,j){lay.small[k]=[550+33*j,334,.34];});
   return lay;
 }
-function stageSVG(speaker,faces,holds,sky){
+function stageSVG(speaker,faces,holds,sky,radio){
   faces=faces||{};holds=holds||{};
   var scene=ST.on?ST.scene:null,world=ST.on?ST.world:null;
+  if(!sky&&ST.on&&ST.sky)sky=ST.sky;   /* the chapter's sky for every draw in the chapter (predict screen, reactions) */
   ART.ctx={world:world,scene:scene};   /* cast drawings may read ART.ctx.world to change outfit per world */
   var vo=function(inner){return ART.vista({sky:sky,scene:scene,world:world,inner:inner});};
   var bub=ST.on&&speaker&&speaker!=='narrator';
@@ -128,12 +129,16 @@ function stageSVG(speaker,faces,holds,sky){
   if(sc&&sc.small){
     return vo(ART.place(speaker,400,334,1.7,faces[speaker]||'happy',null,'speaking')+(bub?bubbleSVG(520,140,faces[speaker]||'happy',true):''));
   }
-  var g=isGuest(speaker)?speaker:(ST.on&&isGuest(ST.guest)?ST.guest:null);
+  var g=isGuest(speaker)?speaker:(ST.on&&isGuest(ST.guest)?ST.guest:null),rad=!!(radio&&isGuest(speaker));   /* radio: a guest heard on a radio, not on stage */
   var lay=g?guestLayout():null,pp=lay?lay.people:(STG.people||{}),sm=lay?lay.small:(STG.small||{});
   var inner='',head={};
   Object.keys(pp).forEach(function(k){var p=pp[k],dh=CAST[k]&&CAST[k].hold,y=k===TEACHER?340:334;
     inner+=ART.place(k,p[0],y,p[1],faces[k]||'happy',holds[k]===undefined?dh:holds[k],speaker===k?'speaking':'');head[k]=[p[0],y-196*p[1]];});
-  if(g){
+  if(rad){
+    var rp=lay.guest||[497,.72];
+    inner+='<g class="pl radio'+(speaker===g?' speaking':'')+'" transform="translate('+(rp[0]-36)+' '+(334-68)+') scale(.72)">'+(ART.props.radio||'')+'</g>';
+    head[g]=[rp[0],334-72];
+  }else if(g){
     var gp=lay.guest||[497,.72],gc=ART.castOf(g),gsm=!!(gc&&gc.small),gs=(CAST[g]&&CAST[g].scale)||(gsm?.5:gp[1]);
     inner+=ART.place(g,gp[0],334,gs,faces[g]||'happy',holds[g]===undefined?(CAST[g]&&CAST[g].hold):holds[g],speaker===g?'speaking':'');
     head[g]=[gp[0],334-(gsm?98:196)*gs];
@@ -547,7 +552,7 @@ function beat(E){
   var who=b.who||'narrator';
   var faces={};faces[who]=b.face||'happy';if(b.faces)for(var k in b.faces)faces[k]=b.faces[k];
   ST.scene=E.d.scene||null;for(var q=0;q<=E.i;q++)if(E.beats[q]&&E.beats[q].scene)ST.scene=E.beats[q].scene;
-  $('stg').innerHTML=stageSVG(who,faces,b.holds,b.sky||E.d.sky);
+  $('stg').innerHTML=stageSVG(who,faces,b.holds,b.sky||E.d.sky,b.radio);
   var w=$('who');w.textContent=NAMES[who]||who;w.className='who '+who;
   var s=$('say');s.className='say'+(who==='narrator'?' narr':'');
   var more=$('more');more.hidden=true;E.typing=true;

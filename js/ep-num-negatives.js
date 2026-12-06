@@ -228,7 +228,7 @@ NEXT.episode({
     {who:'pip',face:'wow',say:'Wait, wait, wait! Down the pole it goes 4, 3, 2, 1, 0, -1, -2, -3. The further down, the smaller the number!'},
     {who:'orla',face:'cheer',say:'Shipshape! The sea has dropped to -3, so the key is free. I will lift it with my boat hook from the steps. Everyone else stays on the wall.'},
     {who:'dot',face:'happy',say:'A whole number that can be above zero, zero itself, or below zero is called an {{integer}}. Every mark on this pole is one.'},
-    {who:'narrator',scene:'lamproom',say:'Far above, on the lamp-room balcony, the thermometer reads 6 °C at dusk. Dot’s forecast says -2 °C by midnight.'},
+    {who:'narrator',scene:'lamproom',say:'Meanwhile, high above the quay, the lamp-room balcony has a thermometer. At dusk it read 6 °C. Dot’s forecast says -2 °C by midnight.'},
     {who:'dot',face:'think',say:function(E){
       var L=E.last||{};
       if(L.mode==='temp'&&L.fall===8)return 'You saw it on the Thermometer switch: from 6 °C down to -2 °C is 6 degrees to zero, then 2 more. A fall of 8 degrees.';
@@ -237,7 +237,7 @@ NEXT.episode({
   ],
   why:[
     {q:'But WHY is -5 smaller when 5 is bigger than 2?',a:'A negative number is below zero, and the number after the dash tells how far below. -5 is deeper under the water than -2, so it is less.'},
-    {q:'But WHY is 4 to -3 seven steps and not one?',a:'Taking 3 from 4 only works if you stay above zero. The water crosses zero: 4 steps down to the harbour mark, then 3 more. 4 + 3 = 7 steps.'},
+    {q:'But WHY is 4 to -3 seven steps and not one?',a:'4 − 3 = 1 is how far it is from 4 down to 3. But the key is at -3, below the mark. The water falls 4 steps to the harbour mark, then 3 more: 4 + 3 = 7 steps.'},
     {q:'But WHY is zero a number? It sounds like nothing!',a:'Zero is a real number. The tide can sit exactly at 0, and a thermometer can read 0 °C. It is the mark you count up and down from.'},
     {q:'But WHY does the dash in -3 not mean "take away"?',a:'On a pole or a thermometer, the dash is part of the level’s name: 3 below zero. Taking away is a different job that happens to use the same dash.'}
   ],

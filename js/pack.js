@@ -24,7 +24,7 @@ window.PACK={
   },
   roles:{teacher:'dot',asker:'pip',pupil:'nibs',riddler:'juno'},
   avatars:['pip','juno','nibs'],        /* buddies on the "Who is exploring?" screen */
-  stage:{people:{pip:[300,.86],dot:[410,.98],juno:[520,.86]},small:{nibs:[590,330,.5]}},
+  stage:{people:{pip:[290,.86],dot:[395,.98],juno:[500,.86]},small:{nibs:[558,332,.45]}},   /* all inside x 226..574: that is all a tall phone shows */
   scene:'workshop',                     /* the home scene; chapters and beats move elsewhere with scene:'quay' etc. */
 
   /* ---- worlds: one crate each on the bench (unbuilt worlds show as "still nailed shut") ---- */

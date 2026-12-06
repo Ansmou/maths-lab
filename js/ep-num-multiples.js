@@ -22,11 +22,11 @@ NEXT.concept({id:'mul-common',name:'Common multiples and the lowest common multi
   home:'Stamp on every 4th count and clap on every 6th count, counting up to 24. When do you stamp and clap at the same time?'});
 
 NEXT.misc({id:'mul-times',c:'mul-common',
-  kid:'4 × 6 = 24 is a time the lamps flash together, but they also flash together earlier, at 12. The lowest common multiple is the FIRST shared one.',
+  kid:'Multiplying the two numbers finds A time they meet, but not always the first. Lamps every 4 and 6 seconds meet at 24, but also earlier, at 12.',
   parent:'Children multiply the two numbers and call that the lowest common multiple, which can be a later meeting than the first one.',
   talk:'Ask: is there a smaller number in both times tables, like 12 for 4 and 6?'});
 NEXT.misc({id:'mul-add',c:'mul-common',
-  kid:'Adding 4 + 6 gives 10, but 10 is not in the 4 times table or the 6 times table. The lamps meet where BOTH lists have the same number.',
+  kid:'Adding does not find a meeting. For 4 and 6, 4 + 6 = 10, but 10 is not in the 4 times table or the 6 times table. Look for a number in BOTH lists.',
   parent:'Children add the two numbers instead of listing multiples and looking for the first shared one.',
   talk:'Ask: is 10 in the 4 times table? Is it in the 6 times table?'});
 NEXT.misc({id:'mul-smaller',c:'mul-common',
@@ -55,8 +55,8 @@ NEXT.episode({
   concepts:['mul-multiple','mul-common'],words:['multiple','lowest-common-multiple'],
   hook:[
     {who:'narrator',say:'Dot’s radio crackles on the shelf beside the brass panel. A loud, cheerful voice comes out of it.'},
-    {who:'orla',face:'cheer',say:'Ahoy, number-crew! Orla here, on the old girl. Can you see my beacon? That is the little light on top of my ferry.'},
-    {who:'narrator',scene:'quay',say:'Through the window, the bay is dark as ink. Far away, a tiny light blinks. Blink... blink... blink...'},
+    {who:'orla',radio:true,face:'cheer',say:'Ahoy, number-crew! Orla here, on the old girl. Can you see my beacon? That is the little light on top of my ferry.'},
+    {who:'narrator',say:'Out on the bay, the sea is very dark. Far away, a tiny light blinks. Blink... blink... blink...'},
     {who:'narrator',scene:'lamproom',say:'Back at the panel, a note is tucked under a small glass dome: <b>Press when both lamps flash together.</b> Signed, The Keeper of the Locks.'},
     {who:'pip',face:'cheer',fx:'tap',say:'Easy! I count the flashes and press when they match. One, two, forty-one seagulls... PRESS! ...Nothing happens.'},
     {who:'juno',face:'smug',say:'Elementary, Pip. They were not flashing together just then. Code name: Operation Blink. Lamp A flashes every 4 seconds. Lamp B, like Orla’s beacon, flashes every 6.'},
@@ -166,7 +166,7 @@ NEXT.episode({
         var la=multiples(S.a),lb=multiples(S.b),lt=common(S.a,S.b);
         row(274,'A:',la,COLA,lt);row(302,'B:',lb,COLB,lt);row(330,'Both:',lt,GOLD,lt);
       }else if(S.done){
-        txt('Together at: '+S.mT.join(', '),260,292,22,GOLD,'center','800');
+        txt('Together at: '+(S.mT.length>5?S.mT.slice(0,5).join(', ')+' ...':S.mT.join(', ')),260,292,22,GOLD,'center','800');
         txt('The first time is '+S.mT[0]+' s',260,322,22,'#ffffff','center','800');
       }else if(S.run){
         txt('Watch for the gold flash...',260,292,20,'#b8c7e0','center','800');
@@ -186,17 +186,18 @@ NEXT.episode({
     {who:'juno',face:'think',say:'Lamp B flashes at 6, 12, 18, 24 and 30. Those are the multiples of 6. They never stop. The strip ends at 30, but the multiples go on: 36, 42, 48.'},
     {who:'dot',face:'smug',say:'Some numbers are in BOTH lists: 12 and 24. They are common multiples, which means shared multiples. The first shared one is the {{lowest-common-multiple}}. For 4 and 6 it is 12, not 24.'},
     {who:'juno',face:'smug',say:function(E){var L=E.last||{};
+      if(!L.first||(L.a===4&&L.b===6)||(L.a===6&&L.b===4))return 'Riddle me this. When do two lamps that never agree finally agree? At their lowest common multiple! For our lamps, every 12 seconds.';
       return 'Look at your last try on the toy. Lamp A flashed every '+L.a+' seconds and Lamp B every '+L.b+'. They first flashed together at '+L.first+' seconds. That is their lowest common multiple.';}},
-    {who:'orla',face:'cheer',say:'Ahoy! My beacon and your lamp, flashing together every 12 seconds. Like a wink!'},
+    {who:'orla',radio:true,face:'cheer',say:'Ahoy! My beacon and your lamp, flashing together every 12 seconds. Like a wink!'},
     {who:'pip',face:'cheer',fx:'ding',say:'Then I press at 12 seconds! Ready... steady... twelve! PRESS!'}
   ],
   why:[
     {q:'But WHY not just multiply 4 × 6 and say 24?',a:'The lamps do flash together at 24, so 24 is not a silly answer. But 4 and 6 both fit into 12, so they met earlier. Multiplying finds a meeting time, not always the first one.'},
     {q:'But WHY do multiples never stop?',a:'You can always add one more jump. After 28 comes 32, then 36. The toy only stops at 30 because the strip is that long.'},
-    {q:'But WHY do 4 and 5 meet at 4 × 5 = 20, when 4 and 6 do not meet at 24?',a:'4 and 5 share no number except 1, so nothing makes them meet sooner. 4 and 6 both fit into 12. When two numbers share nothing but 1, multiplying gives the first meeting.'}
+    {q:'But WHY do 4 and 5 first meet at 4 × 5 = 20, when 4 and 6 first meet at 12, not 24?',a:'4 and 6 share a {{factor}}: 2 goes into both. So they meet sooner, at 12. 4 and 5 share no factor except 1. When two numbers share nothing but 1, multiplying gives the first meeting.'}
   ],
   turn:[
-    {c:'mul-multiple',q:'Which number is a multiple of 4?',uses:['multiple'],opts:['10',{t:'2',m:'mul-factor'},'8','14'],a:2,why:'4 × 2 = 8, so 8 is in the 4 times table. 2 goes into 4, but it is smaller than 4, so it is not a multiple.'},
+    {c:'mul-multiple',q:'Which number is a multiple of 4?',uses:['multiple'],opts:['10',{t:'2',m:'mul-factor'},'8','14'],a:2,why:'4 × 2 = 8, so 8 is in the 4 times table. 2 goes into 4, so 2 is a {{factor}} of 4, not a multiple. 10 and 14 are not in the 4 times table.'},
     {type:'teach',c:'mul-common',q:'Nibs says: "Lamps every 4 and every 6 seconds meet at 24, because 4 × 6 = 24. Just multiply! Squawk." What do you tell him?',
       opts:[{t:'Yes. Multiply the two numbers to find the first meeting.',m:'mul-times'},{t:'No. Add them: 4 + 6 = 10, so they meet at 10',m:'mul-add'},'They also meet at 12, which is first'],a:2,
       why:'They do meet at 24, but also earlier, at 12. 4 and 6 both fit into 12, so multiplying gave a later meeting than the first one.'},
@@ -219,8 +220,8 @@ NEXT.episode({
   ],
   gadget:{id:'twin-flash-timer',name:'Twin-Flash Timer',line:'Two lamps, one wink. Orla says it is the best clock on the coast.'},
   next:{beats:[
-    {who:'narrator',scene:'quay',say:'The panel slides open. Inside is a note, not a key: <b>My next key hangs below the harbour mark.</b>'},
-    {who:'orla',face:'happy',say:'Below the harbour mark? That is the tide pole on your quay. The tide is going out. I will row over and help!'},
+    {who:'narrator',say:'The panel slides open. Inside is a note, not a key: <b>My next key hangs below the harbour mark.</b>'},
+    {who:'orla',radio:true,face:'happy',say:'Below the harbour mark? That is the tide pole on your quay. The tide is going out. I will row over and help!'},
     {who:'pip',face:'worry',say:'Below the mark? Below zero? Is that even a number?'}
   ],teaser:'A key below zero'}
 });

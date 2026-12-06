@@ -43,11 +43,11 @@ NEXT.misc({id:'sqc-evensquare',c:'sqc-square',
   parent:'Your child may think that every even number is a square number.',
   talk:'Ask: can you make a perfect square from 10 tiles? What about 12 tiles? Which numbers can you do?'});
 NEXT.misc({id:'sqc-edge',c:'sqc-square',
-  kid:'That counts only the tiles round the edge. A square has tiles in the middle too, so a 4 by 4 square has 16 tiles, not 12.',
+  kid:'That counts only the tiles round the edge. A square has tiles in the middle too. A 3 by 3 square has 8 round the edge and 1 in the middle: 9 in all.',
   parent:'Your child may count only the tiles on the outside of a square and forget the middle.',
   talk:'Ask: if a square has 4 rows of 4 tiles, how many tiles are in the middle that you did not count?'});
 NEXT.misc({id:'sqc-rootdivide',c:'sqc-cube',
-  kid:'Dividing 27 by 3 gives 9, but a cube that is 9 blocks long would be huge. Look for the number that multiplies by itself three times to make 27. That is 3.',
+  kid:'Dividing 27 by 3 gives 9, but a cube that is 9 blocks long would be huge. Look for the number that makes 27 when you use it three times: 3 × 3 × 3 = 27. That is 3.',
   parent:'Your child may divide by 3 to undo "cubed", as if cubing meant times 3.',
   talk:'Ask: what is 3 × 3 × 3? How could you check whether a cube with edges of 9 could use only 27 blocks?'});
 
@@ -304,7 +304,7 @@ NEXT.episode({
       why:'5 has exactly two factors, 1 and 5. 15 also divides by 3. The number 1 has only one factor.'},
     {c:'pri-factor',q:'A factor of 12 divides 12 exactly, with nothing left over. Which of these is a factor of 12?',
       opts:['4',{t:'24',m:'pri-factormultiple'},'5'],a:0,
-      why:'12 ÷ 4 = 3 with nothing left over, so 4 is a factor. 24 is a multiple of 12, not a factor, and 12 ÷ 5 leaves 2.'}
+      why:'12 ÷ 4 = 3 with nothing left over, so 4 is a factor. 24 is bigger than 12, so 24 cannot go into 12. And 12 ÷ 5 leaves 2.'}
   ],
 
   gadget:{id:'square-cube-blocks',name:'Square-and-Cube Blocks',line:'Flat for squares, stacked for cubes. Do not let Nibs sit on the cube.'},

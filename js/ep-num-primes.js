@@ -4,12 +4,12 @@
 PL.word({id:'factor',w:'factor',say:'FAK-ter',room:'1.2',
   mean:'A factor of a number is a number of rows that lays the tiles in a neat rectangle, with none left over. 3 is a factor of 12, because 3 rows of 4 use all 12 tiles.',
   ex:'Pip laid 12 tiles in 4 rows of 3, so 4 is a factor of 12.',
-  root:'From a Latin word that means a maker: factors are the numbers that make a bigger number when you multiply them.',
+  root:'From a Latin word that means a maker: factors are the numbers you multiply to make a number.',
   formal:'A factor of a number is a whole number that divides it exactly, with nothing left over.'});
 PL.word({id:'prime-number',w:'prime number',say:'PRYME NUM-ber',room:'1.2',
   mean:'A number with exactly two factors, 1 and itself. Its tiles make only one rectangle, a single line. 7 is prime. 12 is not. 1 is not prime, because it has only one factor.',
   ex:'Dot laid out 7 tiles. They only make one line, so 7 is a prime number.',
-  root:'From a Latin word, primus, that means first. Every other number can be built from primes.',
+  root:'From a Latin word, primus, that means first. Every whole number bigger than 1 is a prime or can be made by multiplying primes.',
   formal:'A prime number is a number with exactly two factors, 1 and itself. 1 is not a prime number.'});
 
 NEXT.concept({id:'pri-factor',name:'Factors and neat rectangles',world:'number',room:'1.2',
@@ -18,7 +18,7 @@ NEXT.concept({id:'pri-factor',name:'Factors and neat rectangles',world:'number',
   home:'Take 12 buttons or coins. Find every neat rectangle they can make, counting a turned rectangle once. Then try 10, and then 7.'});
 NEXT.concept({id:'pri-prime',name:'Prime numbers',world:'number',room:'1.2',
   sum:'A prime number has exactly two factors: 1 and itself. Its tiles make only one rectangle, a single line. 1 is not prime, 2 is prime, and not every odd number is prime.',
-  dinner:'Is 15 a prime number? How could you check it with 15 beans on the table?',
+  dinner:'Is 15 a prime number? How could you check it with 15 beans on a plate?',
   home:'Use buttons to test every number from 2 to 12. Which numbers can only make one line? Those are the primes.'});
 
 NEXT.misc({id:'pri-oneprime',c:'pri-prime',
@@ -59,10 +59,10 @@ NEXT.episode({
 
   hook:[
     {who:'narrator',say:'A last gust tugs at the raincoats. Pip has laid all 12 tiles in one long line on the lock panel of the lighthouse door. The panel does not glow.'},
-    {who:'pip',face:'worry',say:'Wait, wait, wait! The note says ONE rectangle, and look, ONE rectangle! Why does it not glow? ...Forty-one seagulls on the roof. Sorry, that was my counting.'},
+    {who:'pip',face:'worry',say:'Wait, wait, wait! The note says ONE rectangle, and look, ONE rectangle! Why does it not glow? ...Forty-one seagulls on the harbour wall. Sorry, that was my counting.'},
     {who:'nibs',face:'smug',say:'Odd numbers are special. Nine is odd. Try nine tiles. Squawk.'},
     {who:'narrator',say:'Nibs hops up and shoves nine tiles into a neat 3 by 3 square. The panel stays dark. He sits on the spare tiles anyway, looking proud.'},
-    {who:'juno',face:'think',say:'Riddle me this. Pip’s line is one rectangle, but 12 tiles might lie in other shapes too. Maybe some numbers can only make ONE? Code name: Operation Lonely Rectangle.'},
+    {who:'juno',face:'think',say:'Code name: Operation Lonely Rectangle. Pip’s line is one rectangle, but 12 tiles might lie in other shapes too. Maybe some numbers can only make ONE?'},
     {who:'narrator',say:'Dot pats her pockets for her pencil. It is behind her ear, where it always is. She taps the panel and hums.'},
     {who:'dot',face:'think',say:'Let’s test it. We will lay tiles in neat rows and count the rectangles. But which numbers make only ONE rectangle?'}
   ],
@@ -72,7 +72,7 @@ NEXT.episode({
     {k:'same',label:'They make the same number',icon:ICON_SAME,m:'pri-forgetone'},
     {k:'seven',label:'7 makes more, it is odd',icon:ICON_SEVEN,m:'pri-oddprime'}]},
 
-  toyTip:'Choose some tiles and some rows, press Arrange, and then use the other button to see every rectangle.',
+  toyTip:'Choose some tiles and some rows and press Arrange. Then switch on Show all the rectangles to see every one.',
 
   toy:function(api){
     var S=api.state;
@@ -238,7 +238,7 @@ NEXT.episode({
       a:0,
       why:'2 tiles lie as 1 row of 2, and a turned rectangle counts once. Two factors, 1 and 2, make 2 prime. It is the only even prime.'},
     {c:'pri-prime',hard:true,uses:['prime-number'],
-      q:'Brain-buster: break 12 into prime numbers multiplied together. Which one is right?',
+      q:'Break 12 into prime numbers multiplied together. Which one is right?',
       opts:['2 × 2 × 3, all prime',
             {t:'1 × 12, because 1 is prime too',m:'pri-oneprime'},
             '2 × 6, because 12 = 2 × 6'],
@@ -255,12 +255,12 @@ NEXT.episode({
       a:0,
       why:'4 bags of 10 make 40, and 6 more make 46. Each bag counts as 10, not 1.'},
     {c:'plv-zero',
-      q:'A crate holds 100 shells and a bag holds 10. Kofi has 3 crates, 0 bags and 5 loose shells. How many shells?',
-      opts:['305 shells',
-            {t:'35 shells',m:'plv-dropzero'},
-            {t:'3005 shells',m:'plv-chunks'}],
+      q:'A crate holds 100 shells and a bag holds 10. Kofi has 4 crates, 0 bags and 7 loose shells. How many shells?',
+      opts:['407 shells',
+            {t:'47 shells',m:'plv-dropzero'},
+            {t:'4007 shells',m:'plv-chunks'}],
       a:0,
-      why:'3 crates make 300, 0 bags make 0, and 5 loose make 5. The 0 holds the empty bags place, so we write 305.'},
+      why:'4 crates make 400, 0 bags make 0, and 7 loose make 7. The 0 holds the empty bags place, so we write 407.'},
     {type:'fill',c:'plv-groups',
       q:'A bag holds 10 shells. A basket holds 10 bags, so a basket holds ___ shells.',
       bank:['100',{t:'20',m:'plv-crate'},'10','1000'],a:'100',
