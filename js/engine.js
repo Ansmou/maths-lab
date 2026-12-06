@@ -121,6 +121,7 @@ function guestLayout(){
 function stageSVG(speaker,faces,holds,sky){
   faces=faces||{};holds=holds||{};
   var scene=ST.on?ST.scene:null,world=ST.on?ST.world:null;
+  ART.ctx={world:world,scene:scene};   /* cast drawings may read ART.ctx.world to change outfit per world */
   var vo=function(inner){return ART.vista({sky:sky,scene:scene,world:world,inner:inner});};
   var bub=ST.on&&speaker&&speaker!=='narrator';
   var sc=ART.castOf(speaker);

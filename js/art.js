@@ -273,6 +273,7 @@ ART.vistaInner=function(o){
   return h;
 };
 ART.scenes={rooftop:ART.vistaInner};
+ART.ctx=ART.ctx||{world:null,scene:null};   /* the engine sets it before each stage draw: cast drawings can read ART.ctx.world (outfits per world) */
 ART.vista=function(o){
   o=o||{};var P=window.PACK||{},sc=ART.scenes[o.scene||P.scene||'rooftop']||ART.scenes[P.scene||'rooftop']||ART.vistaInner;
   return '<svg viewBox="0 0 800 340" preserveAspectRatio="xMidYMax slice" class="vista" role="img" aria-label="'+(o.label||P.sceneLabel||'The story stage')+'">'+sc(o)+'</svg>';

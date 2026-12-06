@@ -1,61 +1,64 @@
 /* Story Lab: the SUBJECT PACK (runtime part). Everything subject-dependent that the engine needs lives here.
    The engine files (core, brain, engine, art, sfx, simlib, toykit) must never name a subject, a cast member or a world.
-   Full format: references/pack-format.md in the story-lab skill. Subject: Mathematics. */
+   Full format: references/pack-format.md in the story-lab skill. Subject: Mathematics (Cambridge IGCSE 0580, Core, from the basics).
+   Planning notes (outside git): maths-lab-notes/PACK.md and PLAN.md. */
 window.PACK={
   /* ---- identity ---- */
-  subject:'Mathematics',                       /* shown on the grown-ups page */
-  syllabus:'',                          /* e.g. 'Cambridge IGCSE Chemistry 0620' */
+  subject:'Mathematics',
+  syllabus:'Cambridge IGCSE Mathematics 0580 (Core), built up from the basics',
   title:'Maths Lab',                    /* browser tab + og title (index.html <title> must match) */
-  sign:['Khala Zara’s','Workshop'],     /* the wooden sign on the home screen: small line, big line */
-  keyPrefix:'mathsLab_',               /* NEW per subject, e.g. 'chemLab_'. Never plabNext_, plabV2_, physicsLab_ */
-  voiceLang:'en-GB',                    /* device voice for "Say it" (a languages pack may use 'fr-FR' etc.) */
-  wordsLabel:'words',                   /* "12 words collected" -> e.g. 'science words', 'history words', 'French words' */
-  openWorlds:true,                      /* age feature: every world's first chapter is open from the start */
+  sign:['Pebblewick','Maths Lab'],      /* the wooden sign on the home screen: small line, big line */
+  keyPrefix:'mathsLab_',                /* NEVER change after publishing */
+  voiceLang:'en-GB',
+  wordsLabel:'maths words',
+  openWorlds:true,                      /* every world's first chapter is open from the start */
 
-  /* ---- the cast. One teacher, one asker (asks "but WHY?"), one pupil (is taught in 'teach' questions), one riddler (warm-ups).
-     art: a key of ART.cast (built-ins: zara sami noor biscuit gurgle; new casts are drawn in js/art-pack.js with ART.person).
-     small:true = an animal/sidekick (drawn small, 100x100 box). voice = [pitch Hz, loudness] of the typewriter blip.
-     sfx = a sound played when this member speaks (SFX key). hold = what they hold by default on stage. ---- */
+  /* ---- the cast (Pebblewick Harbour). orla is a GUEST: not on PACK.stage, she joins chapters via episode.guest / beat who. ---- */
   cast:{
-    zara:{name:'Khala Zara',art:'zara',color:'#8fe0d4',voice:[185,.3],hold:'mug'},
-    sami:{name:'Sami',art:'sami',color:'#ffb1a8',voice:[400,.45],hold:'rickshaw'},
-    noor:{name:'Noor',art:'noor',color:'#ffe27a',voice:[300,.35]},
-    biscuit:{name:'Biscuit',art:'biscuit',color:'#ffc78a',voice:[520,.3],small:true,sfx:'meow'},
-    gurgle:{name:'Mr Gurgle',art:'gurgle',color:'#c5ced6',voice:[140,.24],small:true,sfx:'coo'},
+    dot:{name:'Keeper Dot',art:'dot',color:'#a9d4ee',voice:[185,.3],hold:'compass'},
+    pip:{name:'Pip',art:'pip',color:'#ffb59e',voice:[410,.45],hold:'bucket'},
+    juno:{name:'Juno',art:'juno',color:'#d9c2f5',voice:[310,.35],hold:'notebook'},
+    nibs:{name:'Nibs',art:'nibs',color:'#ffd8a0',voice:[560,.3],small:true,sfx:'pop'},
+    orla:{name:'Skipper Orla',art:'orla',color:'#bfe9c8',voice:[240,.4]},
     narrator:{name:'The story',color:'#e8dcc8',voice:[230,.2]}
   },
-  roles:{teacher:'zara',asker:'sami',pupil:'biscuit',riddler:'gurgle'},
-  avatars:['sami','noor','biscuit','gurgle'],      /* buddies a child can pick on the "Who is exploring?" screen */
-  /* where people stand on the 800x340 stage: [x, scale]; small members get [x, y, scale] */
-  stage:{people:{sami:[300,.86],zara:[410,.98],noor:[520,.86]},small:{biscuit:[572,334,.5],gurgle:[236,244,.5]}},
-  scene:'rooftop',                      /* a key of ART.scenes (built-in: rooftop; new ones in js/art-pack.js) */
+  roles:{teacher:'dot',asker:'pip',pupil:'nibs',riddler:'juno'},
+  avatars:['pip','juno','nibs'],        /* buddies on the "Who is exploring?" screen */
+  stage:{people:{pip:[300,.86],dot:[410,.98],juno:[520,.86]},small:{nibs:[590,330,.5]}},
+  scene:'workshop',                     /* the home scene; chapters and beats move elsewhere with scene:'quay' etc. */
 
-  /* ---- worlds (one crate each on the home bench) and their serial names ---- */
+  /* ---- worlds: one crate each on the bench (unbuilt worlds show as "still nailed shut") ---- */
   worlds:[
-    {id:'demo',name:'Demo World',prop:'board',serial:'The Case of the Demo'}
+    {id:'number',name:'The Lighthouse Locks',prop:'lighthouse',serial:'The Case of the Dark Lighthouse'},
+    {id:'market',name:'Market Day',prop:'basket',serial:'The Case of the Wobbly Scales'},
+    {id:'measure',name:'The Sandcastle Contest',prop:'sandcastle',serial:'The Case of the Sandcastle Contest'},
+    {id:'fair',name:'The Summer Fair',prop:'spinner',serial:'The Case of the Summer Fair'},
+    {id:'balloon',name:'The Runaway Balloon',prop:'balloon',serial:'The Case of the Runaway Balloon'},
+    {id:'recipe',name:'The Secret Recipe',prop:'bun',serial:'The Case of the Secret Recipe'},
+    {id:'kites',name:'The Kite Festival',prop:'kite',serial:'The Case of the Kite Festival'}
   ],
 
-  /* ---- words the engine says (keep them in the cast's voice) ---- */
+  /* ---- words the engine says (in the cast's voice) ---- */
   text:{
-    greets:['Welcome back, {name}! Mind the pigeon.','Ah, a visitor! Pick something from the bench. There is a mystery waiting.','Chai? No? Learning, then. Excellent choice.'],
-    soon:['That corner is still being built.','Not ready yet. Biscuit knocked the plans into the water tank.'],
-    riddleCrate:'Mr Gurgle’s Riddles',
-    riddleIntro:['Mr Gurgle blocks the door with one wing. Riddle first. Story after.','A feather floats down with a note: “RIDDLES. Then you may pass.”'],
-    riddleOpen:'Mr Gurgle clears his throat. Riddle time!',
-    riddleDone:'Mr Gurgle puffs out his chest. “Hroo!” (He is very pleased with himself.)',
-    riddleStep:'Mr Gurgle steps aside with a grumpy “Hroo.” The story can begin!',
-    confHint:'Clever people always say.',
+    greets:['Welcome back, {name}! Mind the puffin.','Ah, {name}! The kettle is on and there is a mystery on the bench.','Pip has counted the seagulls already. Thirty-seven. Pick a crate!'],
+    soon:['That crate is still nailed shut.','Not ready yet. Nibs is sitting on the plans.'],
+    riddleCrate:'Juno’s Riddles',
+    riddleIntro:['Juno blocks the door with her notebook. Riddle first. Story after.','Juno taps her pencil on the door. “Riddle me this, and then you may pass.”'],
+    riddleOpen:'Juno flips her notebook open. Riddle me this!',
+    riddleDone:'Juno bows. “Elementary.”',
+    riddleStep:'Juno steps aside. The story can begin!',
+    confHint:'Good mathematicians always say how sure they are.',
     turnIntro:'Your Turn to Play! Choose, then tell me how sure you are.',
-    gadgetTitle:'A new gadget for the workshop!',
+    gadgetTitle:'A new gadget for the gadget wall!',
     gadgetBtn:'Hang it on the wall ➤',
-    askWho:'a grown-up'                  /* "Save it for later: ask a grown-up" */
+    askWho:'a grown-up'
   },
 
-  /* ---- the home-language helper on word cards (null = off) ---- */
-  helper:{label:'Urdu',dir:'rtl',note:'Urdu helper words were written by AI and have not been checked by a native speaker.'},
+  /* ---- no home-language helper in this app ---- */
+  helper:null,
 
   /* ---- the grown-ups page ---- */
-  grownups:{note:'',links:[]},           /* links: [{href:'classic/',text:'the older version'}] */
+  grownups:{note:'Maths Lab builds the ideas behind Cambridge IGCSE Mathematics (0580, Core) from the very beginning, in short story cases with toys to play with. It aims at understanding, not drill: there are no timers and no speed scores. The early worlds use only the arithmetic and shapes the children already know; letters (algebra) arrive late, after patterns and mystery-number puzzles.',links:[]},
 
   /* ---- toy types this subject uses (the checker fails an episode that uses another one) ---- */
   toyTypes:['canvas','sort']
