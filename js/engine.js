@@ -70,7 +70,7 @@ function typeText(el,html,who,cb){
   function finish(){if(fin)return;fin=true;stopTyper();nodes.forEach(function(o){o.n.nodeValue=o.t;});if(cb)cb();}
   var timer=setInterval(function(){
     var added=0;
-    while(added<2&&ni<nodes.length){
+    while(added<3&&ni<nodes.length){
       var o=nodes[ni];ci++;o.n.nodeValue=o.t.slice(0,ci);added++;
       if(/\S/.test(o.t.charAt(ci-1))&&(tick++%2===0))SFX.blip(who);
       if(ci>=o.t.length){ni++;ci=0;}
@@ -166,9 +166,11 @@ function react(kind){
 
 /* ---------- the workshop home ---------- */
 var CRATES=NEXT.WORLDS;
+/* a player who has not answered or finished anything yet is new: no "welcome back" */
+function playedBefore(){var P=PL.P||{};return !!(Object.keys(P.done||{}).length||(P.brain&&P.brain.log&&P.brain.log.length));}
 function greets(){
   var nm=PL.P.name?esc(PL.P.name):'';
-  return (TXT.greets&&TXT.greets.length?TXT.greets:['Welcome back, {name}!']).map(function(s){return s.replace(/\{name\}/g,nm||'explorer');});
+  return (TXT.greets&&TXT.greets.length?TXT.greets:['Welcome back, {name}!']).map(function(s){if(!playedBefore())s=s.replace(/^Welcome back,/,'Welcome,');return s.replace(/\{name\}/g,nm||'explorer');});
 }
 var SOON=TXT.soon&&TXT.soon.length?TXT.soon:['That corner is still being built. Come back soon!'];
 function teacherSay(html,speaking){
@@ -376,7 +378,7 @@ function feedback(q,ok,conf,m){
   else{
     if(conf==='s')h='😮 Surprise! You felt SURE and it turned out different. That is the best kind of wrong: brains remember surprises.';
     else if(conf==='g')h='Good thing you said you were guessing! Now you know.';
-    else h='Not this time.';
+    else h=q.type==='order'?'Nearly!':'Not this time.';
     if(md)h+=' '+md.kid;
   }
   return h;
@@ -421,8 +423,8 @@ function askQ(host,q,cx){
   function askConf(go){
     if(S.done)return;
     cf.hidden=false;
-    cf.innerHTML='<div class="cfq">How sure are you? <small>'+esc(T('confHint','Clever people always say.'))+'</small></div><div class="cfrow"><button type="button" data-c="g">'+CONF_TXT.g+'</button><button type="button" data-c="t">'+CONF_TXT.t+'</button><button type="button" data-c="s">'+CONF_TXT.s+'</button></div>';
-    Array.prototype.forEach.call(cf.querySelectorAll('button'),function(b){b.onclick=function(){SFX.pop();go(b.getAttribute('data-c'));};});
+    cf.innerHTML='<div class="cfq">How sure are you? <small>'+esc(T('confHint','Clever people always say.'))+'</small></div><div class="cfrow"><button type="button" data-c="g">'+CONF_TXT.g+'</button><button type="button" data-c="t">'+CONF_TXT.t+'</button><button type="button" data-c="s">'+CONF_TXT.s+'</button></div><button type="button" class="cfskip" data-c="">Just check my answer ▸</button>';
+    Array.prototype.forEach.call(cf.querySelectorAll('button'),function(b){b.onclick=function(){SFX.pop();go(b.getAttribute('data-c')||null);};});
     cf.scrollIntoView({behavior:'smooth',block:'nearest'});
   }
   if(t==='think'){
@@ -479,7 +481,7 @@ function askQ(host,q,cx){
       if(S.done)return;var o=items[+b.getAttribute('data-k')];
       if(o.i===nextI){
         SFX.pop();var sl=$('sl'+nextI);sl.innerHTML='<span>'+(nextI+1)+'</span>'+esc(o.t);sl.classList.add('in');b.disabled=true;b.style.visibility='hidden';nextI++;
-        if(nextI>=items.length){resolve(S.errs===0,null,null,'');}
+        if(nextI>=items.length){resolve(S.errs===0,null,null,S.errs?'You got the whole order in the end! There was a slip on the way, so this one will come back for more practice.':'');}
       }else{
         S.errs++;SFX.almost();b.classList.add('shake');setTimeout(function(){b.classList.remove('shake');},500);
         fb.innerHTML='<div class="fbHead no">Not that one yet. What comes first?</div>';
@@ -504,7 +506,7 @@ function warmPhase(E,items){
 function warmCard(E){
   var W=E.warm,it=W.items[W.i];
   if(!it){warmEnd(E);return;}
-  askQ($('qhost'),it.q,{label:'Riddle '+(W.i+1)+' of '+W.items.length,ep:it.ep,qid:it.qid,kind:E.riddleMode?'riddle':'warm',last:W.i+1>=W.items.length,
+  askQ($('qhost'),it.q,{label:'Riddle '+(W.i+1)+' of '+W.items.length+(E.riddleMode?'':' · from a chapter you have done'),ep:it.ep,qid:it.qid,kind:E.riddleMode?'riddle':'warm',last:W.i+1>=W.items.length,
     react:function(ok){var st=$('stg');if(st){st.innerHTML=stageSVG(RIDDLER,rf(ok?'cheer':'worry'));if(ok){burst(st);castSfx(RIDDLER);}else SFX.almost();}},
     done:function(r){if(r.ok)W.ok++;},next:function(){W.i++;warmCard(E);}});
 }
@@ -561,6 +563,7 @@ function beat(E){
   castSfx(who);
   var txt=typeof b.say==='function'?b.say(E):b.say;
   B.met(wordsIn(txt));
+  more.innerHTML='Tap to go on ▶'+(E.beats&&E.beats.length>1?' <small>'+Math.min(E.i+1,E.beats.length)+' of '+E.beats.length+'</small>':'');
   typeText(s,PL.fmt(txt),who,function(){E.typing=false;more.hidden=false;});
   $('panel').innerHTML='<button class="btn sm skip" id="skip" type="button">Skip the story ▸▸</button>';
   bind('skip',function(){stopTyper();E.typing=false;E.i=E.beats.length;endBeats(E);});
