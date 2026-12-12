@@ -230,6 +230,22 @@ NEXT.episode({
     {q:'But WHY does 10 − 4 + 3 not add first?',a:'+ and − have the same rank, so we go from left to right: 10 − 4 = 6, then 6 + 3 = 9. The same is true for × and ÷.'}
   ],
 
+  /* faded worked examples (optional): watch one, help with one, then solve one alone. Nothing here is recorded */
+  worked:{intro:'Watch me use the order of operations. Then you help me with one. Then you do one on your own!',
+    q:'Work out 20 − 3 × 4.',
+    steps:['Look for × or ÷ first. Here it is 3 × 4.','3 × 4 = 12.','Then the −: 20 − 12 = 8.'],
+    a:'× goes before −, so 20 − 3 × 4 = 8. Going left to right would give 68, which is wrong.'},
+  fade:[
+    {q:'Work out 30 − 4 × 5.',
+      steps:['Look for × or ÷ first. Here it is 4 × 5.','4 × 5 = 20.','Then the −: 30 − 20 = 10.'],blank:2,
+      ask:{type:'num',c:'ops-order',q:'Finish the last step: what is 30 − 4 × 5?',a:10,min:0,max:150,step:1,wrong:{'130':'ops-ltr'},
+        hint:'The × part is done already: 4 × 5 = 20. Now take it away from 30.',why:'30 − 20 = 10. So 30 − 4 × 5 = 10. Going left to right would give 26 × 5 = 130.'}},
+    {q:'Work out 8 + 12 ÷ 4.',
+      steps:['Look for × or ÷ first. Here it is 12 ÷ 4.','12 ÷ 4 = 3.','Then the +: 8 + 3 = 11.'],
+      ask:{type:'num',c:'ops-order',q:'What is 8 + 12 ÷ 4?',a:11,min:0,max:30,step:1,wrong:{'5':'ops-ltr'},
+        hint:'Which sign ranks higher, + or ÷? Do that job first.',why:'÷ goes before +: 12 ÷ 4 = 3, then 8 + 3 = 11. Going left to right would give 20 ÷ 4 = 5.'}}
+  ],
+
   turn:[
     {type:'teach',c:'ops-order',uses:['order-of-operations'],
       q:'Nibs says: “Always go left to right, like reading! Squawk.” What do we teach him about 2 + 3 × 4?',
@@ -246,7 +262,11 @@ NEXT.episode({
     {type:'order',c:'ops-order',q:'Put the steps for 2 + 3 × 4 in order.',items:['Find the × part','Work out 3 × 4 = 12','Add the 2 to get 14'],
       why:'The × part goes first. Then the single 2 is added to the 12.'},
     {type:'num',c:'ops-order',hard:true,q:'Brain-buster: work out 2 + 3 × 4². (4² means 4 squared, which is 4 × 4.)',a:50,min:0,max:160,step:1,wrong:{'146':'ops-power','80':'ops-ltr'},
-      why:'Squared first: 4 × 4 = 16. Then 3 × 16 = 48. Then 2 + 48 = 50.'}
+      why:'Squared first: 4 × 4 = 16. Then 3 × 16 = 48. Then 2 + 48 = 50.'},
+    /* transfer: the same idea in a new, everyday place ("New situation!") */
+    {type:'num',c:'ops-order',transfer:true,q:'At the funfair, one ride costs 5 tokens and one hot drink costs 3 tokens. You go on 1 ride and buy 4 drinks: 5 + 4 × 3. How many tokens?',a:17,unit:'tokens',min:0,max:40,step:1,wrong:{'27':'ops-ltr'},
+      hint:'4 × 3 is one group: four drinks at 3 tokens each. Work that out first.',
+      why:'4 drinks at 3 tokens is 4 × 3 = 12. Add the 5-token ride: 12 + 5 = 17. Going left to right gives 27, as if you bought 9 drinks!'}
   ],
 
   recall:[

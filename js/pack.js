@@ -63,6 +63,11 @@ window.PACK={
   /* a button on the home bench that leaves the lab for the family's learning site (optional; leave it out for none) */
   homeLink:{text:'🦉 Learn with Famza',href:'/learnwithfamza/maths/'},
 
+  /* ---- the ready check before a 12+ chapter (optional; a chapter can set its own `ready`, or ready:false). Never saved ---- */
+  ready:{skill:'times tables and sharing',qs:[
+    {type:'num',q:'What is 7 × 8?',a:56,min:0,max:100,step:1,hint:'Start from 7 × 10 = 70, then take away two 7s.',why:'7 × 8 = 56. (7 × 10 = 70, and 70 − 14 = 56.)'},
+    {type:'num',q:'Share 45 shells equally into 5 buckets. How many in each bucket? (That is 45 ÷ 5.)',a:9,unit:'shells',min:0,max:20,step:1,hint:'How many 5s make 45? Count up in 5s.',why:'5 × 9 = 45, so 45 ÷ 5 = 9.'}]},
+
   /* ---- toy types this subject uses (the checker fails an episode that uses another one) ---- */
   toyTypes:['canvas','sort']
 };
