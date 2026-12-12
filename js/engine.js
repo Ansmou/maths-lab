@@ -184,7 +184,7 @@ function home(){
    +'<div class="stageBox" id="hstage">'+stageSVG('',{})+'</div><div class="bubble" id="bub" style="position:absolute"></div>'
    +'<div class="shelf" id="shelf"></div><div class="shelfBoard"></div>'
    +'<div class="bench"><div class="crates" id="crates"></div>'
-   +'<div class="foot"><button class="btn sm" id="whoBtn" type="button">👤 '+esc(P.name||'Explorer')+' ▾</button><button class="btn sm" id="guBtn" type="button">📊 For grown-ups</button></div></div>';
+   +'<div class="foot"><button class="btn sm" id="whoBtn" type="button">👤 '+esc(P.name||'Explorer')+' ▾</button><button class="btn sm" id="guBtn" type="button">📊 For grown-ups</button>'+(PACK.homeLink?'<button class="btn sm" id="hlBtn" type="button">'+esc(PACK.homeLink.text)+'</button>':'')+'</div></div>';
   scr().innerHTML=h;
   var stg=$('hstage'),bub=$('bub');stg.appendChild(bub);bub.style.position='absolute';
   var sh='',ns=Math.max(6,gadgets.length+1);for(var i=0;i<ns;i++)sh+=gadgets[i]?'<div class="slot has" title="'+esc(gadgets[i])+'">'+ART.gadget(gadgets[i])+'</div>':'<div class="slot">?</div>';
@@ -210,6 +210,7 @@ function home(){
     else{castSfx(RIDDLER);teacherSay(pickOne(SOON));}
   };});
   bind('whoBtn',function(){go('who');});bind('guBtn',function(){go('gu',{});});
+  if(PACK.homeLink)bind('hlBtn',function(){SFX.tap();location.href=PACK.homeLink.href;});
   bub.onclick=function(){SFX.tap();teacherSay(pickOne(greets()));};
   typeText(bub,pickOne(greets()),TEACHER);
   clearInterval(homeTimer);homeTimer=setInterval(function(){if($('crates')&&!document.hidden&&Math.random()<.35)castSfx(RIDDLER);},9000);

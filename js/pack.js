@@ -58,7 +58,10 @@ window.PACK={
   helper:null,
 
   /* ---- the grown-ups page ---- */
-  grownups:{note:'Maths Lab builds the ideas behind Cambridge IGCSE Mathematics (0580, Core) from the very beginning, in short story cases with toys to play with. It aims at understanding, not drill: there are no timers and no speed scores. The early worlds use only the arithmetic and shapes the children already know; letters (algebra) arrive late, after patterns and mystery-number puzzles.',links:[]},
+  grownups:{note:'Maths Lab builds the ideas behind Cambridge IGCSE Mathematics (0580, Core) from the very beginning, in short story cases with toys to play with. It aims at understanding, not drill: there are no timers and no speed scores. The early worlds use only the arithmetic and shapes the children already know; letters (algebra) arrive late, after patterns and mystery-number puzzles.',links:[{href:'/learnwithfamza/maths/',text:'Topic pages with practice and exam help: Learn with Famza'}]},
+
+  /* a button on the home bench that leaves the lab for the family's learning site (optional; leave it out for none) */
+  homeLink:{text:'🦉 Learn with Famza',href:'/learnwithfamza/maths/'},
 
   /* ---- toy types this subject uses (the checker fails an episode that uses another one) ---- */
   toyTypes:['canvas','sort']
