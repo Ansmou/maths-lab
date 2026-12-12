@@ -247,3 +247,4 @@ button{font-family:inherit;color:inherit}
 .ageCard{text-align:center}
 .ageBig{display:inline-block;font-size:2rem;font-weight:800;color:#fff;background:#3f87c9;border-radius:18px;padding:4px 18px;margin:4px 0 8px}
 .ageBig.a12{background:#8a4fc9}
+.wkSteps li.wkLater{color:var(--ink2);font-style:italic;opacity:.75}
