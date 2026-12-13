@@ -20,6 +20,9 @@ window.PACK={
     juno:{name:'Juno',art:'juno',color:'#d9c2f5',voice:[310,.35],hold:'notebook'},
     nibs:{name:'Nibs',art:'nibs',color:'#ffd8a0',voice:[560,.3],small:true,sfx:'pop'},
     orla:{name:'Skipper Orla',art:'orla',color:'#bfe9c8',voice:[240,.4]},
+    plum:{name:'Mr Plum',art:'plum',color:'#d4f0c0',voice:[150,.35],hold:'plum'},
+    hector:{name:'Judge Hector',art:'hector',color:'#ffe0a3',voice:[200,.4]},
+    fortunato:{name:'The Great Fortunato',art:'fortunato',color:'#f4c2d7',voice:[160,.4],hold:'golddice'},
     narrator:{name:'The story',color:'#e8dcc8',voice:[230,.2]}
   },
   roles:{teacher:'dot',asker:'pip',pupil:'nibs',riddler:'juno'},

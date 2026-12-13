@@ -8,20 +8,46 @@
 if(!ART.ctx)ART.ctx={world:null,scene:null};
 
 /* ---------- people (a base outfit, plus a rain-gear outfit for World 1) ---------- */
+var SUNHAT='<ellipse cx="60" cy="31" rx="40" ry="8" fill="#e8c76a"/><path d="M38 31 Q38 6 60 6 Q82 6 82 31Z" fill="#f0d680"/><rect x="38" y="24" width="44" height="6" fill="#d94b3d"/>';
 var OUT={
   dot:{
     base:{skin:'#8d5a3b',hair:'bun',hairCol:'#d9d9d9',glasses:true,top:'#2b3a67',bottom:'#3b4a6b',shoes:'#5a3a22',
       extra:'<path d="M38 96 Q60 108 82 96 L82 106 Q60 118 38 106Z" fill="#e0a526"/><path d="M84 47 L93 37" stroke="#d9a21f" stroke-width="3" stroke-linecap="round"/>'},
     number:{skin:'#8d5a3b',hair:'bun',hairCol:'#d9d9d9',glasses:true,top:'#f2c230',bottom:'#3b4a6b',shoes:'#2d6a4f',
       extra:'<path d="M38 96 Q60 108 82 96 L82 106 Q60 118 38 106Z" fill="#e0a526"/><path d="M84 47 L93 37" stroke="#d9a21f" stroke-width="3" stroke-linecap="round"/>'}
+    ,market:{skin:'#8d5a3b',hair:'bun',hairCol:'#d9d9d9',glasses:true,top:'#9fd3e6',bottom:'#3b4a6b',shoes:'#5a3a22',
+      extra:'<path d="M38 96 Q60 108 82 96 L82 106 Q60 118 38 106Z" fill="#e0a526"/>'+SUNHAT},
+    measure:{skin:'#8d5a3b',hair:'bun',hairCol:'#d9d9d9',glasses:true,top:'#9fd3e6',bottom:'#3b4a6b',shoes:'#5a3a22',
+      extra:'<path d="M38 96 Q60 108 82 96 L82 106 Q60 118 38 106Z" fill="#e0a526"/>'+SUNHAT.replace(/<ellipse cx="60" cy="31" rx="40" ry="8"/,'<ellipse cx="60" cy="31" rx="46" ry="9"/>')},
+    fair:{skin:'#8d5a3b',hair:'bun',hairCol:'#d9d9d9',glasses:true,top:'#e98aa6',bottom:'#3b4a6b',shoes:'#5a3a22',
+      extra:'<path d="M38 96 Q60 108 82 96 L82 106 Q60 118 38 106Z" fill="#e0a526"/><g fill="#fff"><circle cx="54" cy="12" r="4"/><circle cx="66" cy="12" r="4"/><circle cx="60" cy="6" r="4"/><circle cx="60" cy="18" r="4"/></g><circle cx="60" cy="12" r="3" fill="#f2c230"/>'}
   },
   pip:{
     base:{skin:'#f1c7a1',hair:'cap',capCol:'#d94b3d',top:'#2a9d8f',bottom:'#34507b',shoes:'#7a4a2a'},
-    number:{skin:'#f1c7a1',hair:'cap',capCol:'#d94b3d',top:'#2f80c9',bottom:'#34507b',shoes:'#e8b22a'}
+    number:{skin:'#f1c7a1',hair:'cap',capCol:'#d94b3d',top:'#2f80c9',bottom:'#34507b',shoes:'#e8b22a'},
+    market:{skin:'#f1c7a1',hair:'cap',capCol:'#d94b3d',top:'#f2c230',bottom:'#34507b',shoes:'#7a4a2a'},
+    measure:{skin:'#f1c7a1',hair:'cap',capCol:'#d94b3d',top:'#f2c230',bottom:'#d9c08a',shoes:'#7a4a2a'},
+    fair:{skin:'#f1c7a1',hair:'cap',capCol:'#d94b3d',top:'#f2b134',bottom:'#34507b',shoes:'#7a4a2a',
+      extra:'<g fill="#fff"><circle cx="46" cy="116" r="3.5"/><circle cx="66" cy="124" r="3.5"/><circle cx="52" cy="140" r="3.5"/><circle cx="74" cy="144" r="3.5"/><circle cx="40" cy="132" r="3.5"/></g>'}
   },
   juno:{
     base:{skin:'#5b3a29',hair:'hijab',scarf:'#7b4bb3',top:'#f2b134',bottom:'#3b3560',shoes:'#4a2a5a'},
-    number:{skin:'#5b3a29',hair:'hijab',scarf:'#7b4bb3',top:'#e8742a',bottom:'#3b3560',shoes:'#7b4bb3'}
+    number:{skin:'#5b3a29',hair:'hijab',scarf:'#7b4bb3',top:'#e8742a',bottom:'#3b3560',shoes:'#7b4bb3'},
+    market:{skin:'#5b3a29',hair:'hijab',scarf:'#7b4bb3',top:'#9bd68a',bottom:'#3b3560',shoes:'#4a2a5a'},
+    measure:{skin:'#5b3a29',hair:'hijab',scarf:'#2a9d8f',top:'#ffffff',bottom:'#7b4bb3',shoes:'#4a2a5a'},
+    fair:{skin:'#5b3a29',hair:'hijab',scarf:'#7b4bb3',top:'#2a9d8f',bottom:'#3b3560',shoes:'#4a2a5a'}
+  },
+  plum:{
+    base:{skin:'#c98e66',hair:'short',hairCol:'#c98e66',top:'#ffffff',bottom:'#6b4a2e',shoes:'#3b2a1d',
+      extra:'<circle cx="43" cy="68" r="5" fill="#f0a0a0" opacity=".75"/><circle cx="77" cy="68" r="5" fill="#f0a0a0" opacity=".75"/><path d="M38 106 H82 L88 156 H32Z" fill="#4a9d4a"/><path d="M48 104 V110 M72 104 V110" stroke="#4a9d4a" stroke-width="4"/><rect x="48" y="126" width="24" height="14" rx="3" fill="#3d8a3d"/>'}
+  },
+  hector:{
+    base:{skin:'#c98e64',hair:'cap',capCol:'#ffffff',top:'#ffffff',bottom:'#22305a',shoes:'#c9a46a',
+      extra:'<g fill="#3f6fb0"><rect x="30" y="112" width="60" height="6"/><rect x="29" y="126" width="62" height="6"/><rect x="28" y="140" width="64" height="6"/></g><path d="M48 71 Q60 66 72 71 Q70 78 60 74 Q50 78 48 71Z" fill="#a9a9a9"/><path d="M52 100 Q60 130 72 108" stroke="#d94b3d" stroke-width="2.5" fill="none"/><rect x="68" y="106" width="14" height="8" rx="3" fill="#cfd5db"/>'}
+  },
+  fortunato:{
+    base:{skin:'#c68642',hair:'short',hairCol:'#111111',top:'#5a1f4a',bottom:'#1d1d2b',shoes:'#111111',
+      extra:'<path d="M26 98 Q10 150 22 176 L40 150 L40 108Z M94 98 Q110 150 98 176 L80 150 L80 108Z" fill="#14141e"/><path d="M26 100 Q16 150 24 172 L30 150Z M94 100 Q104 150 96 172 L90 150Z" fill="#c8302e"/><path d="M42 72 Q50 66 60 72 Q70 66 78 72 Q80 80 74 78 Q66 74 60 76 Q54 74 46 78 Q40 80 42 72Z" fill="#111"/><rect x="34" y="14" width="52" height="7" rx="3" fill="#111"/><rect x="42" y="0" width="36" height="17" rx="3" fill="#111"/><rect x="42" y="9" width="36" height="5" fill="#e0a526"/><path d="M70 112 l2 5 l5 0 l-4 3 l1.5 5 l-4.5 -3 l-4.5 3 l1.5 -5 l-4 -3 l5 0z" fill="#e0a526"/>'}
   },
   orla:{
     base:{skin:'#e0a982',hair:'cap',capCol:'#22305a',top:'#f2c230',bottom:'#22305a',shoes:'#2d4a6b',
@@ -39,6 +65,9 @@ ART.cast.dot=outfitted('dot');
 ART.cast.pip=outfitted('pip');
 ART.cast.juno=outfitted('juno');
 ART.cast.orla=outfitted('orla');
+ART.cast.plum=outfitted('plum');
+ART.cast.hector=outfitted('hector');
+ART.cast.fortunato=outfitted('fortunato');
 
 /* ---------- Nibs the puffin (100 x 100, small): faces happy cheer wow think smug worry ---------- */
 function puffin(f){
@@ -70,6 +99,7 @@ function puffin(f){
     +'<path d="M24 56 Q12 72 24 86 Q31 72 31 58Z" fill="'+K+'"/><path d="M76 56 Q88 72 76 86 Q69 72 69 58Z" fill="'+K+'"/>'
     +'<circle cx="50" cy="42" r="23" fill="'+K+'"/><ellipse cx="50" cy="47" rx="19" ry="15" fill="'+W+'"/>'
     +'<g class="eye" style="transform-box:fill-box;transform-origin:center">'+eyes+'</g>'+extra
+    +((ART.ctx&&ART.ctx.world==='measure')?'<g fill="#2b3a4a" opacity=".9"><circle cx="38" cy="39" r="7"/><circle cx="62" cy="39" r="7"/></g><path d="M45 39 H55 M31 38 L27 36 M69 38 L73 36" stroke="#2b3a4a" stroke-width="2"/>':'')
     +'<path d="M38 47 Q50 33 62 47 Q60 63 50 64 Q40 63 38 47Z" fill="'+O+'"/><path d="M38 47 Q50 33 62 47 L60 52 Q50 42 40 52Z" fill="#f6c453"/>'
     +'<path d="M45 51 L44 60 M50 49 L50 62 M55 51 L56 60" stroke="'+OD+'" stroke-width="1.8" stroke-linecap="round"/>'+mouth
     +'<path d="M29 31 Q30 9 50 9 Q70 9 71 31 Q50 25 29 31Z" fill="#d94b3d"/><rect x="28" y="27" width="44" height="8" rx="4" fill="#b83a30"/>'
@@ -195,4 +225,224 @@ ART.props.bun='<ellipse cx="50" cy="66" rx="40" ry="24" fill="#d99a52"/><path d=
   ART.props['tide-pole']=h+'<path d="M62 40 H76" stroke="#e2574c" stroke-width="2.4"/><text x="80" y="44" font-size="14" font-weight="700" fill="#3b2a1d" font-family="Quicksand,sans-serif">0</text>';
   ART.props['brass-bracket-key']='<path d="M24 26 Q6 50 24 74" fill="none" stroke="#c9962a" stroke-width="9" stroke-linecap="round"/><path d="M48 26 Q66 50 48 74" fill="none" stroke="#c9962a" stroke-width="9" stroke-linecap="round"/><rect x="48" y="45" width="46" height="9" rx="3" fill="#c9962a"/><rect x="76" y="54" width="8" height="12" rx="2" fill="#c9962a"/><rect x="87" y="54" width="7" height="16" rx="2" fill="#c9962a"/><circle cx="36" cy="50" r="3" fill="#a67b1c"/>';
 })();
+
+/* ======================= Worlds 2 to 4: shared scene helpers ======================= */
+function skyBox(id,o,day,dusk,night,h){
+  var s=o.sky==='night'?night:(o.sky==='dusk'?dusk:day);
+  return '<defs><linearGradient id="'+id+(o.sky||'d')+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+s[0]+'"/><stop offset="1" stop-color="'+s[1]+'"/></linearGradient></defs><rect width="800" height="'+(h||240)+'" fill="url(#'+id+(o.sky||'d')+')"/>'
+    +(o.sky==='night'?stars(STARS):'');
+}
+function bunting(y,cols,x0,x1){
+  var h='<path d="M'+x0+' '+y+' Q'+((x0+x1)/2)+' '+(y+34)+' '+x1+' '+y+'" fill="none" stroke="#6b4426" stroke-width="2"/>',n=14,i,t,x,yy;
+  for(i=0;i<n;i++){t=(i+.5)/n;x=x0+(x1-x0)*t;yy=y+34*2*t*(1-t)+2;
+    h+='<path d="M'+(x-9)+' '+(yy-1)+' L'+(x+9)+' '+(yy-1)+' L'+x+' '+(yy+18)+'Z" fill="'+cols[i%cols.length]+'"/>';}
+  return h;
+}
+function awning(x,y,w,c1,c2,n){
+  var h='',i,sw=w/n;
+  for(i=0;i<n;i++)h+='<path d="M'+(x+i*sw)+' '+y+' h'+sw+' v26 q'+(-sw/2)+' 10 '+(-sw)+' 0Z" fill="'+(i%2?c2:c1)+'"/>';
+  return h+'<rect x="'+x+'" y="'+(y-6)+'" width="'+w+'" height="7" rx="2" fill="#6b4426"/>';
+}
+function seaStrip(y,h,col,wcol){
+  return '<rect y="'+y+'" width="800" height="'+h+'" fill="'+col+'"/><g stroke="'+(wcol||'#fff')+'" stroke-width="2" opacity=".3" fill="none"><path d="M120 '+(y+12)+' q15 -6 30 0 t30 0"/><path d="M330 '+(y+24)+' q15 -6 30 0 t30 0"/><path d="M560 '+(y+10)+' q15 -6 30 0 t30 0"/><path d="M700 '+(y+26)+' q15 -6 30 0 t30 0"/></g>';
+}
+function floorPlanks(y,c,l){
+  return '<rect y="'+y+'" width="800" height="'+(340-y)+'" fill="'+c+'"/><g stroke="'+l+'" stroke-width="2"><path d="M0 '+(y+24)+' H800 M0 '+(y+50)+' H800"/><path d="M90 '+y+' v24 M250 '+y+' v24 M410 '+y+' v24 M570 '+y+' v24 M730 '+y+' v24 M170 '+(y+24)+' v26 M330 '+(y+24)+' v26 M490 '+(y+24)+' v26 M650 '+(y+24)+' v26"/></g>';
+}
+function crateOf(x,y,w,h,items){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="#b98a5c" stroke="#8a5a34" stroke-width="3"/>'+(items||'');}
+function dots(x,y,n,gap,r,col){var s='',i;for(i=0;i<n;i++)s+='<circle cx="'+(x+i*gap)+'" cy="'+(y+(i%2)*4)+'" r="'+r+'" fill="'+col+'"/>';return s;}
+function tag(x,y,t){return '<path d="M'+x+' '+y+' v-22" stroke="#6b4426" stroke-width="2"/><rect x="'+(x-13)+'" y="'+(y-34)+'" width="26" height="14" rx="3" fill="#fff6dc" stroke="#8a5a34" stroke-width="1.5"/><text x="'+x+'" y="'+(y-23)+'" font-size="9" font-weight="700" text-anchor="middle" fill="#3b2a1d" font-family="Quicksand,sans-serif">'+t+'</text>';}
+
+/* ---------- World 2: the harbour market ---------- */
+ART.scenes.market=function(o){
+  var h=skyBox('mlmk',o,['#8fd0f5','#e6f4fb'],['#e98a6a','#ffd9a0'],['#12183a','#2b3a6e'],200)
+    +(o.sky?'':'<circle cx="690" cy="56" r="24" fill="#fff3b0"/>')
+    +seaStrip(120,60,o.sky==='night'?'#16224f':'#3f8fc9')
+    +'<rect y="176" width="800" height="90" fill="#d8c9a8"/><rect y="170" width="800" height="8" fill="#b7a684"/>'
+    +'<path d="M0 266 H800" stroke="#b7a684" stroke-width="2"/><rect y="266" width="800" height="74" fill="#c4b390"/><g stroke="#a8977a" stroke-width="2"><path d="M0 292 H800 M0 318 H800 M80 266 v26 M240 266 v26 M400 266 v26 M560 266 v26 M720 266 v26 M160 292 v26 M320 292 v26 M480 292 v26 M640 292 v26"/></g>'
+    +bunting(8,['#e2574c','#f2c230','#3f87c9','#5fa84f'],-10,810)
+    /* left stalls */
+    +awning(20,92,170,'#e2574c','#fff6dc',6)+'<rect x="26" y="128" width="158" height="46" fill="#a9763f"/>'+dots(44,124,6,22,8,'#e2574c')+dots(50,114,5,22,7,'#f2b134')+tag(120,170,'£2')
+    +awning(210,92,150,'#5fa84f','#fff6dc',6)+'<rect x="214" y="128" width="142" height="46" fill="#a9763f"/><g fill="#9fb6c9"><ellipse cx="250" cy="146" rx="20" ry="7"/><ellipse cx="300" cy="150" rx="20" ry="7"/></g><rect x="224" y="158" width="124" height="12" fill="#e8f4fb"/>'
+    /* shell stall */
+    +awning(380,92,130,'#3f87c9','#fff6dc',5)+'<rect x="384" y="128" width="122" height="46" fill="#a9763f"/><g fill="#f4c9b0"><circle cx="410" cy="148" r="9"/><circle cx="440" cy="150" r="8"/><circle cx="470" cy="148" r="9"/></g>'+tag(446,170,'5p')
+    /* Plum's stall */
+    +awning(560,86,230,'#4a9d4a','#fff6dc',8)+'<rect x="566" y="124" width="218" height="52" fill="#a9763f"/>'
+    +'<g><circle cx="690" cy="138" r="17" fill="#fff6dc" stroke="#6b7480" stroke-width="4"/><path d="M690 138 L698 128" stroke="#c43a30" stroke-width="2.5" stroke-linecap="round"/><rect x="684" y="154" width="12" height="18" fill="#6b7480"/></g>'
+    +'<rect x="726" y="150" width="26" height="22" rx="3" fill="#3b4a6b"/><rect x="730" y="154" width="18" height="7" fill="#9fd3a0"/><ellipse cx="600" cy="168" rx="20" ry="5" fill="#c9962a"/>'+dots(590,160,4,10,5,'#e8c76a')
+    +crateOf(740,176,40,28,'<circle cx="752" cy="184" r="7" fill="#8b3a8f"/><circle cx="768" cy="184" r="7" fill="#8b3a8f"/>')
+    +'<rect x="40" y="176" width="46" height="30" rx="3" fill="#b98a5c" stroke="#8a5a34" stroke-width="3"/>';
+  return h+(o.inner||'');
+};
+ART.scenes.cafe=function(o){
+  var h=skyBox('mlcf',o,['#8fd0f5','#e6f4fb'],['#e98a6a','#ffd9a0'],['#12183a','#2b3a6e'],150)
+    +(o.sky?'':'<circle cx="640" cy="50" r="22" fill="#fff3b0"/>')
+    +seaStrip(96,86,o.sky==='night'?'#16224f':'#3f8fc9')
+    +'<g><path d="M200 112 L240 112 L220 80Z" fill="#fff6dc"/><path d="M180 112 H260 L250 122 H190Z" fill="#e2574c"/><path d="M220 80 V60 M220 62 L238 68 L220 74Z" stroke="#6b4426" fill="#f2c230"/></g>'
+    +'<g><path d="M520 112 L552 112 L540 88Z" fill="#fff6dc"/><path d="M506 112 H566 L558 120 H514Z" fill="#3f87c9"/></g>'
+    +'<rect y="170" width="800" height="22" fill="#e8dcc8"/><rect y="164" width="800" height="9" fill="#f6efe0"/><g stroke="#cbbba0" stroke-width="2"><path d="M60 170 v22 M200 170 v22 M340 170 v22 M480 170 v22 M620 170 v22 M760 170 v22"/></g>'
+    +floorPlanks(192,'#c99a6b','#b8885a').replace('height="148"','height="148"')
+    /* umbrella */
+    +'<g><path d="M392 134 V200" stroke="#6b4426" stroke-width="5"/><path d="M300 120 Q400 50 500 120Z" fill="#e2574c"/><path d="M300 120 Q330 76 400 74 Q356 84 350 120Z M500 120 Q470 76 400 74 Q444 84 450 120Z" fill="#fff6dc"/><path d="M300 120 q25 12 50 0 q25 12 50 0 q25 12 50 0 q25 12 50 0" fill="#e2574c"/></g>'
+    /* chalkboard menu */
+    +'<g><path d="M120 214 L110 266 M170 214 L180 266" stroke="#6b4426" stroke-width="5" stroke-linecap="round"/><rect x="110" y="170" width="70" height="52" rx="4" fill="#2f5d4a" stroke="#8a5a34" stroke-width="5"/><g stroke="#f3f1e6" stroke-width="2.4" stroke-linecap="round"><path d="M120 184 h40 M120 196 h50 M120 208 h30"/></g></g>'
+    /* table with food */
+    +'<g><ellipse cx="640" cy="214" rx="74" ry="14" fill="#f2efe6" stroke="#b8a888" stroke-width="3"/><rect x="636" y="226" width="8" height="40" fill="#8f8a84"/><ellipse cx="640" cy="268" rx="26" ry="5" fill="#8f8a84"/>'
+    +'<ellipse cx="610" cy="206" rx="22" ry="7" fill="#e0a526" stroke="#c98a22" stroke-width="2"/><path d="M602 206 q8 -5 16 0 q-8 5 -16 0Z" fill="#fff6dc"/>'
+    +'<rect x="640" y="196" width="40" height="16" rx="2" fill="#a9763f"/><g stroke="#fff6dc" stroke-width="1.6"><path d="M653 196 v16 M666 196 v16 M640 204 h40"/></g>'
+    +'<rect x="690" y="188" width="18" height="24" rx="4" fill="#d8eef2" opacity=".85" stroke="#7aa6b0" stroke-width="2"/><g fill="#f4c9b0"><circle cx="696" cy="206" r="3"/><circle cx="703" cy="204" r="3"/><circle cx="699" cy="198" r="3"/></g>'
+    +'<path d="M594 198 h-10 v-12 h16 v12Z" fill="#cfd5db" stroke="#6b7480" stroke-width="2"/><rect x="580" y="204" width="24" height="6" rx="2" fill="#6b7480"/><rect x="584" y="196" width="16" height="6" fill="#9fd3a0"/></g>';
+  return h+(o.inner||'');
+};
+
+/* ---------- World 3: beach and boatyard ---------- */
+ART.scenes.sandbeach=function(o){
+  var h=skyBox('mlsb',o,['#7ec8f2','#d9eefa'],['#e0775a','#ffc27a'],['#12183a','#2b3a6e'],150)
+    +(o.sky==='dusk'?'<circle cx="640" cy="130" r="30" fill="#ffd27a" opacity=".9"/>':(o.sky==='night'?'':'<circle cx="690" cy="52" r="30" fill="#fff3a0"/><circle cx="690" cy="52" r="42" fill="#fff3a0" opacity=".25"/>'))
+    +'<g fill="#fff" opacity=".6"><ellipse cx="200" cy="46" rx="44" ry="11"/><ellipse cx="236" cy="38" rx="26" ry="9"/></g>'
+    +seaStrip(112,52,o.sky==='dusk'?'#7a5aa8':(o.sky==='night'?'#16224f':'#3f9fd0'))
+    +'<path d="M440 120 Q500 108 560 124 L560 134 H440Z" fill="#8a9a5a"/><g><path d="M492 112 L496 80 H506 L510 112Z" fill="#f2efe6"/><rect x="494" y="92" width="14" height="5" fill="#d94b3d"/><rect x="493" y="74" width="16" height="7" fill="#ffe27a"/><path d="M491 74 L501 66 L511 74Z" fill="#3b3f4a"/></g>'
+    +'<rect y="160" width="800" height="180" fill="'+(o.sky==='night'?'#8a7a5e':'#f0dca8')+'"/><path d="M0 160 q40 8 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 V166 H0Z" fill="#fff" opacity=".6"/>'
+    +'<g stroke="#c9a96a" stroke-width="1.6" stroke-dasharray="6 5" opacity=".7"><path d="M0 230 H800 M0 290 H800 M120 170 L60 340 M300 170 L270 340 M480 170 L480 340 M660 170 L690 340"/></g>'
+    /* beach huts */
+    +'<g><rect x="30" y="106" width="52" height="54" fill="#fff6dc"/><path d="M24 106 L56 84 L88 106Z" fill="#e2574c"/><rect x="46" y="124" width="20" height="36" fill="#3f87c9"/></g>'
+    +'<g><rect x="96" y="112" width="46" height="48" fill="#f2c230"/><path d="M90 112 L119 92 L148 112Z" fill="#3f87c9"/><rect x="108" y="128" width="18" height="32" fill="#fff6dc"/></g>'
+    /* dune steps */
+    +'<path d="M150 160 H240 L240 150 H210 L210 142 H180 L180 134 H150Z" fill="#e3cb92"/>'
+    /* Starfish tower in fence (left) */
+    +'<g><rect x="150" y="214" width="120" height="54" rx="2" fill="none" stroke="#8a5a34" stroke-width="3" stroke-dasharray="10 4"/><rect x="190" y="176" width="40" height="72" fill="#e8c27a"/><path d="M190 176 h8 v-8 h8 v8 h8 v-8 h8 v8 h8 Z" fill="#e8c27a"/><path d="M210 168 V148" stroke="#6b4a2a" stroke-width="3"/><path d="M210 148 L228 154 L210 160Z" fill="#e2574c"/><g fill="#8a5a34"><rect x="148" y="212" width="6" height="12"/><rect x="266" y="212" width="6" height="12"/><rect x="148" y="262" width="6" height="12"/><rect x="266" y="262" width="6" height="12"/></g></g>'
+    /* Limpet long low fort (right) */
+    +'<g><rect x="500" y="244" width="230" height="22" rx="2" fill="none" stroke="#8a5a34" stroke-width="3" stroke-dasharray="10 4"/><path d="M510 252 V226 H530 V234 H550 V226 H570 V234 H590 V226 H610 V234 H630 V226 H650 V234 H670 V226 H690 V252Z" fill="#dcb86a"/><path d="M690 226 V208" stroke="#6b4a2a" stroke-width="3"/><path d="M690 208 L706 214 L690 220Z" fill="#3f87c9"/></g>'
+    /* judges' table: tape measure and towels */
+    +'<g><rect x="340" y="196" width="120" height="10" rx="2" fill="#8a5a34"/><path d="M346 206 L338 250 M454 206 L462 250" stroke="#6b4426" stroke-width="5"/><circle cx="364" cy="190" r="11" fill="#f2c230" stroke="#c98a22" stroke-width="2"/><path d="M375 192 H400 V188 H375" fill="#fff6dc" stroke="#6b7480" stroke-width="1"/><g><rect x="416" y="190" width="26" height="7" fill="#fff6dc" stroke="#3f87c9" stroke-width="1.5"/><rect x="418" y="183" width="26" height="7" fill="#fff6dc" stroke="#e2574c" stroke-width="1.5"/><rect x="415" y="176" width="26" height="7" fill="#fff6dc" stroke="#3f87c9" stroke-width="1.5"/></g></g>';
+  return h+(o.inner||'');
+};
+ART.scenes.boatyard=function(o){
+  var h='<rect width="800" height="340" fill="#d9c49a"/><g stroke="#c4ad7e" stroke-width="2"><path d="M60 0 V266 M150 0 V266 M240 0 V266 M330 0 V266 M420 0 V266 M510 0 V266 M600 0 V266 M690 0 V266 M780 0 V266"/></g>'
+    +'<path d="M0 40 H800 V0 H0Z" fill="#8a5a34"/><path d="M0 40 H800" stroke="#6b4426" stroke-width="6"/><g stroke="#6b4426" stroke-width="3"><path d="M100 0 V40 M300 0 V40 M500 0 V40 M700 0 V40"/></g>'
+    /* tools on the wall */
+    +'<g stroke="#6b4426" stroke-width="3" stroke-linecap="round"><path d="M240 56 V96"/><path d="M230 52 H250"/><path d="M340 54 L340 100 M330 54 H350"/><rect x="394" y="58" width="12" height="34" fill="#8a5a34" stroke="none"/><path d="M386 58 h28" /></g><rect x="530" y="56" width="50" height="12" rx="3" fill="#cfd5db"/><path d="M552 68 V92" stroke="#8a5a34" stroke-width="6"/>'
+    /* boats on stands */
+    +'<g><path d="M60 150 Q120 190 200 150Z" fill="#3f87c9"/><path d="M60 150 H200" stroke="#fff6dc" stroke-width="5"/><path d="M130 150 V100 L168 140Z" fill="#fff6dc"/><path d="M92 176 L84 206 M170 176 L178 206" stroke="#6b4426" stroke-width="6"/></g>'
+    +'<g><path d="M570 150 Q640 192 720 150Z" fill="#e2574c"/><path d="M570 150 H720" stroke="#fff6dc" stroke-width="5"/><path d="M646 150 V104 L682 142Z" fill="#f2c230"/><path d="M604 176 L596 206 M694 176 L702 206" stroke="#6b4426" stroke-width="6"/></g>'
+    +'<rect y="236" width="800" height="104" fill="#a07a4a"/><g stroke="#85632f" stroke-width="2"><path d="M0 262 H800 M0 290 H800 M0 316 H800 M120 236 v26 M300 236 v26 M480 236 v26 M660 236 v26 M210 262 v28 M390 262 v28 M570 262 v28"/></g>'
+    /* bench with card and cubes */
+    +'<g><rect x="250" y="206" width="200" height="12" rx="3" fill="#8a5a34"/><path d="M262 218 V250 M438 218 V250" stroke="#6b4426" stroke-width="6"/><rect x="270" y="196" width="60" height="8" fill="#fff6dc" stroke="#cbbba0"/><rect x="274" y="190" width="60" height="8" fill="#f6e3a0" stroke="#cbbba0"/>'
+    +crateOf(360,180,70,28,'<rect x="368" y="170" width="12" height="12" fill="#e2574c"/><rect x="384" y="170" width="12" height="12" fill="#3f87c9"/><rect x="400" y="170" width="12" height="12" fill="#5fa84f"/><rect x="376" y="158" width="12" height="12" fill="#f2c230"/><rect x="392" y="158" width="12" height="12" fill="#e2574c"/>')+'</g>'
+    /* water tank, ropes */
+    +'<g><rect x="30" y="196" width="76" height="60" rx="6" fill="#bfe0f0" opacity=".85" stroke="#6b7480" stroke-width="4"/><rect x="34" y="214" width="68" height="38" fill="#3f8fc9" opacity=".6"/></g>'
+    +'<g fill="none" stroke="#b8905a" stroke-width="5"><ellipse cx="620" cy="238" rx="26" ry="9"/><ellipse cx="620" cy="228" rx="24" ry="8"/><ellipse cx="620" cy="218" rx="22" ry="7"/></g>';
+  return h+(o.inner||'');
+};
+
+/* ---------- World 4: the summer fair ---------- */
+function fairLights(y,n,x0,x1,on){
+  var h='<path d="M'+x0+' '+y+' Q'+((x0+x1)/2)+' '+(y+30)+' '+x1+' '+y+'" fill="none" stroke="#3b2a1d" stroke-width="2"/>',i,t,x,yy,c=['#ffd27a','#ff9fb2','#9fe0ff','#b6f2a0'];
+  for(i=0;i<n;i++){t=(i+.5)/n;x=x0+(x1-x0)*t;yy=y+30*2*t*(1-t)+4;
+    h+=(on?'<circle cx="'+x+'" cy="'+yy+'" r="9" fill="'+c[i%4]+'" opacity=".3"/>':'')+'<circle cx="'+x+'" cy="'+yy+'" r="4.5" fill="'+c[i%4]+'"/>';}
+  return h;
+}
+ART.scenes.fair=function(o){
+  var night=o.sky==='night',h=skyBox('mlfa',o,['#f2a266','#ffd9a0'],['#f2a266','#ffc9a0'],['#0c1030','#2b3a6e'],150)
+    +(o.sky==='night'||o.sky==='dusk'||!o.sky?'':'')
+    +'<rect y="96" width="800" height="60" fill="'+(night?'#1c2a5a':'#7a5aa8')+'"/>'
+    +(night?'':'<circle cx="400" cy="100" r="26" fill="#ffd27a" opacity=".8"/>')
+    +'<rect y="150" width="800" height="14" fill="#7a5a3a"/><g stroke="#5a3a22" stroke-width="3"><path d="M0 132 H800"/><path d="M40 132 V158 M120 132 V158 M200 132 V158 M280 132 V158 M360 132 V158 M440 132 V158 M520 132 V158 M600 132 V158 M680 132 V158 M760 132 V158"/></g>'
+    +floorPlanks(164,'#b58a5a','#9a7248')+'<path d="M0 164 H800" stroke="#8a5a34" stroke-width="4"/>'
+    +bunting(6,['#e2574c','#f2c230','#3f87c9'],-10,810)+fairLights(48,14,0,800,night)
+    /* tombola stall (left) */
+    +'<g><rect x="40" y="110" width="140" height="70" fill="#a9763f"/>'+awning(30,86,160,'#e2574c','#fff6dc',8)+'<g transform="translate(110 138)"><rect x="-22" y="-16" width="44" height="32" rx="6" fill="#f2c230" stroke="#c98a22" stroke-width="3"/><path d="M-22 -8 H22 M-22 4 H22" stroke="#e2574c" stroke-width="3"/><path d="M26 0 h12" stroke="#6b7480" stroke-width="4" stroke-linecap="round"/></g></g>'
+    /* Fortunato's stall with spinner wheel */
+    +'<g><rect x="480" y="112" width="170" height="68" fill="#5a1f4a"/>'+awning(470,86,190,'#3f87c9','#e2574c',8)+'<g transform="translate(565 142) scale(.5) translate(-50 -52)">'+ART.props.spinner+'</g><path d="M540 168 h50" stroke="#e0a526" stroke-width="3"/></g>'
+    /* duck tub, hoopla pegs */
+    +'<g><ellipse cx="260" cy="190" rx="44" ry="14" fill="#3f87c9" stroke="#2e6ea8" stroke-width="4"/><g fill="#f2c230"><circle cx="244" cy="184" r="8"/><circle cx="262" cy="186" r="8"/><circle cx="280" cy="184" r="7"/></g><g fill="#f29a4a"><path d="M236 184 l-6 2 l6 2Z M254 186 l-6 2 l6 2Z"/></g></g>'
+    +'<g stroke="#8a5a34" stroke-width="5" stroke-linecap="round"><path d="M360 186 v-14 M386 186 v-14 M412 186 v-14"/></g>'
+    /* Wish Wall */
+    +'<g><rect x="680" y="100" width="100" height="82" rx="4" fill="#a9763f" stroke="#6b4426" stroke-width="4"/><g><rect x="690" y="110" width="20" height="14" fill="#fff6dc"/><rect x="716" y="108" width="20" height="14" fill="#ffd1dc" transform="rotate(4 726 115)"/><rect x="742" y="112" width="20" height="14" fill="#cfe9ff"/><rect x="692" y="132" width="20" height="14" fill="#cfe9ff"/><rect x="718" y="130" width="20" height="14" fill="#fff6dc"/><rect x="744" y="132" width="20" height="14" fill="#ffe9a8"/><rect x="700" y="152" width="20" height="14" fill="#ffd1dc"/><rect x="728" y="152" width="20" height="14" fill="#fff6dc"/></g></g>';
+  return h+(o.inner||'');
+};
+ART.scenes.prizetent=function(o){
+  var h='<rect width="800" height="340" fill="#f3ead8"/>';
+  for(var i=0;i<10;i++)h+='<path d="M'+(i*80)+' 0 h80 v266 h-80Z" fill="'+(i%2?'#fff6dc':'#e2574c')+'" opacity=".85"/>';
+  h+='<path d="M0 0 H800 V30 Q750 50 700 30 Q650 50 600 30 Q550 50 500 30 Q450 50 400 30 Q350 50 300 30 Q250 50 200 30 Q150 50 100 30 Q50 50 0 30Z" fill="#c43a30"/>'
+    +'<rect y="266" width="800" height="74" fill="#c9a46a"/><g stroke="#b08a52" stroke-width="2"><path d="M0 292 H800 M0 318 H800"/></g>'
+    /* stage with curtain + gold star backdrop */
+    +'<g><rect x="280" y="90" width="240" height="116" fill="#3a2a6e"/><path d="M400 100 l9 22 l24 2 l-18 16 l6 24 l-21 -13 l-21 13 l6 -24 l-18 -16 l24 -2Z" fill="#f2c230"/><path d="M280 90 H336 Q320 150 332 206 H280Z M520 90 H464 Q480 150 468 206 H520Z" fill="#c8302e"/><rect x="270" y="206" width="260" height="14" fill="#8a5a34"/></g>'
+    /* tally board, bar chart, scoreboard (left) */
+    +'<g><rect x="40" y="92" width="96" height="76" rx="4" fill="#2f5d4a" stroke="#8a5a34" stroke-width="5"/><g stroke="#f3f1e6" stroke-width="2.4" stroke-linecap="round"><path d="M56 110 v18 M62 110 v18 M68 110 v18 M74 110 v18 M52 120 l28 -4 M96 110 v18 M102 110 v18"/><path d="M56 144 v14 M62 144 v14 M68 144 v14"/></g></g>'
+    +'<g><rect x="150" y="96" width="96" height="76" rx="3" fill="#fff6dc" stroke="#8a5a34" stroke-width="4"/><path d="M164 160 H232" stroke="#3b2a1d" stroke-width="2"/><rect x="170" y="130" width="14" height="30" fill="#e2574c"/><rect x="190" y="112" width="14" height="48" fill="#3f87c9"/><rect x="210" y="122" width="14" height="38" fill="#5fa84f"/></g>'
+    +'<g><rect x="560" y="96" width="96" height="76" rx="4" fill="#2f5d4a" stroke="#8a5a34" stroke-width="5"/><g fill="#f3f1e6" font-family="Quicksand,sans-serif" font-weight="700" font-size="14"><text x="572" y="122">Reds 12</text><text x="572" y="146">Blues 9</text></g></g>'
+    /* prize table */
+    +'<g><rect x="600" y="214" width="150" height="10" rx="3" fill="#8a5a34"/><path d="M610 224 v40 M740 224 v40" stroke="#6b4426" stroke-width="6"/><g><circle cx="630" cy="204" r="9" fill="#c98a45"/><circle cx="630" cy="190" r="6" fill="#c98a45"/><circle cx="670" cy="204" r="9" fill="#5fa84f"/><rect x="694" y="198" width="14" height="16" rx="3" fill="#a9d8f0"/><circle cx="728" cy="206" r="8" fill="#e2574c"/><rect x="654" y="210" width="14" height="4" fill="#f2c230"/></g></g>';
+  return h+(o.inner||'');
+};
+
+/* ---------- Worlds 2 to 4: gadgets and props (100 x 100) ---------- */
+(function(){
+  var P=ART.props,i,h,T='font-family="Quicksand,sans-serif" font-weight="700"';
+  /* World 2 */
+  h='<circle cx="50" cy="54" r="38" fill="#cfd5db" stroke="#6b7480" stroke-width="4"/><circle cx="50" cy="54" r="32" fill="#eef2f5"/>';
+  for(i=0;i<8;i++)h+='<path d="M50 54 L'+(50+32*Math.cos(i*Math.PI/4))+' '+(54+32*Math.sin(i*Math.PI/4))+'" stroke="#8a97a3" stroke-width="2"/>';
+  P['pie-cutter']=h+'<circle cx="50" cy="54" r="6" fill="#6b7480"/><rect x="43" y="4" width="14" height="20" rx="6" fill="#a9763f"/><rect x="46" y="20" width="8" height="12" fill="#6b7480"/>';
+  h='';[['#fff2c8',10,2],['#fff7a8',38,4],['#bfe3f4',66,8]].forEach(function(r){
+    h+='<rect x="8" y="'+r[1]+'" width="84" height="22" rx="3" fill="'+r[0]+'" stroke="#c9b98a" stroke-width="1.5"/><rect x="8" y="'+r[1]+'" width="'+(84/r[2]*1)+'" height="22" fill="#f29a4a" opacity=".85"/>';
+    for(var k=1;k<r[2];k++)h+='<path d="M'+(8+84*k/r[2])+' '+r[1]+' v22" stroke="#8a6a4a" stroke-width="1.4" stroke-dasharray="3 2"/>';});
+  P['folding-strips']=h;
+  P['coin-splitter']='<path d="M20 34 H80 L56 62 H44Z" fill="#c9962a" stroke="#a67b1c" stroke-width="3"/><circle cx="50" cy="20" r="14" fill="#f2c230" stroke="#c98a22" stroke-width="3"/><text x="50" y="25" font-size="13" text-anchor="middle" fill="#8a5a1a" '+T+'>£1</text><rect x="46" y="60" width="8" height="8" fill="#a67b1c"/><g fill="#d5dbe1" stroke="#9aa5ad" stroke-width="1.5"><circle cx="14" cy="88" r="7"/><circle cx="29" cy="84" r="7"/><circle cx="42" cy="82" r="7"/><circle cx="58" cy="82" r="7"/><circle cx="71" cy="84" r="7"/><circle cx="86" cy="88" r="7"/></g><g fill="#d5dbe1" stroke="#9aa5ad" stroke-width="1.5"><circle cx="28" cy="94" r="5"/><circle cx="50" cy="92" r="5"/><circle cx="72" cy="94" r="5"/><circle cx="50" cy="72" r="5"/></g>';
+  P['half-way-board']='<rect x="8" y="22" width="84" height="60" rx="6" fill="#c99a62" stroke="#8a5a34" stroke-width="4"/><path d="M50 22 V82" stroke="#e2574c" stroke-width="6"/><text x="29" y="62" font-size="32" text-anchor="middle" fill="#3b2a1d" '+T+'>&lt;</text><text x="71" y="62" font-size="32" text-anchor="middle" fill="#3b2a1d" '+T+'>&gt;</text>';
+  h='<rect x="10" y="10" width="80" height="80" fill="#fff" stroke="#3b2a1d" stroke-width="2"/><rect x="10" y="10" width="80" height="40" fill="#5fc4b8"/><rect x="10" y="10" width="40" height="40" fill="#2a8f85"/><g stroke="#3b2a1d" stroke-width="1" opacity=".7">';
+  for(i=1;i<10;i++)h+='<path d="M'+(10+i*8)+' 10 V90 M10 '+(10+i*8)+' H90"/>';
+  P['hundred-square-grid']=h+'</g>';
+  P['honest-scales']='<rect x="12" y="60" width="76" height="28" rx="8" fill="#e8ecef" stroke="#9aa5ad" stroke-width="3"/><rect x="26" y="64" width="48" height="18" rx="3" fill="#2f5d4a"/><text x="50" y="78" font-size="14" text-anchor="middle" fill="#8ff0a0" '+T+'>496</text><text x="50" y="87" font-size="7" text-anchor="middle" fill="#6b7480" '+T+'>500</text><rect x="46" y="44" width="8" height="16" fill="#9aa5ad"/><ellipse cx="50" cy="42" rx="38" ry="8" fill="#cfd5db" stroke="#9aa5ad" stroke-width="3"/>';
+  P['complaints-book']='<rect x="14" y="16" width="72" height="68" rx="5" fill="#c43a30"/><path d="M50 16 V84" stroke="#8f2a22" stroke-width="3"/><rect x="20" y="22" width="60" height="56" fill="#fff6dc"/><path d="M26 34 h20 M26 46 h20 M26 58 h20 M26 70 h20 M56 34 h20 M56 46 h20 M56 58 h20" stroke="#c9b98a" stroke-width="3"/><path d="M27 30 l3 3 l5 -6 M27 42 l3 3 l5 -6 M27 54 l3 3 l5 -6" fill="none" stroke="#5fa84f" stroke-width="2.4"/>';
+  P.plum='<ellipse cx="50" cy="58" rx="30" ry="30" fill="#7a3a8f"/><path d="M34 44 Q38 34 48 32" fill="none" stroke="#b97ac9" stroke-width="5" stroke-linecap="round" opacity=".7"/><path d="M50 30 Q50 20 56 12" stroke="#6b4a2a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M54 18 Q70 6 80 18 Q66 28 54 18Z" fill="#5fa84f"/>';
+  P['fish-pie']='<ellipse cx="50" cy="56" rx="42" ry="34" fill="#d9a04a" stroke="#a96a2a" stroke-width="3"/><ellipse cx="50" cy="56" rx="32" ry="25" fill="#e8b860"/><path d="M32 56 Q46 42 62 56 Q46 70 32 56Z M62 56 L74 46 V66Z" fill="#c98a45"/><circle cx="42" cy="54" r="2.4" fill="#3b2a1d"/>';
+  P.cherries='<path d="M30 40 Q36 14 52 10 Q66 12 70 40" fill="none" stroke="#5fa84f" stroke-width="3"/><circle cx="32" cy="48" r="11" fill="#c8222e"/><circle cx="68" cy="48" r="11" fill="#c8222e"/><path d="M28 44 q3 -3 6 0" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/><path d="M12 56 H88 L82 92 H18Z" fill="#e8d9b0" stroke="#c9b98a" stroke-width="2"/><text x="50" y="80" font-size="14" text-anchor="middle" fill="#6b4426" '+T+'>500 g</text>';
+  P.melon='<path d="M8 54 A38 38 0 0 0 84 54Z" fill="#5fa84f"/><path d="M14 54 A32 32 0 0 0 78 54Z" fill="#f4b27a"/><g fill="#3b2a1d"><ellipse cx="32" cy="62" rx="2" ry="3"/><ellipse cx="46" cy="68" rx="2" ry="3"/><ellipse cx="60" cy="62" rx="2" ry="3"/></g><path d="M60 36 L92 36 L84 54 L66 54Z" fill="#f4b27a" stroke="#5fa84f" stroke-width="3"/>';
+  /* World 3 gadgets */
+  h='<circle cx="34" cy="38" r="26" fill="#f2c230" stroke="#c98a22" stroke-width="4"/><circle cx="34" cy="38" r="12" fill="#fff3b0"/><path d="M58 38 H94 V52 H46" fill="#fff6dc" stroke="#c98a22" stroke-width="2"/>';
+  for(i=0;i<9;i++)h+='<path d="M'+(54+i*4.4)+' 52 v-'+(i%5?4:7)+'" stroke="#3b2a1d" stroke-width="1.2"/>';
+  P['tape-measure']=h+'<text x="52" y="72" font-size="9" fill="#6b4426" '+T+'>0   5  10 cm</text>';
+  P['rope-fence']='<path d="M20 22 H80 V82 H20Z" fill="none" stroke="#c9a46a" stroke-width="5" stroke-dasharray="9 3"/><g fill="#8a5a34"><rect x="14" y="16" width="12" height="14" rx="3"/><rect x="74" y="16" width="12" height="14" rx="3"/><rect x="14" y="76" width="12" height="14" rx="3"/><rect x="74" y="76" width="12" height="14" rx="3"/></g><rect x="34" y="42" width="32" height="18" rx="4" fill="#fff6dc" stroke="#8a5a34" stroke-width="2"/><text x="50" y="55" font-size="11" text-anchor="middle" fill="#3b2a1d" '+T+'>12 m</text>';
+  P['square-towel']='<rect x="14" y="14" width="72" height="72" rx="3" fill="#fff6dc" stroke="#3f87c9" stroke-width="3"/><g fill="#3f87c9"><rect x="14" y="30" width="72" height="9"/><rect x="14" y="52" width="72" height="9"/><rect x="14" y="74" width="72" height="9"/></g><path d="M78 14 L86 22 L78 22Z" fill="#cfe9ff"/><rect x="52" y="62" width="30" height="16" rx="3" fill="#fff" stroke="#8a5a34" stroke-width="1.5"/><text x="67" y="74" font-size="11" text-anchor="middle" fill="#3b2a1d" '+T+'>1 m</text>';
+  h='<circle cx="50" cy="52" r="40" fill="#c9962a" stroke="#a67b1c" stroke-width="4"/><circle cx="50" cy="52" r="32" fill="#fff6dc"/>';
+  [[50,24],[78,52],[50,80],[22,52]].forEach(function(p){h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="#3b2a1d"/>';});
+  P['quarter-turn-dial']=h+'<path d="M50 52 L50 28" stroke="#e2574c" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="52" r="5" fill="#a67b1c"/><path d="M50 52 H64 V38" fill="none" stroke="#3f87c9" stroke-width="2.4"/><rect x="56" y="44" width="5" height="5" fill="#3f87c9"/>';
+  P['pocket-mirror']='<path d="M6 78 H94" stroke="#3b2a1d" stroke-width="2.5" stroke-dasharray="6 4"/><path d="M50 8 V78" stroke="#c9d3dc" stroke-width="0"/><g><rect x="46" y="62" width="8" height="30" fill="#8a5a34"/><rect x="30" y="88" width="40" height="6" rx="2" fill="#6b4426"/><circle cx="50" cy="38" r="26" fill="#c9962a"/><circle cx="50" cy="38" r="21" fill="#d9eef8"/><path d="M38 30 Q44 22 54 24" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/></g><circle cx="16" cy="70" r="5" fill="#e2574c"/><circle cx="84" cy="70" r="5" fill="#e2574c" opacity=".4"/>';
+  h='';[[34,6],[10,32],[34,32],[58,32],[34,58],[34,84]].forEach(function(p,k){h+='<rect x="'+(p[0]+6)+'" y="'+p[1]+'" width="24" height="24" fill="'+(k===2?'#f2b134':'#fff6dc')+'" stroke="#8a5a34" stroke-width="2"/>';});
+  P['folding-card']=h+'<path d="M40 6 L66 -4 L66 22 L40 30Z" fill="#e6d8b0" stroke="#8a5a34" stroke-width="1" opacity="0"/><path d="M82 38 L94 24 L94 50 L82 56Z" fill="#cfe9ff" stroke="#8a5a34" stroke-width="2"/><path d="M82 64 L94 52" stroke="#8a5a34" stroke-width="2"/>';
+  h='<path d="M10 40 H90 V90 H10Z" fill="#c99a62" stroke="#8a5a34" stroke-width="3"/><path d="M10 40 L20 28 H80 L90 40" fill="#a9763f" stroke="#8a5a34" stroke-width="3"/>';
+  var cc=['#e2574c','#3f87c9','#5fa84f','#f2c230'];
+  for(i=0;i<5;i++)h+='<rect x="'+(18+i*13)+'" y="30" width="12" height="12" fill="'+cc[i%4]+'" stroke="#fff" stroke-width="1"/><rect x="'+(18+i*13)+'" y="46" width="12" height="12" fill="'+cc[(i+1)%4]+'" stroke="#fff" stroke-width="1"/>';
+  P['cube-crate']=h+'<rect x="10" y="60" width="80" height="30" fill="#c99a62" stroke="#8a5a34" stroke-width="3"/><path d="M10 75 H90" stroke="#8a5a34" stroke-width="2"/>';
+  /* World 3 story props */
+  P['rule-card']='<rect x="18" y="8" width="64" height="86" rx="5" fill="#8a5a34"/><rect x="40" y="3" width="20" height="10" rx="3" fill="#cfd5db"/><rect x="24" y="16" width="52" height="72" fill="#fff6dc"/><path d="M30 30 h40 M30 42 h40 M30 54 h40 M30 66 h30 M30 78 h20" stroke="#8a97a3" stroke-width="2.4"/><text x="29" y="28" font-size="9" fill="#e2574c" '+T+'>1 2 3 4 5</text><path d="M60 80 Q72 72 76 84 Q66 92 56 88Z" fill="#9fcfe6" opacity=".8"/>';
+  P.whistle='<path d="M14 20 Q50 -6 86 20" fill="none" stroke="#d94b3d" stroke-width="3"/><rect x="26" y="40" width="46" height="26" rx="12" fill="#cfd5db" stroke="#8a97a3" stroke-width="3"/><circle cx="62" cy="53" r="14" fill="#cfd5db" stroke="#8a97a3" stroke-width="3"/><rect x="56" y="49" width="12" height="5" rx="2" fill="#6b7480"/><rect x="8" y="48" width="22" height="10" rx="3" fill="#aab4bd"/>';
+  P['fish-mould']='<path d="M10 52 Q34 22 66 40 L90 24 V80 L66 64 Q34 82 10 52Z" fill="#f2c230" stroke="#c98a22" stroke-width="3"/><circle cx="26" cy="48" r="3" fill="#3b2a1d"/><path d="M40 40 Q44 52 40 64 M52 42 Q56 52 52 62" stroke="#c98a22" stroke-width="2.4" fill="none"/>';
+  P['beach-windmill']='<path d="M50 50 L50 96" stroke="#8a5a34" stroke-width="4" stroke-linecap="round"/><path d="M50 50 L20 24 L40 12Z" fill="#e2574c"/><path d="M50 50 L76 20 L88 40Z" fill="#f2c230"/><path d="M50 50 L82 76 L62 88Z" fill="#3f87c9"/><path d="M50 50 L24 80 L12 60Z" fill="#5fa84f"/><circle cx="50" cy="50" r="5" fill="#fff"/>';
+  h='';for(i=0;i<5;i++){var a=(-90+i*72)*Math.PI/180,b=a+.63,c2=a-.63;h+='<path d="M'+(50+10*Math.cos(c2))+' '+(54+10*Math.sin(c2))+' L'+(50+42*Math.cos(a))+' '+(54+42*Math.sin(a))+' L'+(50+10*Math.cos(b))+' '+(54+10*Math.sin(b))+'Z" fill="#f28a2e" stroke="#d96a1b" stroke-width="2" stroke-linejoin="round"/>';}
+  P.starfish=h+'<circle cx="50" cy="54" r="12" fill="#f29a4a"/><g fill="#fbe3c4"><circle cx="50" cy="40" r="2"/><circle cx="62" cy="52" r="2"/><circle cx="38" cy="52" r="2"/><circle cx="56" cy="66" r="2"/><circle cx="44" cy="66" r="2"/></g>';
+  P['mould-red']='<path d="M14 36 L50 22 L86 36 V80 L50 94 L14 80Z" fill="#e2574c"/><path d="M14 36 L50 50 L86 36 L50 22Z" fill="#7a2a22"/><path d="M50 50 V94" stroke="#b83a30" stroke-width="2"/><path d="M14 36 L50 50 V94 L14 80Z" fill="#c43a30" opacity=".5"/>';
+  P['mould-blue']=P['mould-red'].replace(/#e2574c/g,'#3f87c9').replace(/#7a2a22/g,'#1f4a7a').replace(/#b83a30/g,'#2e6ea8').replace(/#c43a30/g,'#2e6ea8');
+  P['gold-bucket']='<path d="M24 36 L30 90 H70 L76 36Z" fill="#f2c230" stroke="#c98a22" stroke-width="3"/><ellipse cx="50" cy="36" rx="26" ry="7" fill="#ffe27a" stroke="#c98a22" stroke-width="3"/><path d="M24 36 Q50 -8 76 36" fill="none" stroke="#c98a22" stroke-width="4"/><path d="M36 44 L40 84" stroke="#fff3b0" stroke-width="4" stroke-linecap="round" opacity=".8"/><path d="M50 60 l-10 -8 l-6 12 l16 2Z M50 60 l10 -8 l6 12 l-16 2Z" fill="#e2574c"/><circle cx="50" cy="62" r="4" fill="#c43a30"/>';
+  P.spade='<path d="M50 6 V58" stroke="#8a5a34" stroke-width="7" stroke-linecap="round"/><path d="M40 6 H60" stroke="#8a5a34" stroke-width="6" stroke-linecap="round"/><path d="M30 56 H70 Q72 86 50 94 Q28 86 30 56Z" fill="#e2574c" stroke="#b83a30" stroke-width="3"/><path d="M42 62 V80" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/>';
+  /* World 4 props */
+  P['tally-board']='<rect x="8" y="12" width="84" height="76" rx="6" fill="#2f5d4a" stroke="#8a5a34" stroke-width="5"/><g stroke="#f3f1e6" stroke-width="3" stroke-linecap="round"><path d="M22 30 v26 M32 30 v26 M42 30 v26 M52 30 v26 M16 50 L58 36"/><path d="M26 66 v14 M36 66 v14"/></g><rect x="62" y="74" width="22" height="7" rx="2" fill="#f2f0e6" transform="rotate(-12 73 77)"/>';
+  P['venn-hoops']='<circle cx="38" cy="50" r="30" fill="none" stroke="#e2574c" stroke-width="7"/><circle cx="62" cy="50" r="30" fill="none" stroke="#3f87c9" stroke-width="7"/><rect x="42" y="42" width="16" height="16" rx="2" fill="#fff6dc" stroke="#8a5a34" stroke-width="1.5"/><path d="M45 48 h10 M45 53 h7" stroke="#8a97a3" stroke-width="1.5"/>';
+  P['chance-ladder']='<path d="M30 6 V94 M70 6 V94" stroke="#a9763f" stroke-width="7" stroke-linecap="round"/><g stroke="#c99a62" stroke-width="5" stroke-linecap="round"><path d="M30 20 H70 M30 38 H70 M30 56 H70 M30 74 H70"/></g><circle cx="50" cy="47" r="7" fill="#f2c230" stroke="#c98a22" stroke-width="2"/><text x="82" y="90" font-size="13" fill="#3b2a1d" '+T+'>0</text><text x="82" y="18" font-size="13" fill="#3b2a1d" '+T+'>1</text>';
+  P['duck-counter']='<path d="M20 54 Q18 30 40 28 Q52 12 62 26 Q70 22 80 30 Q68 34 70 46 Q82 62 62 78 Q34 86 20 54Z" fill="#f2c230" transform="rotate(180 50 52)"/><path d="M20 72 L8 74 L20 80Z" fill="#f29a4a"/><circle cx="50" cy="46" r="13" fill="#ffe27a" stroke="#c98a22" stroke-width="2"/><path d="M50 38 l3 7 l7 .5 l-5.5 4.5 l2 7 l-6.5 -4 l-6.5 4 l2 -7 l-5.5 -4.5 l7 -.5Z" fill="#c98a22"/><rect x="62" y="70" width="32" height="18" rx="4" fill="#fff6dc" stroke="#8a5a34" stroke-width="2"/><text x="78" y="83" font-size="11" text-anchor="middle" fill="#3b2a1d" '+T+'>3/10</text>';
+  h='';[[10,3],[40,3],[70,3]].forEach(function(c){for(var k=0;k<3;k++)h+='<rect x="'+c[0]+'" y="'+(56-k*14)+'" width="22" height="14" fill="'+['#e2574c','#3f87c9','#f2c230'][k]+'" stroke="#fff" stroke-width="1.5"/>';});
+  P['levelling-towers']=h+'<path d="M4 14 H96" stroke="#3b2a1d" stroke-width="2.4" stroke-dasharray="6 4"/><rect x="4" y="70" width="92" height="8" fill="#a9763f"/>';
+  P['tally-clicker']='<rect x="22" y="38" width="56" height="52" rx="14" fill="#cfd5db" stroke="#8a97a3" stroke-width="4"/><rect x="30" y="46" width="40" height="18" rx="3" fill="#2f5d4a"/><text x="50" y="60" font-size="14" text-anchor="middle" fill="#8ff0a0" '+T+'>600</text><circle cx="50" cy="26" r="12" fill="#e2574c" stroke="#b83a30" stroke-width="3"/><circle cx="50" cy="78" r="6" fill="#8a97a3"/>';
+  P.tombola='<g stroke="#6b4426" stroke-width="5" stroke-linecap="round"><path d="M28 92 L40 66 M72 92 L60 66"/></g><rect x="14" y="20" width="72" height="48" rx="14" fill="#f2c230" stroke="#c98a22" stroke-width="3"/><path d="M14 36 H86 M14 52 H86" stroke="#e2574c" stroke-width="6"/><path d="M86 44 H96 V34" fill="none" stroke="#6b7480" stroke-width="4" stroke-linecap="round"/><rect x="38" y="62" width="14" height="22" rx="2" fill="#fff6dc" stroke="#c9b98a" stroke-width="1.5" transform="rotate(-8 45 73)"/>';
+  P.duck='<path d="M0 74 H100 V100 H0Z" fill="#3f87c9"/><path d="M6 78 q8 -5 16 0 t16 0 t16 0 t16 0 t16 0" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/><path d="M18 64 Q14 40 36 40 Q40 20 56 22 Q70 24 66 40 Q86 44 82 62 Q74 78 40 78 Q22 76 18 64Z" fill="#f2c230"/><path d="M66 30 L88 34 L66 40Z" fill="#f29a4a"/><circle cx="58" cy="30" r="3" fill="#3b2a1d"/><path d="M34 58 Q48 52 60 62 Q46 72 34 58Z" fill="#e0a526"/>';
+  var dice='<g><path d="M26 40 L56 26 L86 40 L56 54Z" fill="#ffe27a"/><path d="M26 40 L56 54 V90 L26 76Z" fill="#e0a526"/><path d="M86 40 L56 54 V90 L86 76Z" fill="#c98a22"/></g>';
+  function spots(o,u,v,list,col){var r='<g fill="'+col+'">';list.forEach(function(q){r+='<circle cx="'+(o[0]+q[0]*u[0]+q[1]*v[0]).toFixed(1)+'" cy="'+(o[1]+q[0]*u[1]+q[1]*v[1]).toFixed(1)+'" r="2.6"/>';});return r+'</g>';}
+  var six=[[.25,.2],[.25,.5],[.25,.8],[.75,.2],[.75,.5],[.75,.8]];
+  P.golddice=dice+spots([26,40],[30,-14],[30,14],six,'#5a3a10')+spots([26,40],[30,14],[0,36],[[.25,.25],[.5,.5],[.75,.75]],'#5a3a10')+spots([56,54],[30,-14],[0,36],[[.3,.3],[.7,.7]],'#5a3a10');
+  P['lopsided-dice']='<path d="M26 40 L56 26 L86 40 L56 54Z" fill="#d9b070"/><path d="M26 40 L56 54 V90 L26 76Z" fill="#b98a52"/><path d="M86 40 L56 54 V90 L86 76Z" fill="#a67844"/><path d="M26 40 L40 34 L30 52Z" fill="#8a6a3a" opacity=".6"/>'+spots([26,40],[30,-14],[30,14],six,'#3b2a1d')+'';
+  P.envelope='<rect x="10" y="26" width="80" height="54" rx="4" fill="#f2c230" stroke="#c98a22" stroke-width="3"/><path d="M10 28 L50 58 L90 28" fill="none" stroke="#c98a22" stroke-width="3"/><circle cx="50" cy="56" r="11" fill="#c8302e"/><path d="M50 49 l2.6 5 l5.4 .6 l-4 3.8 l1 5.4 l-5 -2.8 l-5 2.8 l1 -5.4 l-4 -3.8 l5.4 -.6Z" fill="#ffe27a"/>';
+  P.hoopla='<path d="M50 92 V40" stroke="#a9763f" stroke-width="8" stroke-linecap="round"/><rect x="28" y="88" width="44" height="8" rx="3" fill="#8a5a34"/><ellipse cx="50" cy="30" rx="26" ry="10" fill="none" stroke="#e2574c" stroke-width="7"/><path d="M42 14 l-6 -8 M58 14 l6 -8" stroke="#e2574c" stroke-width="3" stroke-linecap="round" opacity=".6"/>';
+})();
+
 })();
