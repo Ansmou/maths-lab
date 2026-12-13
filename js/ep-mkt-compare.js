@@ -4,13 +4,13 @@
 PL.word({id:'greater-than',w:'greater than',say:'GRAY-ter than',room:'2.4',
   mean:'Bigger than. The sign > means "greater than": its open side faces the bigger number.',
   ex:'504 g > 500 g, so 504 g is greater than 500 g.',
-  root:'"Greater" is an old word for "large". The sign > is a mouth that opens towards the bigger number.',
-  formal:'a > b means a is greater than b. The wide, open end of the sign faces the larger quantity.'});
+  root:'"Great" is an old word for "big", so "greater" means "bigger". The sign > is a mouth that opens towards the bigger number.',
+  formal:'7 > 3 means 7 is greater than 3. The wide, open end of the sign faces the larger quantity.'});
 PL.word({id:'less-than',w:'less than',say:'LESS than',room:'2.4',
   mean:'Smaller than. The sign < means "less than": its open side faces the bigger number.',
   ex:'496 g < 500 g, so 496 g is less than 500 g.',
   root:'"Less" means "not as much". In 496 g < 500 g, the mouth opens towards the 500 g, the bigger one.',
-  formal:'a < b means a is less than b. The wide, open end of the sign faces the larger quantity.'});
+  formal:'3 < 7 means 3 is less than 7. The wide, open end of the sign faces the larger quantity.'});
 
 NEXT.concept({id:'cmp-half',name:'Comparing with one half',world:'market',room:'2.4',
   sum:'One half is a handy ruler. A fraction is more than a half if its top is more than half its bottom. For decimals, 0.5 = 0.50 = 1/2, so compare hundredths.',
@@ -54,7 +54,7 @@ NEXT.episode({
     {who:'juno',face:'think',say:'Here is the second note, from Mr Tern: <b>Mine said 500 g too. My kitchen weighing scales say 504 g. Lucky me!</b>'},
     {who:'nibs',face:'smug',say:'504 has a 4. 496 has a 9. 9 wins! Squawk.'},
     {who:'juno',face:'smug',say:'Nibs, you compared the wrong digits. Look at the hundreds first: 496 has 4 hundreds, 504 has 5. Operation Cherry is on.'},
-    {who:'pip',face:'cheer',say:'Cards! I made cards. Fractions and decimals, all on the café table. Which ones are more than a half?'},
+    {who:'pip',face:'cheer',say:'Cards! I made ten cards: one, two, three... ten! Fractions and decimals, all on the café table. Which ones are more than a half?'},
     {who:'nibs',face:'happy',say:'The ones with the biggest numbers. And the longest ones. Squawk.'},
     {who:'dot',face:'think',say:'Interesting. One half is a handy ruler for this. But how do we use it without cutting a thing?'},
     {who:'pip',face:'worry',say:'How can you tell if a card is less than a half or more, without cutting anything?'}
@@ -143,7 +143,7 @@ NEXT.episode({
     {c:'dec-hundredths',q:'A pencil costs 7p. How do you write that in pounds?',
       opts:['£0.07',{t:'£0.7, no zero needed',m:'dec-zeroplace'},{t:'£7, the same digit',m:'dec-nopoint'}],a:0,
       why:'7p is 7 hundredths of a pound: no tenths, so a 0 holds the tenths place. That makes £0.07.'},
-    {type:'num',c:'eqv-double',q:'A strip is folded once. 1/4 of it is shaded. How many eighths are shaded?',a:2,min:0,max:8,step:1,wrong:{'1':'eqv-onlyone'},
+    {type:'num',c:'eqv-double',q:'1/4 of a paper strip is shaded. Fold it once. How many eighths are shaded now?',a:2,min:0,max:8,step:1,wrong:{'1':'eqv-onlyone'},
       hint:'Fold quarters once. Both numbers double.',
       why:'Folding once doubles the parts and the shaded parts: 1/4 = 2/8.'},
     {c:'shr-equal',q:'Can one half of an apple be bigger than the other half?',

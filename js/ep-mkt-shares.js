@@ -74,7 +74,7 @@ NEXT.episode({
     {who:'pip',face:'cheer',say:'I cut it for 4 people with one wobbly knife. Ta-da!'},
     {who:'nibs',face:'smug',say:'I got the biggest piece. A quarter for me! Squawk.'},
     {who:'juno',face:'think',say:'Four pieces. Are they four quarters?'},
-    {who:'dot',face:'think',say:'Interesting. Four pieces, and three of them are already arguing.'},
+    {who:'dot',face:'think',say:'Interesting. Four pieces, four hungry friends, and three of them already arguing.'},
     {who:'plum',face:'worry',say:'Oh dear, oh dear! This is my complaints book, where customers write what went wrong. Complaint one: Mrs Limpet says her quarter of my plum tart was tiny!'},
     {who:'plum',face:'worry',say:'Is someone cheating? Is it ME? And 8 customers want tart later. Should I cut it for 4 or for 8? Have a plum.'},
     {who:'juno',face:'smug',say:'Operation Tart! But first: how do we cut so every share is fair?'}
@@ -97,20 +97,24 @@ NEXT.episode({
     function reset(){S.cut=false;S.run=false;S.done=false;S.t=0;S.srv=[];}
     function served(){var c=0;S.srv.forEach(function(v){if(v)c++;});return c;}
     function report(){api.ran({shares:S.n,name:PLURAL[S.n],served:served()});}
-    api.stepper('Shares',1,8,4,function(v){S.n=v;reset();S.wob=false;});
+    function wobOff(){if(S.wob&&wobBtn&&wobBtn.onclick)wobBtn.onclick();S.wob=false;}
+    S.sv=4;
+    var stp=api.stepper('Shares',1,8,4,function(v){S.sv=v;if(S.sync)return;S.n=v;reset();wobOff();});
+    function setStep(t){if(!stp||!stp.querySelectorAll)return;var b=stp.querySelectorAll('.step'),g=0;if(b.length<2)return;
+      S.sync=true;while(S.sv<t&&g++<20)b[1].onclick();while(S.sv>t&&g++<40)b[0].onclick();S.sync=false;}
     api.button('Cut ▶',function(){
-      S.wob=false;S.cut=true;S.run=true;S.done=false;S.t=0;S.srv=[];
+      wobOff();S.cut=true;S.run=true;S.done=false;S.t=0;S.srv=[];
       if(window.SFX&&SFX.swish)SFX.swish();
     },'go big');
-    api.toggle('Pip’s wobbly cut',function(on){
+    var wobBtn=api.toggle('Pip’s wobbly cut',function(on){
       S.wob=on;
       if(on)api.say('Pip’s wobbly cut: 4 pieces, but <b>NOT quarters</b>. The pieces are not equal.','juno');
     });
-    api.toggle('Line up the slices',function(on){
+    var lineBtn=api.toggle('Line up the slices',function(on){
       S.line=on;
       if(on)api.say('One slice of a half, a quarter and an eighth of the same pie. More shares, smaller slices!','dot');
     });
-    api.button('Start again',function(){S.n=4;reset();S.wob=false;S.line=false;});
+    api.button('Start again',function(){S.n=4;reset();wobOff();setStep(4);if(S.line&&lineBtn&&lineBtn.onclick)lineBtn.onclick();});
 
     api.onTick(function(dt){
       if(!S.run)return;
@@ -272,7 +276,7 @@ NEXT.episode({
   turn:[
     {type:'teach',c:'shr-equal',uses:['fraction'],
       q:'Nibs says: “I cut the pie into 4 pieces, so mine is a quarter. Even the big one! Squawk.” What do we teach him?',
-      opts:['Quarters must be 4 EQUAL parts',{t:'He is right: any 4 pieces are quarters',m:'shr-unequal'},{t:'Quarters get bigger if you cut more pieces',m:'shr-bigger'}],a:0,
+      opts:['Quarters must be 4 EQUAL parts',{t:'He is right: any 4 pieces are quarters',m:'shr-unequal'},'No: the big one is a half, not a quarter'],a:0,
       why:'A quarter is one of 4 EQUAL parts. If the pieces are different sizes, none of them is a quarter.'},
     {c:'shr-more',q:'Which slice of the same pie is bigger: 1/4 or 1/8?',
       opts:['1/4',{t:'1/8, because 8 is bigger',m:'shr-bigger'},'They are the same size'],a:0,
@@ -300,7 +304,7 @@ NEXT.episode({
       opts:['304',{t:'34, the zero is not needed',m:'plv-dropzero'},{t:'3004, written as I hear it',m:'plv-chunks'}],a:0,
       why:'3 crates are 300 shells, 0 cups are 0, and 4 loose shells are 4. The zero holds the empty tens place: 304.'},
     {c:'pri-factor',q:'Which of these is a factor of 12? (A factor is a number that makes neat equal rows.)',
-      opts:['4',{t:'24, it is in the 12 times table',m:'pri-factormultiple'},{t:'5, it is smaller than 12',m:'pri-oneprime'}],a:0,
+      opts:['4',{t:'24, it is in the 12 times table',m:'pri-factormultiple'},'5, it is smaller than 12'],a:0,
       why:'12 makes 3 neat rows of 4, so 4 is a factor. 24 is a multiple of 12, not a factor, and 12 cannot make equal rows of 5.'},
     {type:'num',c:'ops-order',q:'Work out 3 + 2 × 5.',a:13,min:0,max:30,step:1,wrong:{'25':'ops-ltr'},
       hint:'Which job ranks higher, + or ×?',

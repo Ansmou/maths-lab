@@ -9,7 +9,7 @@ PL.word({id:'median',w:'median',say:'MEE-dee-un',room:'4.5',
   formal:'The median is the middle value of a set of data that has been put in order.'});
 PL.word({id:'mode',w:'mode',say:'MOHD',room:'4.5',
   mean:'The score that comes up most often. It is the score itself, not how many times it came up.',
-  ex:'Two players scored 3 and nobody else matched them, so the mode was 3.',
+  ex:'Two players scored 3, and every other score came up once, so the mode was 3.',
   root:'From a French word meaning "fashion": the most popular one.',
   formal:'The mode is the value that occurs most often in a set of data.'});
 PL.word({id:'range',w:'range',say:'RAYNJ',room:'4.5',
@@ -75,7 +75,7 @@ NEXT.episode({
     {who:'dot',face:'think',say:'Interesting! Let us check. Orla landed all 12 rings, because she throws ropes all day. Pip, build each score as a tower of cubes.'},
     {who:'nibs',face:'smug',say:'A tower of fish would be tastier. Squawk.'},
     {who:'fortunato',radio:true,face:'smug',say:'Check my gold envelope, my dear detectives! One number sums up the whole queue. Which number, though? Ah, that is the trick.'},
-    {who:'juno',face:'think',say:'One number for seven players. Could it be the biggest, the most common, the middle, or something else? How do we pick one fairly?'}
+    {who:'juno',face:'think',say:'One number for seven players. Could it be the biggest, the most common, the middle, or something else? How do we pick the right one?'}
   ],
   predict:{q:'Share all the rings landed equally between the 7 players. Would each player get more or less than Pip’s 5?',c:'avg-level',truth:'more',opts:[
     {k:'more',label:'More than 5',icon:ART.prop('levelling-towers')},
@@ -211,7 +211,7 @@ NEXT.episode({
     }},
     {who:'juno',face:'smug',say:'Nobody scored 6, but the level is 6. That level is the {{mean}}: add all the scores, then share the total equally. So Fortunato’s 6 is right!'},
     {who:'dot',face:'think',say:'Now line the towers up from shortest to tallest. The one in the middle is the {{median}}. Here it is Pip’s tower, with 5.'},
-    {who:'pip',face:'wow',say:'Wait, wait, wait! In the queue Pip was only first in line. Lined up, the middle one has 3, 3, 4 on one side and 7, 8, 12 on the other!'},
+    {who:'pip',face:'wow',say:'Wait, wait, wait! In the queue I was first in line. Lined up, my tower is the middle one: 3, 3, 4 on one side and 7, 8, 12 on the other!'},
     {who:'dot',face:'happy',say:'The score that comes up most is the {{mode}}. Two players scored 3, so the mode is 3. And the {{range}} is tallest take away shortest: 12 − 3 = 9.'},
     {who:'nibs',face:'smug',say:'The mode is the fish that shows up most. Squawk.'},
     {who:'juno',face:'think',say:'Four different answers: 6, 5, 3 and 9. Each one tells you something else about the same seven players.'}
@@ -258,7 +258,7 @@ NEXT.episode({
     {type:'num',c:'prb-not',q:'A bag has 8 sweets and 3 are lemon. How many sweets are NOT lemon?',a:5,unit:'sweets',min:0,max:12,step:1,wrong:{'3':'prb-notsame','11':'prb-notadd'},hint:'Take the lemon sweets away from all 8.',
       why:'Not lemon means all the rest: 8 − 3 = 5 sweets.'},
     {c:'lik-words',q:'A spinner has 1 yellow part out of 10. Can it land on yellow?',
-      opts:['Yes, but unlikely',{t:'No, it is impossible',m:'lik-unlikelyimpossible'},{t:'Yes, it is certain',m:'lik-likelycertain'}],a:0,
+      opts:['Yes, but unlikely',{t:'No, it is impossible',m:'lik-unlikelyimpossible'},{t:'Yes, it is certain'}],a:0,
       why:'One part of ten is small, so yellow is unlikely. But it is not impossible, because the part is really there.'}
   ],
   gadget:{id:'levelling-towers',name:'Levelling Towers',line:'Tall ones give, short ones get. Nibs tried to eat a cube.'},

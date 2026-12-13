@@ -88,13 +88,13 @@ NEXT.episode({
         else{for(r=0;r<4;r++)S.sh[r*10]=true;}
       }
       if(window.SFX&&SFX.pop)SFX.pop();
-      api.say(S.bags?'Switch off Plum’s bags to see the shell tray.':'<b>'+p+' out of 100</b> of the tray is shaded'+(S.forty?', shared over the 40 shells':'')+'. Press <b>Count them</b>.','dot');
+      api.say(S.bags?'Switch off Plum’s bags to see the shell tray.':(S.forty?'The same share as <b>'+p+' out of 100</b>, on a tray of 40. Press <b>Count them</b>.':'<b>'+p+' out of 100</b> shells are shaded. Press <b>Count them</b>.'),'dot');
     }
     api.button('50 out of 100',function(){pick(50);});
     api.button('25 out of 100',function(){pick(25);});
     api.button('10 out of 100',function(){pick(10);});
     api.button('Count them ▶',function(){
-      if(num()===0)pick(50);
+      if(!S.bags&&num()===0)pick(50);
       S.cnt=true;S.has=false;S.t=0;S.res=null;
       if(window.SFX&&SFX.whoosh)SFX.whoosh();
     },'go big');
@@ -127,11 +127,12 @@ NEXT.episode({
       S.t+=dt;
       if(S.t>=2.2){
         S.cnt=false;S.has=true;
+        if(window.SFX&&SFX.ding)SFX.ding();
+        if(S.bags){S.has=false;api.ran({mode:'bags',shaded:100,total:100,pct:100});api.say('Every bag counted: 50 light + 40 heavy + 10 exact = <b>100 bags</b>. That is 100%.','juno');return;}
         var n=num(),t=total();
         S.res={mode:S.forty?'forty':'hundred',shaded:n,total:t,pct:Math.round(n*100/t)};
-        if(window.SFX&&SFX.ding)SFX.ding();
         api.ran(S.res);
-        if(S.forty)api.say('<b>'+n+' out of 40</b> shells are shaded. That is '+S.res.pct+'% of the tray.','dot');
+        if(S.forty)api.say('<b>'+n+' out of 40</b> shells are shaded.'+((n*100)%40===0?' That is '+S.res.pct+'% of the tray.':''),'dot');
         else api.say('<b>'+n+' out of 100</b> shells'+(name(n,100)||'')+'.','dot');
       }
     });
@@ -141,7 +142,7 @@ NEXT.episode({
       if(faint)line2(x-5,y,x+5,y,'rgba(255,255,255,.7)',2);
     }
     api.onDraw(function(){
-      var i,r,c,t=total(),R=rows();
+      var i,r,c,t=S.bags?100:total(),R=S.bags?10:rows();
       ctx.fillStyle='#f6ecd2';ctx.fillRect(0,0,520,340);
       txt(S.bags?'Plum’s 100 bags':(S.forty?'A tray of 40 shells':'A tray of 100 shells'),OX,34,22,'#17395c','left','800');
       panel(OX-6,OY-8,CS*10+12,CS*R+12,'#fffdf3','#c9a96a');
@@ -197,7 +198,8 @@ NEXT.episode({
     {who:'dot',face:'happy',say:'A {{percentage}} is a number out of 100. 25% is a quarter, 10% is a tenth, and one single shell is 1%.'},
     {who:'juno',face:'think',say:function(E){var L=E.last||{};
       if(!L.total)return 'Press Count them to see a share. 25 out of 100 is 25%.';
-      return L.mode==='forty'?'On your last count, '+L.shaded+' out of 40 shells were shaded. The same share of a smaller tray is fewer shells, but it is the same per cent.':'On your last count, '+L.shaded+' out of 100 shells were shaded. That is '+L.pct+'%.';}},
+      if(L.mode==='bags')return 'On your last count, you counted all 100 bags: 100%. A smaller tray of 40 would need fewer shells for the same per cent.';
+      return L.mode==='forty'?'On your last count, '+L.shaded+' out of 40 shells were shaded. A smaller tray needs fewer shells for the same per cent: 10% of 40 is only 4.':'On your last count, '+L.shaded+' out of 100 shells were shaded. That is '+L.pct+'%.';}},
     {who:'juno',face:'smug',say:'Now Plum’s bags: 50% light, 40% heavy, 10% exactly 500 g. 50 + 40 + 10 = 100, so that is every bag: 100%.'},
     {who:'dot',face:'think',say:'Half light, but nearly half heavy too. Interesting. Hold on to that.'}
   ],
@@ -239,10 +241,10 @@ NEXT.episode({
       why:'Per cent is out of 100. 50 × 2 = 100, so 30 × 2 = 60 out of 100. That is 60%.'},
     {type:'fill',c:'pct-hundred',uses:['per-cent'],q:'One shell on the hundred-square is ___ of the tray.',bank:['1%',{t:'10%',m:'pct-onesquare'},'100%'],a:'1%',
       why:'The tray has 100 spaces, so one shell is 1 out of 100: 1%. It takes a whole row of 10 shells to make 10%.'},
-    {type:'num',c:'pct-of',hard:true,q:'Brain-buster: what is 75% of 40 shells?',unit:'shells',a:30,min:0,max:80,step:5,wrong:{'75':'pct-number','10':'pct-25half'},
+    {type:'num',c:'pct-of',hard:true,q:'Brain-buster: what is 75% of 40 shells?',unit:'shells',a:30,min:0,max:80,step:5,wrong:{'75':'pct-number','10':'shr-unit'},
       hint:'Find 25% first, then take three of them.',
       why:'25% of 40 is 10. 75% is three of those quarters: 10 + 10 + 10 = 30. The 10 is only one quarter, and 75 is not the answer.'},
-    {type:'num',c:'pct-of',transfer:true,q:'A £20 game has 10% off. How many pounds off?',a:2,unit:'£',min:0,max:20,step:1,wrong:{'10':'pct-alwaysten'},
+    {type:'num',c:'pct-of',transfer:true,q:'A £20 game has 10% off. How many pounds off?',a:2,unit:'pounds',min:0,max:20,step:1,wrong:{'10':'pct-alwaysten'},
       hint:'10% is a tenth. What is a tenth of £20?',
       why:'10% is a tenth. £20 shared into 10 equal parts is £2 each, so the game is £2 cheaper. The 10 in 10% is not £10.'}
   ],

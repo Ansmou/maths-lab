@@ -62,13 +62,13 @@ NEXT.episode({
   concepts:['unt-choose','unt-convert'],words:['measure-unit','capacity'],
 
   hook:[
-    {who:'narrator',scene:'workshop',say:'Saturday morning, and already hot. By the workshop door sit buckets, spades and sun cream. A poster says: Pebblewick Sandcastle Contest, today, noon.'},
+    {who:'narrator',scene:'workshop',say:'Saturday morning, and already hot. By the workshop door sit buckets, spades and sun cream. The poster on the wall says: Pebblewick Sandcastle Contest, today, noon. Judge: Hector Pail.'},
     {who:'hector',scene:'sandbeach',face:'worry',say:'Pheep! I am Judge Hector Pail. A wave splashed my rule card and washed the units off! It says: 12 ___ of rope, 50 ___ tall, 10 ___ along each edge.'},
     {who:'hector',face:'smug',say:'Worse, someone whispered that the tall tower used more sand than allowed. Look how tall it is! Pheep!'},
     {who:'nibs',face:'smug',say:'I measured the tower with my feet. It is 13 Nibs-feet tall! Squawk.'},
     {who:'hector',face:'think',say:'With my hand it is 4 hand-spans. Pheep! Pheep! Go away, seagull, that whistle is not for you.'},
     {who:'pip',face:'worry',say:'Wait, wait, wait! Thirteen or four? ...thirty-eight buckets, thirty-nine, forty-one buckets. I lost count!'},
-    {who:'dot',face:'think',say:'A hand-span is how wide your hand stretches. Nibs has a seagull foot. Different hands and feet give different numbers.'},
+    {who:'dot',face:'think',say:'A hand-span is how wide your hand stretches. Nibs has a puffin foot. Different hands and feet give different numbers.'},
     {who:'juno',face:'think',say:'Riddle me this. Which units did the card say?'}
   ],
 
@@ -93,7 +93,7 @@ NEXT.episode({
     ]},
 
   reveal:[
-    {who:'dot',face:'think',holds:{dot:'tape-measure'},say:function(E){return E.pred==='m'?'You said metres for the rope. Let us see! Dot unrolls a Tape Measure.':E.pred==='km'?'You said kilometres for the rope. That is a very long rope! Dot unrolls a Tape Measure to check.':'You said millimetres for the rope. That is a very short rope! Dot unrolls a Tape Measure to check.';}},
+    {who:'dot',face:'think',holds:{dot:'tape-measure'},say:function(E){return E.pred==='m'?'You said metres for the rope. Let us check with my Tape Measure!':E.pred==='km'?'You said kilometres for the rope. That would be a very long rope! Let us check with my Tape Measure.':'You said millimetres for the rope. That would be a very short rope! Let us check with my Tape Measure.';}},
     {who:'juno',face:'smug',say:function(E){var L=E.last||{};return (L.wrong>0)?'You sorted all eight, and the toy bounced '+L.wrong+' back first. That is how we learn the sizes. Everything has a unit that fits.':'You sorted all eight with no bounces. Sharp! Everything has a unit that fits.';}},
     {who:'dot',face:'happy',say:'Hands and feet change from person to person, so people agreed on {{measure-unit|units}}: the same size for everyone. On the tape, 10 tiny mm marks make 1 cm, and 100 cm make 1 m.'},
     {who:'hector',face:'happy',say:'Then my card reads: 12 m of rope, 50 cm tall, 10 cm along each edge. The tower is 40 cm tall, so it is under 50 cm. Pheep!'},
@@ -103,7 +103,7 @@ NEXT.episode({
 
   why:[
     {q:'But WHY not use hand-spans? They are always with you!',a:'Hector’s hand and Nibs’s foot are different sizes, so they give different numbers. A centimetre is the same everywhere, so everyone gets the same answer.'},
-    {q:'But WHY are there 100 cm in a metre?',a:'The names tell you. “Centi” comes from the Latin word for a hundred, so a centimetre is one hundredth of a metre. “Kilo” comes from the Greek word for a thousand, and “milli” from the Latin word for a thousand.'},
+    {q:'But WHY are there 100 cm in a metre?',a:'The names tell you. “Centi” comes from the Latin word for a hundred, so 100 centimetres make a metre. “Kilo” comes from the Greek word for a thousand, and “milli” from the Latin word for a thousand.'},
     {q:'But WHY is 40 cm shorter than 1 m? 40 is a bigger number than 1!',a:'The unit counts as well as the number. 1 m is 100 cm, and 40 cm is less than 100 cm. Always check the unit before you compare.'}
   ],
 
@@ -132,7 +132,7 @@ NEXT.episode({
       why:'Each cm has 10 mm, so 3 cm is 3 × 10 = 30 mm. Not 300: that would be 100 mm in each cm.'},
     {c:'unt-choose',q:'A spade is about 50 ___ long.',
       opts:['cm',{t:'m (metres)',m:'unt-bigunit'},{t:'mm (millimetres)',m:'unt-smallunit'}],a:0,
-      why:'50 cm is about half a metre, a good size for a spade. 50 m would be as long as a street, and 50 mm is shorter than your finger.'},
+      why:'50 cm is about half a metre, a good size for a spade. 50 m would be as long as a street, and 50 mm is only about as long as your thumb.'},
     {c:'unt-convert',q:'Which is longer: 40 cm or 1 m?',
       opts:['1 m',{t:'40 cm, because 40 is more than 1',m:'unt-bignumber'},'They are the same'],a:0,
       why:'1 m is 100 cm, and 100 is more than 40. The unit matters as well as the number.'},

@@ -95,10 +95,11 @@ NEXT.episode({
       for(i=0;i<m.c;i++)L.push({col:2,k:i});
       return L;
     }
-    function pick(i){S.pi=i;S.run=false;S.has=false;S.t=0;mark();api.say('Price chosen: <b>'+PR[i].lab+'</b>. Now press <b>Lay out the coins</b>.','dot');}
+    function splitOff(){if(S.split&&splitBtn&&splitBtn.onclick)splitBtn.onclick();S.split=false;}
+    function pick(i){splitOff();S.pi=i;S.run=false;S.has=false;S.t=0;mark();api.say('Price chosen: <b>'+PR[i].lab+'</b>. Now press <b>Lay out the coins</b>.','dot');}
     PR.forEach(function(m,i){pb[i]=api.button(m.lab,function(){pick(i);});});
-    api.button('Lay out the coins ▶',function(){S.run=true;S.has=false;S.t=0;if(window.SFX&&SFX.whoosh)SFX.whoosh();},'go big');
-    api.toggle('Split a pound',function(on){
+    api.button('Lay out the coins ▶',function(){splitOff();S.run=true;S.has=false;S.t=0;if(window.SFX&&SFX.whoosh)SFX.whoosh();},'go big');
+    var splitBtn=api.toggle('Split a pound',function(on){
       S.split=on;
       if(on)api.say('One £1 coin is the same as 10 ten-pence coins, or 100 pennies. Each row of 10 pennies is one 10p coin.','dot');
     });
@@ -237,12 +238,12 @@ NEXT.episode({
 
   recall:[
     {c:'eqv-same',q:'Is 2/4 of a cake the same as 1/2 of the cake?',
-      opts:['Yes, the same amount',{t:'No: 2 pieces is less than 1',m:'eqv-fewer'},{t:'No: 2/4 is more, as 4 is bigger',m:'eqv-bignumbers'}],a:0,
+      opts:['Yes, the same amount',{t:'No: 2 pieces are less than 1',m:'eqv-fewer'},{t:'No: 2/4 is more, as 4 is bigger',m:'eqv-bignumbers'}],a:0,
       why:'2 quarters are the same amount of cake as 1 half. Folding makes more, smaller pieces.'},
     {c:'shr-more',q:'Which is the biggest share of a pizza: 1/2, 1/4 or 1/8?',
       opts:['1/2',{t:'1/8, because 8 is bigger',m:'shr-bigger'},'1/4'],a:0,
       why:'Fewer equal shares mean bigger shares. A pizza cut into 2 has the biggest slices.'},
-    {c:'plv-zero',q:'A shelf has 4 crates, 0 cups and 7 loose shells. Which number is that?',
+    {c:'plv-zero',q:'A cup holds 10 shells and a crate holds 10 cups. A shelf has 4 crates, 0 cups and 7 loose shells. How many shells?',
       opts:['407',{t:'47, the 0 is not needed',m:'plv-dropzero'},{t:'4007, said in chunks',m:'plv-chunks'}],a:0,
       why:'The 0 holds the empty cups place, so the 4 stays in the hundreds place: 407.'}
   ],

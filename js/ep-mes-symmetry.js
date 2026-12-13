@@ -43,6 +43,10 @@ NEXT.misc({id:'sym-tilted',c:'sym-line',
   kid:'Tilting a shape does not change its folds. A square tile standing on a corner still has 4 lines, because the shape is the same and only the picture is turned.',
   parent:'Your child thinks a shape stops being symmetric when it is tilted, because the lines no longer look straight up or across.',
   talk:'Ask: turn a paper square so it stands like a diamond. Fold it again. Do the same four folds still work?'});
+NEXT.misc({id:'sym-nearly',c:'sym-line',
+  kid:'Nearly matching is not matching. Every part on one side of the fold needs a partner on the other side. The top arm of an F has no partner below.',
+  parent:'Your child accepts a fold where the halves almost match, so letters like E and F seem to have the same fold line.',
+  talk:'Ask: write a big E and a big F, then fold each across the middle. Which one matches? What is missing on the other?'});
 NEXT.misc({id:'sym-countstart',c:'sym-turn',
   kid:'Do not count the start AND the finish. The start is the same place as the end of the full turn, so it counts only once. A square is order 4, not 5.',
   parent:'Your child counts the starting position and the final return as two matches, so the order comes out one too big.',
@@ -53,8 +57,8 @@ NEXT.episode({
   concepts:['sym-line','sym-turn'],words:['line-of-symmetry','rotational-symmetry'],
   hook:[
     {who:'narrator',say:'On the sand, Nibs has set a sand fish beside a sand starfish. A little beach windmill spins on top of the tower.'},
-    {who:'nibs',face:'smug',say:'My sand fish is the same on both sides. The style prize is mine already. Squawk.'},
-    {who:'hector',face:'smug',say:'Pheep! A balanced castle top matches on both sides of a fold line. Prove it, little puffin.'},
+    {who:'nibs',face:'smug',say:'Judge Hector, please give my fish the style prize now. It saves time. Squawk.'},
+    {who:'hector',face:'smug',say:'Pheep! Not so fast. Balanced means the halves match when you fold along a line. Prove it, little puffin.'},
     {who:'hector',face:'happy',say:'And whoever wins this one gets a ribbon. Oh, a crab is nibbling it. Well, the crab gets a ribbon too. Pheep!'},
     {who:'pip',face:'worry',say:'Wait, wait, wait! How do you test that? You cannot fold a castle in half!'},
     {who:'dot',face:'happy',say:'You use the Pocket Mirror. Stand it on the fold line. If the picture in the mirror looks whole, both halves match.'},
@@ -85,6 +89,11 @@ NEXT.episode({
     api.button('Start again',function(){S.line=0;idle();});
 
     function hit(){return MATCH[S.k].indexOf(S.line)>=0;}
+    /* the fold line's angle: a rectangle's corner lines really join its corners (180 by 90 drawn, so about 26.6°) */
+    function lineAng(k,l){
+      if(k===2&&l>=2)return l===2?26.565:153.435;
+      return ANG[l];
+    }
     api.onTick(function(dt){
       S.clock+=dt;
       if(S.flash>0)S.flash-=dt;
@@ -162,12 +171,12 @@ NEXT.episode({
         ctx.fillStyle='#e2574c';ctx.beginPath();ctx.moveTo(250,44);ctx.lineTo(270,44);ctx.lineTo(260,60);ctx.closePath();ctx.fill();
         txt('Looks the same: '+S.count+(S.count===1?' time':' times'),260,326,20,'#17395c','center','800');
       }else if(S.mode==='fold'){
-        var th=ANG[S.line]*Math.PI/180,p=Math.min(1,S.t/1.5),s=Math.cos(p*Math.PI);
+        var th=lineAng(k,S.line)*Math.PI/180,p=Math.min(1,S.t/1.5),s=Math.cos(p*Math.PI);
         ctx.save();ctx.translate(260,178);ctx.rotate(th);
         ctx.save();ctx.beginPath();ctx.rect(-220,-220,440,220);ctx.clip();ctx.rotate(-th);shape(k,FILL,1);ctx.restore();
         ctx.save();ctx.scale(1,s);ctx.beginPath();ctx.rect(-220,0,440,220);ctx.clip();ctx.rotate(-th);shape(k,'#8fc4ee',.8);ctx.restore();
         ctx.restore();
-        dashed(ANG[S.line],'#2f6fd0',3);
+        dashed(lineAng(k,S.line),'#2f6fd0',3);
         txt(LNAME[S.line],260,300,17,'#17395c','center','800');
         if(S.done)txt(hit()?'Match! A line of symmetry':'No match: parts stick out',260,326,20,hit()?'#1f8a4c':'#c0392b','center','800');
         else txt('Folding...',260,326,20,'#46647f','center','800');
@@ -178,7 +187,7 @@ NEXT.episode({
           for(i=0;i<al.length;i++)dashed(al[i],'#2f6fd0',2.5);
           txt('Lines of symmetry: '+LINES[k],260,326,20,'#17395c','center','800');
         }else{
-          dashed(ANG[S.line],'#2f6fd0',3);
+          dashed(lineAng(k,S.line),'#2f6fd0',3);
           txt(LNAME[S.line],260,300,17,'#17395c','center','800');
           txt('Press Fold or Spin',260,326,20,'#46647f','center','800');
         }
@@ -225,12 +234,12 @@ NEXT.episode({
       hint:'Lines go corner to corner AND middle of side to middle of side.',
       why:'There are 3 lines that join opposite corners and 3 lines that join the middles of opposite sides. 3 + 3 = 6 lines.'},
     {c:'sym-line',transfer:true,q:'Which capital letter has a line of symmetry?',
-      opts:['A, folded down the middle',{t:'F, folded across the middle'},{t:'G, which is round, so it matches'}],a:0,
-      why:'Fold the letter A down the middle and both halves match. F and G have no line where both halves match.'}
+      opts:['A, folded down the middle',{t:'F, folded across the middle',m:'sym-nearly'},{t:'G, which is round, so it matches'}],a:0,
+      why:'Fold the letter A down the middle and both halves match. Fold F across the middle and the top arm has nothing to match it. G has no matching fold either.'}
   ],
   recall:[
     {c:'ang-turn',q:'A clock hand goes from 12 to 6. What turn is that?',
-      opts:['A half turn',{t:'A quarter turn',m:'ang-halfquarter'},'A full turn'],a:0,
+      opts:['A half turn',{t:'A quarter turn',m:'ang-halfquarter'},'A full turn round'],a:0,
       why:'From 12 to 6 is halfway round the clock. That is a half turn, 180°.'},
     {c:'ang-types',q:'An angle measures 120°. What kind of angle is it?',
       opts:['Obtuse: between 90° and 180°',{t:'Acute: smaller than a square corner',m:'ang-acuteobtuse'},{t:'Reflex: more than a straight line'}],a:0,

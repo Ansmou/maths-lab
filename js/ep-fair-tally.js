@@ -33,7 +33,7 @@ NEXT.misc({id:'tly-gate4',c:'tly-tally',
   talk:'Ask: why does the fifth stick lie across the other four? Count a gate and a half together.'});
 NEXT.misc({id:'tly-gate6',c:'tly-tally',
   kid:'The line across is the fifth stick, not an extra one. Four sticks and the line make 5 in all, not 6.',
-  parent:'Children count the four sticks as 4 and then add the line across as one more, getting 6 for a gate.',
+  parent:'Children think a gate is 5 upright sticks plus a line across, so they count 6 for a gate.',
   talk:'Ask: how many sticks did you draw to make one gate? Draw it and count them.'});
 NEXT.misc({id:'tly-width',c:'tly-bars',
   kid:'A wider bar does not mean more. Only the height on the scale tells you how many.',
@@ -70,8 +70,8 @@ NEXT.episode({
     {who:'dot',face:'think',say:'Every game? Interesting. Let us check.'},
     {who:'narrator',scene:'fair',say:'On the pier, the tombola drum turns. A tombola is a drum full of tickets, and each ticket wins a prize. Every visitor gets one free ticket.'},
     {who:'fortunato',radio:true,face:'smug',say:'Prediction number one! Tonight the tombola gives out more STICKERS than any other prize!'},
-    {who:'juno',face:'think',say:'Operation Top Hat starts now. Every prize that comes out of the drum, we write down.'},
-    {who:'pip',face:'worry',say:'Easy! I will keep it all in my head. A sticker, a bubble pot, a sticker, a yo-yo... a teddy... a sticker... Wait. Was that the ninth?'},
+    {who:'juno',face:'think',say:'This needs a code name. I am thinking. Meanwhile, every prize that comes out of the drum, we write down.'},
+    {who:'pip',face:'worry',say:'Easy! I will keep it all in my head. A sticker, a bubble pot, a yo-yo, a sticker... a teddy... a sticker... Wait. Was that the ninth?'},
     {who:'nibs',face:'smug',say:'Nine, ten, fish. Squawk.'},
     {who:'dot',face:'think',say:'How can we keep count of every prize, and see which one wins most?'}
   ],
@@ -172,7 +172,7 @@ NEXT.episode({
         circ(55,170+sp,40,'#f2c230','#c98a22',3);
         line2(20,160+sp,90,160+sp,'#e2574c',8);line2(20,182+sp,90,182+sp,'#e2574c',8);
         txt('Tombola',55,238,17,'#17395c','center','800');
-        if(S.last>=0)txt('Ticket: '+NAMES[S.last].toLowerCase(),55,264,17,COLS[S.last]==='#f2b134'?'#a06a10':'#17395c','center','800');
+        if(S.last>=0)txt(NAMES[S.last],55,264,17,COLS[S.last]==='#f2b134'?'#a06a10':'#17395c','center','800');
         for(i=0;i<4;i++){
           y=62+i*62;
           txt(NAMES[i],104,y+6,17,'#17395c','left','800');
@@ -198,7 +198,8 @@ NEXT.episode({
     {who:'dot',face:'happy',say:'A {{bar-chart}} turns each count into a bar. The numbers up the side are the scale, and the height of a bar says how many. The sticker bar is the tallest. The teddy bar is the shortest.'},
     {who:'pip',face:'wow',say:'The bubbles bar stops halfway between two numbers on the side. That is 9, right between 8 and 10!'},
     {who:'dot',face:'think',say:'A {{pictogram}} uses little pictures. Its key tells you what one picture is worth. Here 1 star is 2 prizes, so half a star is 1 prize.'},
-    {who:'juno',face:'think',say:'Stickers are 6 stars. Bubble pots are 4 and a half. Yo-yos are 3 and a half. Teddies are 2.'}
+    {who:'juno',face:'think',say:'Stickers are 6 stars. Bubble pots are 4 and a half. Yo-yos are 3 and a half. Teddies are 2.'},
+    {who:'nibs',face:'smug',say:'I want a pictogram of fish. Key: 1 fish picture = 2 fish. Then I eat the pictures. Squawk.'}
   ],
   why:[
     {q:'But WHY do we draw the fifth stick across?',a:'So that you can count in fives. Each gate is 5. You count 5, 10, and then the loose sticks, instead of counting every stick one by one.'},

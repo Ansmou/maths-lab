@@ -62,9 +62,10 @@ NEXT.episode({
   hook:[
     {who:'narrator',scene:'quaylit',say:'High on the headland, the great lamp tests itself in the noon sun. Its beam swings round, stops, swings again, and comes back to where it began.'},
     {who:'narrator',scene:'sandbeach',say:'Down on the beach, Judge Hector marches along Team Limpet’s long fort with a ruler and a frown.'},
-    {who:'hector',face:'worry',say:'Pheep! Rule 5: square corners, and every door faces the sea. But Limpet’s door faces the harbour! The sea is the other way.'},
+    {who:'hector',face:'worry',say:'Pheep! These corners look square to me. But a ruler measures length. How do I measure a corner?'},
     {who:'nibs',face:'smug',say:'My castle has one pointy corner. Pointy is stylish. Squawk.'},
-    {who:'pip',face:'think',say:'Wait, wait, wait! How do you measure a turn? And what makes a corner square? ...forty-one buckets.'},
+    {who:'pip',face:'wow',say:'Look at Nibs! He spun round to find the sea, went all the way round, and now he faces the harbour again.'},
+    {who:'nibs',face:'worry',say:'The sea has moved. Squawk.'},
     {who:'dot',face:'happy',say:'Let us borrow the lamp. My Quarter-Turn Dial works like its beam. The beam starts pointing at the harbour, and we turn it.'},
     {who:'juno',face:'think',say:'Riddle me this. Code name: Operation Square Corner. How far must the beam, and Limpet’s door, turn to point at the sea?'}
   ],
@@ -83,10 +84,11 @@ NEXT.episode({
       v=clamp(v,0,360);
       if(v===S.turn){snd('thud');return;}
       S.turn=v;snd('tap');
-      if(hand&&v===90&&!S.handRan){
+      if(hand&&v>=90&&!S.handRan){
         S.handRan=true;
-        api.ran({turned:90,facing:'Sea'});
-        api.say('A quarter turn: the beam now points at the Sea!','dot');
+        api.ran({turned:v,facing:v%90===0?DIRS[v/90]:'between'});
+        if(v===90)api.say('A quarter turn: the beam now points at the Sea!','dot');
+        else api.say('Turned '+v+'°. A quarter turn, 90°, would point the beam at the Sea.','dot');
       }
     }
     function nameOf(d){
@@ -145,20 +147,20 @@ NEXT.episode({
       txt('Beach huts',512,CY+6,19,'#c0392b','right','800');
       /* castle walls: the fort top, 6 blocks by 3 */
       if(S.walls){
-        var fx=CX-90,fy=CY-45;
-        ctx.fillStyle='rgba(226,200,142,.8)';ctx.fillRect(fx,fy,180,90);
-        ctx.strokeStyle='#8a5a34';ctx.lineWidth=4;ctx.strokeRect(fx,fy,180,90);
+        var fw=150,fh=75,fx=CX-fw/2,fy=CY-fh/2;
+        ctx.fillStyle='rgba(226,200,142,.8)';ctx.fillRect(fx,fy,fw,fh);
+        ctx.strokeStyle='#8a5a34';ctx.lineWidth=4;ctx.strokeRect(fx,fy,fw,fh);
         ctx.strokeStyle='#17395c';ctx.lineWidth=2.5;
         /* square corner marks */
         var m=12;
-        ctx.strokeRect(fx+2,fy+2,m,m);ctx.strokeRect(fx+178-m,fy+2,m,m);
-        ctx.strokeRect(fx+2,fy+88-m,m,m);ctx.strokeRect(fx+178-m,fy+88-m,m,m);
-        /* arrow marks on the parallel walls */
+        ctx.strokeRect(fx+2,fy+2,m,m);ctx.strokeRect(fx+fw-2-m,fy+2,m,m);
+        ctx.strokeRect(fx+2,fy+fh-2-m,m,m);ctx.strokeRect(fx+fw-2-m,fy+fh-2-m,m,m);
+        /* matching arrow marks (>) on the two long walls: the sign for parallel */
         for(i=0;i<2;i++){
-          var wy=i?fy+90:fy,dy=i?-9:9;
-          line2(CX-8,wy+dy,CX,wy+dy+(i?-6:6),'#e2574c',3);line2(CX+8,wy+dy,CX,wy+dy+(i?-6:6),'#e2574c',3);
+          var wy=i?fy+fh:fy,ax=CX+40;
+          line2(ax-8,wy-7,ax,wy,'#e2574c',3);line2(ax-8,wy+7,ax,wy,'#e2574c',3);
         }
-        txt('walls: parallel',CX,fy+54,17,'#17395c','center','800');
+        txt('long walls: parallel',CX,fy+fh+26,17,'#17395c','center','800');
       }
       /* the start line (Harbour) */
       line2(CX,CY,CX-R,CY,'rgba(23,57,92,.45)',2,[6,5]);
@@ -208,7 +210,7 @@ NEXT.episode({
     {who:'juno',face:'happy',say:'A right angle is never wrong, Nibs. Rebuild your corner square.'}
   ],
   why:[
-    {q:'But WHY are there 360 degrees in a full turn?',a:'Because 360 shares out evenly into 2, 3, 4, 5, 6, 8, 9, 10 and 12 equal parts. That makes it easy to cut a turn into equal pieces.'},
+    {q:'But WHY are there 360 degrees in a full turn?',a:'One good reason: 360 shares out evenly into 2, 3, 4, 5, 6, 8, 9, 10 and 12 equal parts. That makes it easy to cut a turn into equal pieces.'},
     {q:'But WHY is it called a "right" angle?',a:'The word comes from a Latin word meaning upright. A wall standing straight up from flat ground makes a right angle with the ground.'},
     {q:'But WHY do longer lines not make a bigger angle?',a:'The angle is the turn between the two lines, not how long you draw them. Longer lines just show the same turn on a bigger drawing.'},
     {q:'But WHY is a tilted square corner still a right angle?',a:'The turn is exactly the same. Only the picture is turned, like Hector’s card leaning on the table. A quarter turn stays a quarter turn.'}
@@ -220,7 +222,7 @@ NEXT.episode({
   fade:[
     {q:'One quarter turn, then two small turns',
       steps:['Quarter turn: 90°.','Two small turns: 90 + 30 + 30 = 150°.','Between 90° and 180°: obtuse.'],blank:1,
-      ask:{type:'num',c:'ang-turn',q:'How far has the beam turned in all?',a:150,unit:'degrees',min:0,max:360,step:30,wrong:{'120':'ang-halfquarter'},
+      ask:{type:'num',c:'ang-turn',q:'How far has the beam turned in all?',a:150,unit:'degrees',min:0,max:360,step:30,wrong:{'240':'ang-halfquarter'},
         hint:'Start at 90 and add 30 twice.',why:'90 + 30 + 30 = 150°. That is more than a right angle and less than a straight line: obtuse.'}},
     {q:'Three quarter turns, then one turn back',
       steps:['Three quarter turns: 90 + 90 + 90 = 270°.','One small turn back: 270 − 30 = 240°.'],
@@ -234,7 +236,7 @@ NEXT.episode({
     {type:'num',c:'ang-turn',q:'The beam starts at Sea and makes 3 quarter turns clockwise. How many degrees does it turn?',a:270,unit:'degrees',min:0,max:360,step:30,wrong:{'300':'ang-hundred'},
       hint:'Each quarter turn is 90°.',
       why:'Each quarter turn is 90°. 90 + 90 + 90 = 270°. A quarter turn is not 100°.'},
-    {c:'ang-types',q:'A corner smaller than a square corner is...',
+    {c:'ang-types',q:'A pizza slice has a sharp tip, smaller than a square corner. That angle is...',
       opts:['acute',{t:'obtuse',m:'ang-acuteobtuse'},'reflex'],a:0,
       why:'Smaller than a right angle is acute. Obtuse is wider than a right angle, and reflex is wider than a straight line.'},
     {type:'order',c:'ang-types',q:'Put these angles in order, smallest first.',items:['60°: acute','90°: right angle','150°: obtuse','180°: straight line','300°: reflex'],
@@ -261,7 +263,7 @@ NEXT.episode({
       hint:'Walk all four sides.',
       why:'Four sides of 5 m: 5 + 5 + 5 + 5 = 20 m. 10 adds only two sides, and 25 is the squares inside.'},
     {type:'fill',c:'unt-convert',q:'1 m = ___ cm',bank:['100',{t:'10',m:'unt-m-cm'},'1000'],a:'100',
-      hint:'Centi means a hundred.',
+      hint:'Centi means one hundredth: a centimetre is one hundredth of a metre.',
       why:'There are 100 centimetres in 1 metre.'}
   ],
   gadget:{id:'quarter-turn-dial',name:'Quarter-Turn Dial',line:'It clicks at every right angle. Hector checks corners with it now.'},

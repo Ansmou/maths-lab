@@ -6,18 +6,18 @@
 PL.word({id:'volume',w:'volume',say:'VOL-yoom',room:'3.7',
   mean:'The amount of space a solid fills. We measure it by counting how many cubes fit inside.',
   ex:'The tower and the fort both hold 36 blocks, so they have the same volume.',
-  root:'From a Latin word for a rolled scroll, which is a shape that takes up room.',
+  root:'From a Latin word for a rolled scroll, like an old book. A fat scroll took up a lot of room, so the word came to mean size.',
   formal:'The volume of a solid is the amount of three-dimensional space it occupies. The volume of a cuboid is length × width × height.'});
 PL.word({id:'cubic-centimetre',w:'cubic centimetre',say:'KYOO-bik SEN-tee-mee-ter',room:'3.7',
   mean:'The volume of a small cube that is 1 cm along every edge. We write it cm³.',
   ex:'A box that holds 60 little 1 cm cubes has a volume of 60 cm³.',
-  root:'Cubic means measured with cubes. Centimetre means one hundredth of a metre.',
+  root:'Cubic means measured with cubes. A centimetre is a small length: 100 of them make a metre.',
   formal:'A cubic centimetre (cm³) is the volume of a cube with edges of 1 cm. It is a unit of volume.'});
 
 NEXT.concept({id:'vol-fill',name:'Volume is how many cubes fill a solid',world:'measure',room:'3.7',
   sum:'Volume is the space a solid fills. We count how many same-size cubes fit inside it. With cubes 1 cm along each edge, the answer is in cm³.',
   dinner:'Two boxes of building blocks look very different, one tall and one long. How could you tell whether they hold the same number of blocks?',
-  home:'Build a small box from LEGO bricks or sugar cubes. Count the cubes, then check that the total matches layers times cubes in a layer.'});
+  home:'Build a small box from building bricks or sugar cubes. Count the cubes, then check that the total matches layers times cubes in a layer.'});
 NEXT.concept({id:'vol-layers',name:'Blocks in a layer times the layers',world:'measure',room:'3.7',
   sum:'Count the blocks in one layer, then the number of layers, and multiply. A tower 3 by 3 and 4 layers high holds 9 × 4 = 36 blocks.',
   dinner:'A box has 5 cubes in each layer and 3 layers. How many cubes? Why can you multiply instead of counting each one?',
@@ -174,12 +174,12 @@ NEXT.episode({
     {who:'dot',face:'think',say:'The space a solid fills is its {{volume}}. We find it by counting cubes: blocks in one layer, times the number of layers.'},
     {who:'pip',face:'wow',say:'The cubes in the crate are 1 cm along every edge. Is one of them a unit too?'},
     {who:'dot',face:'happy',say:'Yes. One of those little cubes is one {{cubic-centimetre|cubic centimetre}}, written cm³. A box that holds 12 of them has a volume of 12 cm³.'},
-    {who:'dot',face:'think',say:'One sand block is 10 cm along each edge. That is 1000 cm³, which is also 1 litre. A litre is a measure of {{capacity}}, how much a container holds.'}
+    {who:'dot',face:'think',say:'One sand block is 10 cm along each edge: 10 × 10 × 10 = 1000 cm³. That is also 1 litre. A litre is a measure of {{capacity}}, how much a container holds.'}
   ],
 
   why:[
     {q:'But WHY can we multiply instead of counting every block?',a:'Every layer has the same number of blocks. Four layers of 9 is 9 + 9 + 9 + 9, and multiplying is a quick way to add the same number again and again.'},
-    {q:'But WHY can a tall thin castle hold the same as a low long one?',a:'What the tower loses in length and width, it gains in height. The tower has 9 blocks per layer and 4 layers. The fort has 18 per layer but only 2 layers.'},
+    {q:'But WHY can a tall thin castle hold the same as a low long one?',a:'Both are 3 blocks wide. What the tower loses in length, it gains in height. The tower has 9 blocks per layer and 4 layers. The fort has 18 per layer but only 2 layers.'},
     {q:'But WHY is it called cubic centimetres?',a:'Because we measure with cubes. Each cube is 1 cm long, 1 cm wide and 1 cm high, so we call it a cubic centimetre.'}
   ],
 
@@ -194,7 +194,7 @@ NEXT.episode({
         hint:'One layer is 10 blocks. How many layers?',why:'10 blocks in a layer and 3 layers: 10 × 3 = 30 blocks.'}},
     {q:'A castle is 3 blocks long, 3 blocks wide and 5 layers high.',
       steps:['One layer: 3 rows of 3 = 9 blocks.','There are 5 layers.','9 × 5 = 45 blocks.'],
-      ask:{type:'num',c:'vol-layers',q:'How many blocks?',a:45,unit:'blocks',min:0,max:60,step:1,
+      ask:{type:'num',c:'vol-layers',q:'How many blocks?',a:45,unit:'blocks',min:20,max:60,step:1,
         hint:'Find one layer first: 3 rows of 3.',why:'One layer is 9 blocks, and 5 layers make 9 × 5 = 45.'}}
   ],
 
@@ -215,10 +215,10 @@ NEXT.episode({
     {type:'order',c:'vol-layers',q:'Put the steps for counting a castle in order.',
       items:['Count the blocks in one layer','Count the layers','Multiply them','Write the unit'],
       why:'First one layer, then the number of layers. Multiply the two, and finish with the unit.'},
-    {type:'num',c:'vol-layers',hard:true,q:'Brain-buster: a box is 5 cm by 4 cm by 3 cm. How many 1 cm cubes fill it?',a:60,unit:'cm³',min:0,max:80,step:1,wrong:{'12':'vol-addsides','20':'vol-onelayer'},
+    {type:'num',c:'vol-layers',hard:true,q:'Brain-buster: a box is 5 cm by 4 cm by 3 cm. How many 1 cm cubes fill it?',a:60,unit:'cm³',min:0,max:80,step:2,wrong:{'12':'vol-addsides','20':'vol-onelayer'},
       hint:'One layer is 5 × 4. How many layers?',
       why:'One layer is 5 × 4 = 20 cubes. There are 3 layers: 20 × 3 = 60 cubes, so the volume is 60 cm³.'},
-    {type:'num',c:'vol-layers',transfer:true,q:'A garden wall has 10 bricks in each layer and 4 layers. How many bricks?',a:40,unit:'bricks',min:0,max:40,step:1,wrong:{'14':'vol-addsides','10':'vol-onelayer'},
+    {type:'num',c:'vol-layers',transfer:true,q:'A garden wall has 10 bricks in each layer and 4 layers. How many bricks?',a:40,unit:'bricks',min:10,max:50,step:1,wrong:{'14':'vol-addsides','10':'vol-onelayer'},
       hint:'4 layers of 10.',
       why:'Each layer has 10 bricks and there are 4 layers: 10 + 10 + 10 + 10 = 40 bricks.'}
   ],

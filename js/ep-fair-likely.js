@@ -36,7 +36,7 @@ NEXT.misc({id:'lik-colourwins',c:'lik-words',
   talk:'Ask: if your favourite colour has 1 part out of 8, is it likely? Does wishing change the wheel?'});
 NEXT.misc({id:'lik-due',c:'lik-words',
   kid:'After a run of one result, the other result is not "due". The wheel and the coin do not remember. Each spin has the same chance as before.',
-  parent:'The gambler\'s fallacy: children believe the chances balance out in the very next turn.',
+  parent:'Children believe the chances balance out in the very next turn.',
   talk:'Ask: a coin lands heads 3 times. Does it know? What is the chance of heads on the next toss?'});
 NEXT.misc({id:'lik-biggerthan1',c:'lik-scale',
   kid:'A chance is never more than 1. 1 is certain, and nothing is more sure than certain. Numbers like 4 or 8 are counts of parts, not chances.',
@@ -146,7 +146,7 @@ NEXT.episode({
       txt(S.red+' red, '+(8-S.red)+' blue',cx,cy+R+34,20,'#ffffff','center','800');
       /* spin record */
       for(i=0;i<S.ticks.length;i++)circ(32+i*30,322,11,S.ticks[i]==='R'?'#e2574c':'#3b7bd6','#fff',2);
-      if(S.nR+S.nB>0)txt('red '+S.nR+', blue '+S.nB,190,326,17,'#ffd36b','left','800');
+      if(S.nR+S.nB>0)txt('red '+S.nR+', blue '+S.nB,272,328,17,'#ffd36b','left','800');
       /* ladder */
       var x=400;
       line2(x,Yl(0),x,Yl(1),'#f6efe0',6);
@@ -185,7 +185,7 @@ NEXT.episode({
     {who:'dot',face:'happy',say:'We can give chance a number. {{probability}} runs along a line from 0 to 1. Impossible is 0. Certain is 1. Nothing goes above 1.'},
     {who:'dot',face:'think',say:'Halfway along the line is one half. That is an {{even-chance}}: 4 red parts out of 8, as likely to happen as not to happen.'},
     {who:'pip',face:'wow',say:'So likely is near the top, but not AT the top. Blue is unlikely, not impossible. It was waiting all along!'},
-    {who:'dot',face:'think',say:'One more thing. The toy throws its 8 spins in a fixed list so we can talk about them. On a real wheel, spin it again and the counts can change.'}
+    {who:'dot',face:'think',say:'One more thing. The toy’s 8 spins follow a fixed list, so we can talk about them. On a real wheel, spin it again and the counts can change.'}
   ],
   why:[
     {q:'But WHY was he wrong on spin 4 if red is likely?',a:'Likely means it will probably happen, not that it must. The blue part is still on the wheel, so some spins land on blue. Only a wheel with all 8 parts red makes red certain.'},
@@ -221,7 +221,7 @@ NEXT.episode({
       opts:['Outside both hoops',{t:'In the overlap, between them',m:'ven-overlapneither'},{t:'Nowhere: leave them out',m:'ven-outside'}],a:0,
       why:'Neither means outside both hoops, but still inside the box of the picture. The overlap is for people who like both.'},
     {c:'tly-tally',q:'Which tally shows 7?',
-      opts:['1 gate and 2 sticks',{t:'One gate and three loose sticks',m:'tly-gate4'},{t:'One gate and one loose stick',m:'tly-gate6'}],a:0,
+      opts:['1 gate, 2 loose sticks',{t:'1 gate and 3 loose sticks',m:'tly-gate4'},{t:'1 gate and 1 loose stick',m:'tly-gate6'}],a:0,
       why:'A gate is 5. Then 2 more sticks make 7. Three loose sticks would be 8, and one would be 6.'}
   ],
   gadget:{id:'chance-ladder',name:'Chance Ladder',line:'From impossible to certain. Fish for Nibs is at the very top.'},

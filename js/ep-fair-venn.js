@@ -9,7 +9,7 @@ PL.word({id:'venn-diagram',w:'Venn diagram',say:'VEN DY-uh-gram',room:'4.2',
 
 NEXT.concept({id:'ven-hoops',name:'Two hoops make four places',world:'fair',room:'4.2',
   sum:'Two overlapping hoops make four places: A only, B only, both (the overlap) and neither (outside both hoops, but still inside the box).',
-  dinner:'Think of two clubs at a school. Where would someone in both clubs go? Where would someone in neither go?',
+  dinner:'Think of a swimming club and a chess club. Where would someone in both clubs go? Where would someone in neither go?',
   home:'Lay two hoops or loops of string on the floor so they overlap. Sort 10 toys by two things, such as red and round, into the four places.'});
 NEXT.concept({id:'ven-count',name:'Counting a whole hoop',world:'fair',room:'4.2',
   sum:'To count everyone in a whole hoop, add its “only” part and the overlap. Each card sits in exactly one place, so nobody is counted twice.',
@@ -53,14 +53,14 @@ NEXT.episode({
     {who:'pip',face:'worry',say:'I have ten cards here. Mine says boats AND kites. I put it in the boats hoop. Then it is not in the kites hoop! Wait, wait, wait!'},
     {who:'dot',face:'think',say:'Interesting! One card, two likes, and the hoops are in the way. Let us look at the others too.'},
     {who:'nibs',face:'smug',say:'My card says fish. There is no fish hoop. I will sit over here and look at a fish. Squawk.'},
-    {who:'fortunato',radio:true,face:'smug',say:'Prediction number two, my dear detectives! Every visitor tonight likes boats or kites. EVERY one! It is sealed in a gold envelope!'},
+    {who:'fortunato',radio:true,face:'smug',say:'I repeat, my dear detectives: boats or kites, EVERY visitor! My prediction is sealed in a gold envelope. Behold the envelope! Well, listen to it.'},
     {who:'juno',face:'think',say:'Riddle me this: ten cards, two hoops, and a card that likes both. Where does each card go?'}
   ],
 
   predict:{q:'Does every visitor like boats or kites?',c:'ven-hoops',truth:'neither',opts:[
     {k:'yes',label:'Yes, everyone fits in a hoop',icon:ART.prop('venn-hoops')},
     {k:'neither',label:'No, someone likes neither',icon:FISH},
-    {k:'both',label:'Some like both, so the hoops break',icon:CROSS,m:'ven-bothtwice'}]},
+    {k:'both',label:'Some like both, so the hoops break',icon:CROSS}]},
 
   toyTip:'Tap a card, then tap the place where it belongs. A wrong place sends it back with a hint.',
 
@@ -126,7 +126,7 @@ NEXT.episode({
   ],
 
   recall:[
-    {type:'num',c:'tly-tally',q:'A tally shows 3 gates and 1 stick. How many?',a:16,min:0,max:25,step:1,wrong:{'13':'tly-gate4','19':'tly-gate6'},
+    {type:'num',c:'tly-tally',q:'A tally shows 3 gates and 1 stick. How many?',a:16,min:0,max:25,step:1,wrong:{'13':'tly-gate4','19':'tly-gate6'},hint:'Count the gates in fives, then add the stick.',
       why:'Each gate is 5: 5, 10, 15. Then 1 more stick makes 16.'},
     {c:'tly-bars',q:'Lines go up in 2s. A bar stops halfway between 14 and 16. How many?',
       opts:['15',{t:'14',m:'tly-gap'},{t:'7 and a half',m:'tly-scale'}],a:0,

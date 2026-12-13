@@ -72,36 +72,41 @@ NEXT.episode({
     var X0=30,W=460;
     function fr(){return S.shaded+'/'+S.parts;}
     function done(){api.ran({parts:S.parts,shaded:S.shaded});}
+    function wallOff(){if(S.wall&&wallBtn&&wallBtn.onclick)wallBtn.onclick();S.wall=false;}
     function fold(){
-      if(S.anim)return;
+      if(S.anim)return;wallOff();
       if(S.parts>=8){S.msg='Too small to fold again!';api.say('The strip has 8 parts. It is <b>too small to fold again</b>!','dot');done();return;}
       S.msg='';S.anim={t:0};
       if(window.SFX&&SFX.swish)SFX.swish();
     }
     function unfold(){
-      if(S.anim)return;
+      if(S.anim)return;wallOff();
       if(S.shaded%2===1){S.msg=fr()+' cannot unfold any further: that is as simple as it gets';api.say('<b>'+fr()+'</b> cannot unfold any further. That is as simple as it gets!','juno');done();return;}
       if(S.parts<=2){S.msg='A strip needs at least 2 parts';done();return;}
-      S.parts=S.parts/2;S.shaded=S.shaded/2;S.msg='';
+      S.parts=S.parts/2;S.shaded=S.shaded/2;S.msg='';setStep(S.shaded);
       if(window.SFX&&SFX.pop)SFX.pop();
       api.say('Unfolded: <b>'+fr()+'</b>. The shaded paper is the same size.','dot');
       done();
     }
     api.button('Fold ▶',fold,'go big');
     api.button('Unfold',unfold);
-    api.stepper('Shade',1,8,1,function(v){
-      if(S.anim)return;
-      S.shaded=Math.min(v,S.parts);S.msg='';done();
+    S.sv=1;
+    var stp=api.stepper('Shade',1,8,1,function(v){
+      S.sv=v;if(S.sync||S.anim)return;wallOff();
+      S.shaded=Math.min(v,S.parts);S.msg='';setStep(S.shaded);done();
     });
+    /* keep the stepper's dots equal to the shaded parts after a fold, an unfold or a clamp */
+    function setStep(t){if(!stp||!stp.querySelectorAll)return;var b=stp.querySelectorAll('.step'),g=0;if(b.length<2)return;
+      S.sync=true;while(S.sv<t&&g++<20)b[1].onclick();while(S.sv>t&&g++<40)b[0].onclick();S.sync=false;}
     api.toggle('Show the half line',function(on){S.half=on;});
-    api.toggle('Fraction wall',function(on){S.wall=on;});
-    api.button('Start again',function(){S.parts=2;S.shaded=1;S.anim=null;S.msg='';});
+    var wallBtn=api.toggle('Fraction wall',function(on){S.wall=on;});
+    api.button('Start again',function(){S.parts=2;S.shaded=1;S.anim=null;S.msg='';setStep(1);});
 
     api.onTick(function(dt){
       if(!S.anim)return;
       S.anim.t+=dt;
       if(S.anim.t>=1){
-        S.anim=null;S.parts*=2;S.shaded*=2;
+        S.anim=null;S.parts*=2;S.shaded*=2;setStep(S.shaded);
         if(window.SFX&&SFX.ding)SFX.ding();
         api.say('Folded: <b>'+fr()+'</b>. Every part was cut in two, the shaded ones too.','dot');
         done();
@@ -212,7 +217,7 @@ NEXT.episode({
     {c:'shr-equal',q:'A bar of chocolate has 6 equal squares and 1 is eaten. What fraction was eaten?',
       opts:['1/6',{t:'1/5: 1 eaten, 5 left',m:'shr-outof'},{t:'5/6: the squares left',m:'shr-shadedleft'}],a:0,
       why:'The bottom number says how many equal parts in all: 6. The top says how many were eaten: 1. So 1/6.'},
-    {c:'mul-common',q:'Two bells ring every 3 minutes and every 4 minutes. When do they first ring together?',
+    {c:'mul-common',q:'Two bells ring together at the start. Then one rings every 3 minutes, the other every 4 minutes. When do they next ring together?',
       opts:['After 12 minutes',{t:'After 7 minutes, 3 + 4',m:'mul-add'},{t:'After 3 minutes',m:'mul-smaller'}],a:0,
       why:'One bell rings at 3, 6, 9, 12. The other rings at 4, 8, 12. The first shared time is 12.'}
   ],

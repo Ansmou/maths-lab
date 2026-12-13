@@ -6,7 +6,7 @@
 PL.word({id:'fair-dice',w:'fair dice',say:'fair DICE',room:'4.6',
   mean:'A dice where every number has the same chance, 1 out of 6. Over many throws, every number comes up about equally often.',
   ex:'The golden dice gave about 100 of each number in 600 throws, so it is a fair dice.',
-  root:'"Fair" is an old English word for even-handed. A dice is fair when it plays no favourites.',
+  root:'"Fair" is a very old English word. One of its meanings is even-handed: a fair dice plays no favourites.',
   formal:'A fair dice is one where all outcomes are equally likely.'});
 PL.word({id:'bias',w:'bias',say:'BY-us',room:'4.6',
   mean:'When a dice or a game favours some outcomes more than others. A biased dice lands on one number more often than the rest.',
@@ -57,7 +57,7 @@ NEXT.misc({id:'frq-faces',c:'frq-expect',
   parent:'Children quote a number from the problem, here the number of faces, instead of working out a count.',
   talk:'Ask: if every number comes up about equally, about how many of each in 60 throws?'});
 NEXT.misc({id:'frq-biaslook',c:'frq-fair',
-  kid:'You cannot tell a biased dice by looking. A biased dice can look perfectly normal. Test it with many throws and look at the counts.',
+  kid:'Looking is not enough. A biased dice can look perfectly normal. Test it with many throws and look at the counts.',
   parent:'Children think a trick dice would look different, so an ordinary-looking dice must be fair.',
   talk:'Ask: how could a dice that looks normal be tested? How many throws would you want?'});
 
@@ -176,7 +176,7 @@ NEXT.episode({
   why:[
     {q:'But WHY did 6 throws look unfair?',a:'Six throws are too few. With only 6 throws, some numbers easily miss out, even on a fair dice. Many throws smooth this out.'},
     {q:'But WHY is it not exactly 100 each?',a:'Chance wobbles a little each time. A fair dice gives counts near 100, like 96 or 104. Exactly 100 each would be the odd result.'},
-    {q:'But WHY can we not tell a biased dice by looking?',a:'A biased dice can look like any other. The only way to know is to throw it many times and compare the counts, like 300 sixes out of 600.'}
+    {q:'But WHY can we not just look at a dice to see if it is biased?',a:'Some biased dice look odd, like the worn wooden one. Many look like any other dice. To be sure, throw it many times and compare the counts.'}
   ],
   worked:{intro:'Let us find an expected frequency, one step at a time.',
     q:'A fair dice is thrown 60 times. About how many 5s do you expect?',
@@ -197,10 +197,10 @@ NEXT.episode({
     {type:'num',c:'frq-expect',q:'A fair dice is thrown 30 times. About how many 6s do you expect?',a:5,unit:'sixes',min:0,max:30,step:1,wrong:{'6':'frq-faces'},hint:'How many 6s fit in 30?',
       why:'Share 30 throws between 6 numbers: 30 ÷ 6 = 5. The 6 is the number of faces, not the answer.'},
     {c:'frq-fair',uses:['bias'],q:'A new dice showed no 2s in its first 6 throws. Is it biased?',
-      opts:['Not yet: throw it many more times',{t:'Yes, no 2s means it is biased',m:'frq-few'},{t:'Look at the dice: biased ones look odd',m:'frq-biaslook'}],a:0,
+      opts:['Cannot tell yet: throw it more',{t:'Yes, no 2s means it is biased',m:'frq-few'},{t:'Look at the dice: biased ones look odd',m:'frq-biaslook'}],a:0,
       why:'Six throws are too few to say. And a biased dice can look normal. Throw it hundreds of times, then compare the counts.'},
     {c:'frq-fair',uses:['fair-dice'],q:'A dice thrown 300 times gave 48, 52, 51, 47, 53 and 49. Is it fair or biased?',
-      opts:['Fair: all of them are close to 50',{t:'Biased: they are not exactly 50 each',m:'frq-exact'},{t:'Biased: 6 should come up least',m:'frq-sixhard'}],a:0,
+      opts:['Looks fair: all are close to 50',{t:'Biased: they are not exactly 50 each',m:'frq-exact'},{t:'Biased: 6 should come up least',m:'frq-sixhard'}],a:0,
       why:'300 ÷ 6 = 50 is expected. Every count is near 50, and chance wobbles a little. The 6 has no special rule.'},
     {c:'frq-expect',q:'After 600 throws of a fair dice, what will the next throw be?',
       opts:['No one can say: all 1 in 6',{t:'A 2, because 2 came up the most so far',m:'frq-predict'},{t:'A 4, because 4 is due after a long wait',m:'frq-due'}],a:0,

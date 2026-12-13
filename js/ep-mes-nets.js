@@ -62,7 +62,7 @@ NEXT.episode({
   concepts:['net-fold','net-count'],words:['net','face','vertex','cuboid'],
 
   hook:[
-    {who:'narrator',say:'In the boatyard, Dot rolls the red mould across a sheet of card. Each time it tips onto a new side, she draws round that face with her pencil.'},
+    {who:'narrator',say:'In the boatyard, Dot rolls the red mould across a sheet of card. Each time it tips onto a new side, she draws round that side with her pencil.'},
     {who:'dot',face:'think',say:'Five outlines in a plus shape. I will cut out the card myself. The scissors stay with me, and the tools stay on the wall.'},
     {who:'hector',face:'worry',say:'Draw round each face twice, please. Just to be fair. Pheep! Rules are rules.'},
     {who:'pip',face:'wow',say:'Wait, wait, wait! The box turned into flat squares! A box is just squares wearing a box!'},
@@ -92,7 +92,7 @@ NEXT.episode({
         r:{works:false,solid:'none',faces:null,edges:null,vertices:null,msg:'Squares overlap and a gap is left'}},
       {u:44,name:'The mould: a plus of 5 squares',cells:[[1,0,1,1],[0,1,1,1],[1,1,1,1],[2,1,1,1],[1,2,1,1]],
         r:{works:false,solid:'open box',faces:5,edges:null,vertices:null,msg:'An open box, no lid: 5 faces'}},
-      {u:34,name:'A cuboid net',cells:[[0,1,2,1],[2,1,2,1],[4,1,2,1],[6,1,2,1],[2,0,1,1],[2,2,1,1]],
+      {u:44,name:'A cuboid net',cells:[[0,1,1,2],[1,1,1,2],[2,1,1,2],[3,1,1,2],[1,0,1,1],[1,3,1,1]],
         r:{works:true,solid:'cuboid',faces:6,edges:12,vertices:8,msg:'It folds into a cuboid!'}}
     ];
     function N(){return NETS[S.net-1];}
@@ -143,6 +143,7 @@ NEXT.episode({
       ctx.globalAlpha=alpha;
       var stE=showE?'#e2574c':'#17395c',lwE=showE?4:2;
       if(kind==='open box'){
+        poly([P.B[0],P.B[1],P.B[2],P.B[3]],'#eadbb0','#17395c',2);
         poly([P.F[0],P.F[3],P.B[3],P.B[0]],'#d9c28a','#17395c',2);
         poly([P.F[0],P.F[1],P.F[2],P.F[3]],PAL[1],'#17395c',2);
         poly([P.F[1],P.B[1],P.B[2],P.F[2]],PAL[2],'#17395c',2);
@@ -268,8 +269,8 @@ NEXT.episode({
   turn:[
     {type:'teach',c:'net-count',uses:['face'],
       q:'Nibs says: “I can see 3 faces on the cube, plus the bottom. A cube has 4 faces! Squawk.” What do we tell him?',
-      opts:['6: the back, the left side and the bottom hide',{t:'He is right: 3 you see, plus the bottom makes 4',m:'net-countvisible'},{t:'5: the top is a lid, not a face, so it is not counted',m:'net-lid'}],a:0,
-      why:'A cube has 6 faces: top, bottom, front, back, left and right. You can see 3 at a time, but the other 3 are hiding. The top counts too.'},
+      opts:['6: the back and one more side hide too',{t:'He is right: 3 you see, plus the bottom makes 4',m:'net-countvisible'},{t:'5: the top is a lid, not a face, so it is not counted',m:'net-lid'}],a:0,
+      why:'A cube has 6 faces: top, bottom, front, back, left and right. You can see 3 at a time. Add the bottom and there are still 2 more hiding: the back and one side.'},
     {type:'num',c:'net-count',q:'Two cubes are glued face to face into one longer box. How many faces does the new box have?',a:6,unit:'faces',min:0,max:15,step:1,wrong:{'12':'net-cuboidmore'},
       hint:'Count the flat sides of the new shape: top, bottom, front, back and two ends.',
       why:'The new box is a cuboid. The 4 long sides each become one longer rectangle, and there are 2 ends. That is 6 faces, the same as a cube.'},

@@ -88,14 +88,15 @@ NEXT.episode({
       var b=el.querySelectorAll('.step');
       for(var i=0;i<b.length;i++)b[i].disabled=on;
     }
-    var sL=api.stepper('Length (m)',1,6,3,function(v){S.L=v;reset();if(S.keep)dots(sL,eL());});
+    var sL=api.stepper('Length (m)',1,6,3,function(v){S.L=v;reset();if(S.keep&&v>5){backL();return;}if(S.keep)dots(sL,eL());});
+    function backL(){var m=sL&&sL.querySelectorAll&&sL.querySelectorAll('.step')[0];if(m)m.click();}
     var sW=api.stepper('Width (m)',1,5,3,function(v){S.W=v;reset();});
     api.button('Lay towels ▶',function(){
       reset();S.lay=true;snd('whoosh');
     },'go big');
     api.toggle('Keep 12 m of rope',function(on){
       S.keep=on;reset();
-      if(on){dots(sL,eL());dots(sW,eW());lock(sW,true);api.say('The width now follows the rope: length + width always make 6. Change the length and lay the towels.','dot');}
+      if(on){if(S.L>5)backL();dots(sL,eL());dots(sW,eW());lock(sW,true);api.say('The width now follows the rope: length + width always make 6. Change the length and lay the towels.','dot');}
       else{dots(sL,S.L);dots(sW,S.W);lock(sW,false);}
     });
     api.toggle('Show the rows',function(on){S.rows=on;});

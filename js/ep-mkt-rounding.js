@@ -10,14 +10,14 @@ PL.word({id:'estimate',w:'estimate',say:'ES-tih-mate',room:'2.6',
   mean:'A quick answer that is close but not exact. To estimate a sum, round each number first, then work it out.',
   ex:'496 + 504 + 493 is about 500 + 500 + 490 = 1490. The estimate is 1490 g.',
   root:'To estimate is to make a sensible guess about how much, using numbers that are easy to work with.',
-  formal:'An estimate is found by rounding the numbers in a calculation, usually to one significant figure or a convenient power of 10, then calculating with the rounded numbers.'});
+  formal:'An estimate is found by rounding the numbers in a calculation to easy values, such as the nearest 10, then calculating with the rounded numbers.'});
 
 NEXT.concept({id:'rnd-nearest',name:'Rounding to the nearest 10',world:'market',room:'2.6',
   sum:'To round to the nearest 10, find the tens either side and pick the nearer one. 496 rounds to 500, and 493 rounds to 490. Halfway rounds up: 485 rounds to 490.',
   dinner:'What is 247 to the nearest 10? And what is 245?',
   home:'Weigh three things in the kitchen. Say each weight to the nearest 10 g, and say which ten you picked and why.'});
 NEXT.concept({id:'rnd-estimate',name:'Estimating by rounding first',world:'market',room:'2.6',
-  sum:'To estimate, round each number first, then work out the sum. A rounded reading hides a small difference: a weighing scale that shows 500 g could really be anything from 495 g to 504 g.',
+  sum:'To estimate, round each number first, then work out the sum. A rounded reading hides a small difference: weighing scales that show 500 g could hold a bag of any whole-gram weight from 495 g to 504 g.',
   dinner:'Estimate 496 + 504 + 493 by rounding to the nearest 10 first. Is the exact answer close?',
   home:'At the shops, round each price to the nearest pound and estimate the total before the till tells you the real one.'});
 
@@ -38,9 +38,9 @@ NEXT.misc({id:'rnd-hundred',c:'rnd-nearest',
   parent:'Your child rounds to the nearest hundred when asked for the nearest 10, or rounds to a ten that is not the closest.',
   talk:'Ask: what are the two tens either side of 496? Which one is closer?'});
 NEXT.misc({id:'rnd-exact',c:'rnd-estimate',
-  kid:'A rounded reading is not the exact weight. A weighing scale that shows 500 g could really be anything from 495 g to 504 g.',
-  parent:'Your child treats a rounded reading as the exact value, so a scale showing 500 g must mean 500 g.',
-  talk:'Ask: a weighing scale only shows tens. What real weights might all show 500 g?'});
+  kid:'A rounded reading is not the exact weight. Weighing scales that show 500 g could hold a bag of any whole-gram weight from 495 g to 504 g.',
+  parent:'Your child treats a rounded reading as the exact value, so weighing scales showing 500 g must mean exactly 500 g.',
+  talk:'Ask: these weighing scales only show tens. What real weights might all show 500 g?'});
 NEXT.misc({id:'rnd-cheat',c:'rnd-estimate',
   kid:'Rounding is not cheating. It is a quick, tidy way of saying about how much. A seller who needs the exact weight should use scales that show every gram.',
   parent:'Your child thinks that rounding, or a rounded reading, means someone has been dishonest.',
@@ -57,8 +57,8 @@ NEXT.episode({
   hook:[
     {who:'plum',face:'worry',say:'Oh dear, oh dear. I call my old weighing scales Wobbly Winnie, and now look at her. Is she a cheat? Have a plum. Have two.'},
     {who:'nibs',face:'smug',say:'A seagull fiddled with her. A very tall seagull. Squawk.'},
-    {who:'juno',face:'think',say:'Operation Cherry. Riddle me this: Ms Kipper’s bag really weighs 496 g, but Winnie said 500 g. Where does the pointer decide to stop?'},
-    {who:'pip',face:'wow',say:'Wait, wait, wait! Look at the marks on the strip. There is only 480, 490, 500, 510 and 520. Where did 496 go?'},
+    {who:'juno',face:'think',say:'Operation Cherry. Riddle me this: Ms Kipper’s bag really weighs 496 g, but Winnie said 500 g. Is Winnie a fibber?'},
+    {who:'pip',face:'wow',say:'Wait, wait, wait! Look at the marks on the strip. There are only 480, 490, 500, 510 and 520. Where did 496 go?'},
     {who:'dot',face:'think',say:'Interesting! The pointer has marks only every 10 g. And a bag can weigh any number of grams in between.'},
     {who:'narrator',say:'Mr Plum puts the bag on the pan. The pointer wobbles to the left, wobbles to the right, and then rolls into one notch, like a ball in a dip.'},
     {who:'juno',face:'think',say:'Ms Kipper’s bag weighs 496 g. Which notch will it roll into, and why?'}
@@ -113,11 +113,11 @@ NEXT.episode({
     api.onDraw(function(){
       var g,r=S.real;
       ctx.fillStyle='#fdf3d8';ctx.fillRect(0,0,520,340);
-      txt('Careful weight: '+r+' g',260,30,24,'#17395c','center','800');
+      txt('Careful weight: '+r+' g',260,24,24,'#17395c','center','800');
       /* pan with a bag */
-      rr2(190,48,140,16,8);ctx.fillStyle='#cfd5db';ctx.fill();
-      rr2(222,64,76,8,3);ctx.fillStyle='#9aa5ad';ctx.fill();
-      circ(244,40,9,'#c8222e','#8a1018',2);circ(274,40,9,'#c8222e','#8a1018',2);
+      rr2(190,56,140,16,8);ctx.fillStyle='#cfd5db';ctx.fill();
+      rr2(222,72,76,8,3);ctx.fillStyle='#9aa5ad';ctx.fill();
+      circ(244,47,9,'#c8222e','#8a1018',2);circ(274,47,9,'#c8222e','#8a1018',2);
       /* result line */
       var l1='',l2='';
       if(S.run)l1='Wobble, wobble...';
@@ -125,8 +125,8 @@ NEXT.episode({
         l1='Plum’s scales: '+S.shown+' g';
         l2=S.shown===r?'Exactly right':(S.shown>r?'Light by '+(S.shown-r)+' g':'Heavy by '+(r-S.shown)+' g');
       }else{l1='Press Weigh';}
-      txt(l1,260,112,24,'#17395c','center','800');
-      if(l2)txt(l2,260,142,22,S.shown>r?'#b02a2a':(S.shown<r?'#2a7a3a':'#17395c'),'center','800');
+      txt(l1,260,102,24,'#17395c','center','800');
+      if(l2)txt(l2,260,128,22,S.shown>r?'#b02a2a':(S.shown<r?'#2a7a3a':'#17395c'),'center','800');
       /* zone colours */
       if(S.zone){
         for(g=495;g<=504;g++){
@@ -144,8 +144,8 @@ NEXT.episode({
       for(g=480;g<=520;g++){line2(X(g),CY(g)+6,X(g),CY(g)+(g%5===0?16:11),'#8a5a2a',g%5===0?3:1.5);}
       for(g=480;g<=520;g+=10)txt(String(g),X(g),244,19,'#17395c','center','800');
       /* the real weight flag */
-      line2(X(r),CY(r)-36,X(r),CY(r)-6,'#3f87c9',3);
-      txt(String(r),X(r),CY(r)-42,18,'#3f87c9','center','800');
+      line2(X(r),CY(r)-28,X(r),CY(r)-6,'#3f87c9',3);
+      txt(String(r),X(r),CY(r)-32,18,'#3f87c9','center','800');
       /* the pointer ball */
       if(S.run||S.has){
         var pp=Math.max(480,Math.min(520,S.p));
@@ -163,7 +163,7 @@ NEXT.episode({
       if(!L.shown)return 'Every bag from 495 g to 504 g shows 500 g. That is 10 different weights, all hiding behind one number.';
       return 'On your last weigh, '+L.real+' g showed '+L.shown+' g. Every bag from 495 g to 504 g shows 500 g: 10 different weights, one number.';}},
     {who:'dot',face:'happy',say:'Count them: 495, 496, 497, 498, 499 are light. 500 is exact. 501, 502, 503, 504 are heavy. That is 5 light, 1 exact, 4 heavy.'},
-    {who:'pip',face:'cheer',say:'So in 100 bags, about 50 light, 10 exact and 40 heavy! That is what we found. Fifty, ten, forty!'},
+    {who:'pip',face:'cheer',say:'So if the bags are spread out evenly, 100 bags give about 50 light, 10 exact and 40 heavy! That is what we found!'},
     {who:'dot',face:'happy',say:'Rounding also helps us {{estimate}}: round first, then work out about how much. 496 + 504 + 493 is about 500 + 500 + 490 = 1490 g. A quick check!'},
     {who:'narrator',scene:'cafe',fx:'tada',say:'At the café they check once more. Ms Kipper’s bag on the careful kitchen scales: 496 g. On Wobbly Winnie: 500 g. Nobody cheated. The old weighing scales rounded.'}
   ],
@@ -220,8 +220,8 @@ NEXT.episode({
       hint:'10% is a tenth.',
       why:'10% is a tenth. Share 30 into 10 equal groups: 3 in each. So 10% of 30 is 3.'},
     {c:'cmp-signs',q:'Which of these is true?',
-      opts:['0.4 < 0.5',{t:'0.4 > 0.5, as 4 comes first',m:'cmp-signflip'},'0.4 = 0.5, both end in a digit'],a:0,
-      why:'0.4 is 40 hundredths and 0.5 is 50 hundredths. 40 is less than 50, and the open side of the sign faces the bigger number.'},
+      opts:['0.4 < 0.5',{t:'0.4 > 0.5, the point faces the bigger',m:'cmp-signflip'},'0.4 = 0.5, both are under 1'],a:0,
+      why:'0.4 is 40 hundredths and 0.5 is 50 hundredths. 40 is less than 50, so 0.4 < 0.5. The open side of the sign faces the bigger number, not the point.'},
     {c:'dec-hundredths',q:'Write 9p in pounds.',
       opts:['£0.09',{t:'£0.9, no zero needed',m:'dec-zeroplace'},{t:'£9, the same digit',m:'dec-nopoint'}],a:0,
       hint:'0 pounds, 0 ten-pences, 9 pennies.',

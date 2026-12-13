@@ -142,11 +142,11 @@ NEXT.episode({
       ctx.fillStyle='#8fd0e8';ctx.fillRect(0,0,520,8);
       var T=total(),n=Math.floor(S.d+1e-6);
       if(S.ours){
-        fence(24,112,46,3,3,S.d,true);
-        fence(202,112+92,46,5,1,S.d,true);
+        fence(62,112,42,3,3,S.d,true);
+        fence(250,112+84,42,5,1,S.d,true);
         txt(S.done?'Both fences: 12 m':'Rope so far: '+n+' m',260,40,24,'#17395c','center','800');
-        txt('Starfish '+(S.done?'12':n)+' m',24+69,296,20,'#17395c','center','800');
-        txt('Limpet '+(S.done?'12':n)+' m',202+115,296,20,'#17395c','center','800');
+        txt('Starfish '+(S.done?'12':n)+' m',62+63,296,20,'#17395c','center','800');
+        txt('Limpet '+(S.done?'12':n)+' m',250+105,296,20,'#17395c','center','800');
       }else{
         var c=40,ox=(520-S.len*c)/2,oy=80+(5-S.wid)*20;
         fence(ox,oy,c,S.len,S.wid,S.d,true);
@@ -204,8 +204,8 @@ NEXT.episode({
     {c:'per-rectangle',q:'Which fence needs the most rope: 6 m by 1 m, 4 m by 4 m, or 5 m by 2 m?',
       opts:['4 m by 4 m',{t:'6 m by 1 m: it is the longest',m:'per-longest'},'5 m by 2 m'],a:0,
       why:'4 m by 4 m needs 4 + 4 + 4 + 4 = 16 m. The other two each need 14 m. The long, thin one looks biggest but needs less.'},
-    {type:'order',c:'per-rectangle',q:'Find the perimeter of 4 m by 3 m. Put the steps in order.',items:['Find the length: 4 m','Find the width: 3 m','Add them: 4 + 3 = 7','Double it: 14 m'],
-      why:'First read the two sides, then add them, then double it for the matching sides.'},
+    {type:'order',c:'per-around',q:'Walk round a 4 m by 3 m fence. Put the steps in order.',items:['Walk one long side: 4 m','Walk a short side: 4 + 3 = 7 m','Walk the other long side: 7 + 4 = 11 m','Walk the last short side: 11 + 3 = 14 m'],
+      why:'Walk round the fence one side at a time and keep a running total: 4, then 7, then 11, then 14 m. Each total builds on the one before.'},
     {type:'num',c:'per-around',hard:true,q:'Brain-buster: a 4 m by 3 m plot has a 1 m by 1 m square cut from one corner. How much rope now?',a:14,unit:'m',min:0,max:20,step:1,
       wrong:{'12':'per-cutshorter','13':'per-cutshorter'},hint:'Walk round the new shape: the notch moves two sides inward, it does not remove them.',
       why:'The two short cuts inward replace the corner exactly: still 4 + 3 + 4 + 3 = 14 m.'},
@@ -219,7 +219,7 @@ NEXT.episode({
       why:'There are 10 mm in each centimetre. 4 lots of 10 make 40 mm.'},
     {c:'unt-choose',q:'Which unit would you use for the length of a swimming pool?',
       opts:['Metres (m)',{t:'Kilometres (km)',m:'unt-bigunit'},{t:'Millimetres (mm)',m:'unt-smallunit'}],a:0,
-      why:'A pool is about as long as a few children lying end to end. That is metres. A kilometre is a long walk, and a millimetre is tiny.'},
+      why:'A pool is about as long as a row of 20 children lying head to toe. That is metres. A kilometre is a long walk, and a millimetre is tiny.'},
     {c:'pri-factor',q:'Which of these is a factor of 15?',
       opts:['5',{t:'30',m:'pri-factormultiple'},'4'],a:0,
       why:'5 is a factor of 15, because 3 rows of 5 fill 15 exactly. 30 is a multiple of 15, not a factor. 4 leaves some over.'}
