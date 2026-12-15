@@ -23,6 +23,9 @@ window.PACK={
     plum:{name:'Mr Plum',art:'plum',color:'#d4f0c0',voice:[150,.35],hold:'plum'},
     hector:{name:'Judge Hector',art:'hector',color:'#ffe0a3',voice:[200,.4]},
     fortunato:{name:'The Great Fortunato',art:'fortunato',color:'#f4c2d7',voice:[160,.4],hold:'golddice'},
+    gale:{name:'Professor Gale',art:'gale',color:'#cfe8f7',voice:[250,.4],hold:'anemometer'},
+    crumb:{name:'Madame Crumb',art:'crumb',color:'#fde2c8',voice:[260,.35],hold:'rolling-pin'},
+    ottoline:{name:'Ottoline',art:'ottoline',color:'#c8d0f4',voice:[280,.3],hold:'string-reel'},
     narrator:{name:'The story',color:'#e8dcc8',voice:[230,.2]}
   },
   roles:{teacher:'dot',asker:'pip',pupil:'nibs',riddler:'juno'},
