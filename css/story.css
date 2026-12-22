@@ -248,6 +248,8 @@ button{font-family:inherit;color:inherit}
 .ageCard{text-align:center}
 .ageBig{display:inline-block;font-size:2rem;font-weight:800;color:#fff;background:#2a659c;border-radius:18px;padding:4px 18px;margin:4px 0 8px}
 .ageBig.a12{background:#8a4fc9}
+/* "Carry on": the card shown when a child comes back to a chapter they left part-way */
+.resIc{font-size:2.6rem;line-height:1.2}
 .wkSteps li.wkLater{color:var(--ink2);font-style:italic;opacity:.75}
 
 /* ---- toy type: highlight (tap words, phrases or sentences inside a passage) ---- */

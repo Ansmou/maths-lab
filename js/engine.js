@@ -8,6 +8,7 @@
    (optional faded worked examples: episode.worked + episode.fade) ->
    Your Turn (with "how sure are you?", a hint and one retry after a wrong first answer; missed ones come back once at the end) ->
    a gadget for the workshop -> a cliffhanger into the next chapter. A 12+ chapter starts with an optional ready check (episode.ready / PACK.ready).
+   A child who stops part-way finds "Carry on" the next time (P.prog, additive: see "the place inside a chapter").
    Every answer is logged by concept in brain.js, for the grown-ups' report. */
 (function(){
 'use strict';
@@ -312,9 +313,9 @@ function who(){
 }
 
 /* ---------- navigation ---------- */
-var cur={s:'home',p:{}};
-function go(s,p){PL.stopSpeak();clearInterval(homeTimer);stopSim();stopTyper();closeSheet();stageOff();cur={s:s,p:p||{}};try{history.pushState({s:s,p:p||{}},'');}catch(e){}render();}
-window.addEventListener('popstate',function(e){PL.stopSpeak();clearInterval(homeTimer);stopSim();stopTyper();closeSheet();stageOff();cur=(e.state&&e.state.s)?{s:e.state.s,p:e.state.p||{}}:{s:'home',p:{}};render();});
+var cur={s:'home',p:{}},NAV=0;   /* NAV counts the screen changes: a chapter (E.nav) that is no longer on screen must not act or save from a late timer */
+function go(s,p){PL.stopSpeak();clearInterval(homeTimer);stopSim();stopTyper();closeSheet();stageOff();NAV++;cur={s:s,p:p||{}};try{history.pushState({s:s,p:p||{}},'');}catch(e){}render();}
+window.addEventListener('popstate',function(e){PL.stopSpeak();clearInterval(homeTimer);stopSim();stopTyper();closeSheet();stageOff();NAV++;cur=(e.state&&e.state.s)?{s:e.state.s,p:e.state.p||{}}:{s:'home',p:{}};render();});
 function render(){
   var fn={home:home,ep:episode,words:wordBook,world:worldMap,riddles:riddles,gu:grownups,who:who,later:laterScreen}[cur.s]||home;
   PL.chapter=cur.s==='ep'?String(cur.p.id||''):'';
@@ -365,10 +366,11 @@ function worldMap(p){
 
   eps.forEach(function(e,i){
     var dn=done(e.id),open=dn||isOpen(e),isNext=!dn&&open&&(!i||done(eps[i-1].id)||PACK.openWorlds===false),prev=i?eps[i-1]:leadsFrom(e);
+    var pg=open?progOf(e):null,pgs=pg&&pg.on?pg.name:'';   /* they stopped part-way through this one */
     /* a world can hold several serials: a chapter with a `serial` that differs from the one before it starts a new case */
     if(e.serial&&e.serial!==(i&&eps[i-1].serial?eps[i-1].serial:(SERIES[p.id]||w.name)))h+='<div class="series" style="margin:16px 0 8px"><small>A NEW CASE</small><b>'+esc(e.serial)+'</b></div>';
     h+='<button class="chap'+(dn?' done':'')+(isNext?' next':'')+(open?'':' lock')+'" type="button" data-e="'+e.id+'" data-o="'+(open?1:0)+'"><span class="no">'+(i+1)+'</span><span class="ic">'+(dn?ART.gadget(e.gadget.id):(open?ART.prop(w.prop):'<span class="lk">🔒</span>'))+'</span>'
-      +'<span class="tx"><b>'+esc(e.title)+' '+ageTag(e)+'</b><small>'+(dn?'✔ Done · '+esc(e.gadget.name):(isNext?(e.opener?esc(e.opener):(prev&&prev.next?esc(prev.next.teaser):'A new adventure')):(prev?'Finish “'+esc(prev.title)+'” first':'Finish the chapter before this one first')))+'</small></span></button>';
+      +'<span class="tx"><b>'+esc(e.title)+' '+ageTag(e)+'</b><small>'+(pgs?'🔖 Carry on from: '+esc(pgs):dn?'✔ Done · '+esc(e.gadget.name):(isNext?(e.opener?esc(e.opener):(prev&&prev.next?esc(prev.next.teaser):'A new adventure')):(prev?'Finish “'+esc(prev.title)+'” first':'Finish the chapter before this one first')))+'</small></span></button>';
   });
   scr().innerHTML=h+'</div></div>';
   bind('back',function(){go('home');});
@@ -661,7 +663,7 @@ function warmEnd(E){
   }
   $('stg').innerHTML=stageSVG(RIDDLER,rf('happy'));
   var w2=$('who');w2.textContent=NAMES.narrator;w2.className='who narrator';
-  typeText($('say'),T('riddleStep','The story can begin!'),'narrator',function(){setTimeout(function(){hookStart(E);},900);});
+  typeText($('say'),T('riddleStep','The story can begin!'),'narrator',function(){setTimeout(function(){if(E.nav===NAV)hookStart(E);},900);});
   $('panel').innerHTML='';
 }
 function riddles(p){
@@ -685,16 +687,107 @@ function shell(title,back,E){
 }
 function episode(p){
   var d=NEXT.byId[p.id];if(!d){go('home');return;}
-  var E={d:d,phase:'hook',i:0,pred:null,ran:0,last:null,newWords:0,beats:d.hook,turnI:0,qs:[],whyI:0,replay:done(d.id),kind:'ep'};
+  var E={d:d,phase:'hook',i:0,pred:null,ran:0,last:null,newWords:0,beats:d.hook,turnI:0,qa:{},whyI:0,replay:done(d.id),kind:'ep',stop:0,far:0,P:PL.P,nav:NAV};
+  E.S=stopList(d);E.shape=shapeOf(d);
   stageOn(d);
   shell(d.title,function(){go('world',{id:d.world});},E);
   function cont(){var items=E.replay?[]:B.pick(2,d.id);if(items.length)warmPhase(E,items);else hookStart(E);}
+  /* they left this chapter part-way: the answers they gave still count, and they may carry on at the same step */
+  var pg=progOf(d);
+  if(pg){E.far=pg.far;E.pred=pg.pred;E.guessed=pg.g;E.qa=pg.qa;}
+  if(pg&&pg.on){
+    E.phase='resume';
+    $('stg').innerHTML=stageSVG(TEACHER,rfT('happy'),{});
+    var w=$('who');w.textContent=NAMES[TEACHER]||'';w.className='who '+TEACHER;$('say').className='say';
+    typeText($('say'),esc(T('resumeSay','Welcome back! Shall we carry on where you stopped?')),TEACHER);
+    $('panel').innerHTML='<div class="card ageCard"><div class="resIc">🔖</div><p><b>You stopped at: '+esc(pg.name)+'</b></p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn go big" id="resGo" type="button">Carry on ➤</button><button class="btn big" id="resNew" type="button">Start from the beginning</button></div></div>';
+    bind('resGo',function(){stopTyper();goStop(E,pg.s,pg);});
+    bind('resNew',function(){stopTyper();$('panel').innerHTML='';hookStart(E);});
+    return;
+  }
   /* a 12+ chapter offers a ready check first (optional, never saved) */
   if(!E.replay&&String(d.age)==='12+')readyCheck(E,cont);else cont();
 }
-function hookStart(E){stageOn(E.d);E.phase='hook';E.beats=E.d.hook;E.i=0;stopTyper();var s=$('stg');if(s)s.style.display='';var ep=$('ep');if(ep)ep.classList.remove('asking');beat(E);}
+function hookStart(E,from){stageOn(E.d);E.phase='hook';E.beats=E.d.hook;E.i=from||0;stopTyper();var s=$('stg');if(s)s.style.display='';var ep=$('ep');if(ep)ep.classList.remove('asking');markStop(E,'hook');beat(E);}
+
+/* ---------- the place inside a chapter ("Carry on") ----------
+   A chapter is a row of stops: the story, the guess, the toy, what happened, the words, then one stop for each Your Turn question.
+   The stop the child has reached is kept in the profile as P.prog[chapterId], a field that is only ever ADDED (made here the first time it
+   is needed, so a save that was never played part-way stays as it was; an older engine keeps the field and does not read it):
+     {s: stop number, far: furthest stop reached, pred: the guess, g: 1 once the guess is made, qa: {question number: {ok}} first answers,
+      t: when, c: the chapter's shape, b: story line inside the story or "what happened" (only past the first), w: place in the worked examples}
+   It is taken away when the chapter is finished. The riddles before a story and the ready check are not stops.
+   A place is used only if it still fits the chapter: the same number of story lines, guess choices and questions as when it was saved (c).
+   If the chapter has changed, it simply starts at its opening. Nothing a toy reports (E.last) is saved: function beats must cope with null. */
+function stopList(d){
+  var S=[{k:'hook',name:T('stopHook','The story')}];
+  if(d.predict)S.push({k:'predict',name:T('stopGuess','Your guess')});
+  S.push({k:'toy',name:T('stopToy','The toy')});
+  S.push({k:'reveal',name:T('stopReveal','What happened')});
+  S.push({k:'after',name:T('stopWords','The new words')});
+  (d.turn||[]).forEach(function(q,i){S.push({k:'turn',i:i,name:'Question '+(i+1)});});
+  return S;
+}
+function shapeOf(d){return [(d.hook||[]).length,d.predict?(d.predict.opts||[]).length:0,(d.reveal||[]).length,d.worked?1+(d.fade||[]).length:0,(d.turn||[]).length].join('.');}
+function stopIdx(E,k,i){for(var n=0;n<E.S.length;n++)if(E.S[n].k===k&&(k!=='turn'||E.S[n].i===i))return n;return 0;}
+function whole(v){return typeof v==='number'&&v>=0&&v%1===0;}
+function progAll(){var P=PL.P,a=P&&P.prog;return a&&typeof a==='object'&&!Array.isArray(a)?a:null;}
+/* the saved place in chapter d, checked against the chapter as it is now. null = none (or it no longer fits: start at the opening).
+   .on = there is something to carry on (they got past the first line) */
+function progOf(d){
+  var all=progAll(),g=all&&Object.prototype.hasOwnProperty.call(all,d.id)?all[d.id]:null;
+  if(!g||typeof g!=='object'||Array.isArray(g))return null;
+  var S=stopList(d),st=whole(g.s)?S[g.s]:null,P=PL.P;
+  if(!st)return null;
+  if(g.c!=null&&g.c!==shapeOf(d))return null;                 /* the chapter has changed since */
+  if(P.done&&+P.done[d.id]>(+g.t||0))return null;            /* finished since, in an older copy of the app that does not tidy this away */
+  var r={s:g.s,b:0,w:0,far:Math.max(g.s,Math.min(whole(g.far)?g.far:0,S.length-1)),pred:null,g:false,qa:{},name:st.name};
+  var bl=st.k==='hook'?d.hook:(st.k==='reveal'?d.reveal:null);
+  if(bl&&whole(g.b)&&g.b<bl.length)r.b=g.b;
+  if(st.k==='after'&&d.worked&&whole(g.w)&&g.w>0&&(g.w===1||(d.fade||[])[g.w-2])){r.w=g.w;r.name=T('stopWorked','The examples');}
+  if(d.predict&&g.pred!=null&&(d.predict.opts||[]).some(function(o){return o.k===g.pred;})){r.pred=g.pred;r.g=!!g.g;}
+  if(g.qa&&typeof g.qa==='object')Object.keys(g.qa).forEach(function(k){if(/^\d+$/.test(k)&&(d.turn||[])[+k]&&g.qa[k])r.qa[+k]={ok:!!g.qa[k].ok};});
+  r.on=r.s>0||r.b>0;
+  return r;
+}
+function saveProg(E){
+  var P=PL.P;if(E.kind!=='ep'||!E.S||E.fin||!P||P!==E.P||E.nav!==NAV)return;   /* only for the child and the chapter now on screen */
+  var all=progAll(),story=E.phase==='hook'||E.phase==='reveal',b=story&&E.i>0&&E.i<E.beats.length?E.i:0;
+  if(!E.stop&&!b&&!(all&&all[E.d.id]))return;   /* still on the first line of a chapter with no place yet: nothing to keep */
+  if(!all)all=P.prog={};
+  var g={s:E.stop,far:E.far,pred:typeof E.pred==='string'&&/^[\w\-]{1,40}$/.test(E.pred)?E.pred:null,g:E.guessed?1:0,qa:E.qa,t:Date.now(),c:E.shape};
+  if(b)g.b=b;
+  if(E.phase==='worked'&&E.wk&&E.wk.at)g.w=E.wk.at;
+  all[E.d.id]=g;PL.save();
+}
+function markStop(E,k,i){if(E.kind!=='ep'||!E.S)return false;E.stop=stopIdx(E,k,i);if(E.stop>E.far)E.far=E.stop;return true;}
+function atStop(E,k,i){if(markStop(E,k,i))saveProg(E);}
+/* open the chapter at stop n. o = the saved place (o.b: story line, o.w: place in the worked examples) */
+function goStop(E,n,o){
+  var s=E.S[n],d=E.d;if(!s)return;o=o||{};
+  stopSim();stopTyper();E.typing=false;closeSheet();ST.scene=d.scene||null;
+  var t=$('toy');if(t)t.hidden=true;var st=$('stg');if(st)st.style.display='';
+  var ep=$('ep');if(ep){ep.classList.remove('toying');ep.classList.remove('asking');}
+  var mo=$('more');if(mo)mo.hidden=true;var dl=$('dlg');if(dl)dl.classList.remove('beats');
+  var w=$('who');w.textContent=NAMES[TEACHER]||'';w.className='who '+TEACHER;$('say').className='say';
+  if(s.k==='hook')hookStart(E,o.b);
+  else if(s.k==='predict')predictPhase(E);
+  else if(s.k==='toy')toyPhase(E);
+  else if(s.k==='reveal')revealStart(E,o.b);
+  else if(s.k==='after'){
+    E.phase='after';markStop(E,'after');
+    if(o.w&&d.worked)workedStart(E,o.w);
+    else{typeText($('say'),esc(T('resumeWords','Here are the words from this story.')),TEACHER);afterReveal(E);}
+  }
+  else if(s.k==='turn'){E.phase='turn';E.turnI=s.i;E.agDone=false;if(ep)ep.classList.add('asking');typeText($('say'),'Question '+(s.i+1)+'. Take your time.',TEACHER);turnCard(E);}
+}
+function revealStart(E,from){stopSim();E.phase='reveal';E.beats=E.d.reveal;E.i=from||0;$('toy').hidden=true;$('stg').style.display='';$('ep').classList.remove('toying');markStop(E,'reveal');beat(E);}
 function beat(E){
   var b=E.beats[E.i];if(!b){endBeats(E);return;}
+  /* a line worked out from the guess and the toy (a function). After "Carry on" or the keyboard Skip the toy has reported nothing (E.last is null):
+     a line that cannot cope is noted for the grown-ups' problem list and left out, so the story never stops dead */
+  var txt=b.say;
+  if(typeof txt==='function'){try{txt=b.say(E);}catch(e){PL.errs.push('story line '+E.d.id+': '+e.message);PL.logErr('story line: '+e.message,'',0);txt='';}if(!txt){E.i++;beat(E);return;}}
   var who=b.who||'narrator';
   var faces={};faces[who]=b.face||'happy';if(b.faces)for(var k in b.faces)faces[k]=b.faces[k];
   ST.scene=E.d.scene||null;for(var q=0;q<=E.i;q++)if(E.beats[q]&&E.beats[q].scene)ST.scene=E.beats[q].scene;
@@ -705,8 +798,8 @@ function beat(E){
   var more=$('more');more.hidden=true;E.typing=true;
   if(b.fx&&SFX[b.fx])SFX[b.fx]();
   castSfx(who);
-  var txt=typeof b.say==='function'?b.say(E):b.say;
   B.met(wordsIn(txt));
+  if(E.phase==='hook'||E.phase==='reveal')saveProg(E);
   more.innerHTML='Tap to go on ▶'+(E.beats&&E.beats.length>1?' <small>'+Math.min(E.i+1,E.beats.length)+' of '+E.beats.length+'</small>':'');
   typeText(s,PL.fmt(txt),who,function(){E.typing=false;more.hidden=false;});
   $('panel').innerHTML='<button class="btn sm skip" id="skip" type="button">Skip the story ▸▸</button>';
@@ -728,36 +821,41 @@ function endBeats(E){
 
 /* predict: a guess before the experiment (logged as a "pre-test": it never counts against the child) */
 function predictPhase(E){
-  var d=E.d,pr=d.predict;E.phase='predict';
+  var d=E.d,pr=d.predict;E.phase='predict';atStop(E,'predict');
   var s=$('say');$('who').textContent=NAMES[TEACHER];$('who').className='who '+TEACHER;s.className='say';
   $('stg').innerHTML=stageSVG(TEACHER,rfT('smug'),{});
   B.met(wordsIn(pr.q));
   typeText(s,PL.fmt(pr.q),TEACHER);
   var h='<h2>What do you think?</h2><div class="choices">';
-  pr.opts.forEach(function(o){h+='<button class="choice" type="button" data-k="'+o.k+'">'+o.icon+'<span>'+esc(o.label)+'</span></button>';});
-  $('panel').innerHTML=h+'</div>';
+  pr.opts.forEach(function(o){h+='<button class="choice'+(E.guessed&&E.pred===o.k?' picked':'')+'" type="button" data-k="'+o.k+'">'+o.icon+'<span>'+esc(o.label)+'</span></button>';});
+  $('panel').innerHTML=h+'</div>'+(E.guessed?'<p class="muted" style="text-align:center">Your first guess is marked. Tap any answer to go on.</p>':'');
   Array.prototype.forEach.call(document.querySelectorAll('.choice'),function(b){b.onclick=function(){
-    E.pred=b.getAttribute('data-k');SFX.pop();b.classList.add('picked');
-    Array.prototype.forEach.call(document.querySelectorAll('.choice'),function(x){x.onclick=null;});
-    var oo=pr.opts.filter(function(o){return o.k===E.pred;})[0]||{};
-    B.record({c:pr.c,type:'mc',opts:pr.opts},{ok:E.pred===pr.truth,kind:'predict',ep:d.id,m:oo.m||null});
-    typeText($('say'),'Locked in! Let us find out.',TEACHER,function(){setTimeout(function(){SFX.swish();toyPhase(E);},500);});
+    var k=b.getAttribute('data-k');SFX.pop();
+    Array.prototype.forEach.call(document.querySelectorAll('.choice'),function(x){x.onclick=null;x.classList.remove('picked');});b.classList.add('picked');
+    /* only the first guess counts: a child who comes back to this step has made it already */
+    if(!E.guessed){
+      E.pred=k;E.guessed=true;
+      var oo=pr.opts.filter(function(o){return o.k===E.pred;})[0]||{};
+      B.record({c:pr.c,type:'mc',opts:pr.opts},{ok:E.pred===pr.truth,kind:'predict',ep:d.id,m:oo.m||null});saveProg(E);
+    }
+    typeText($('say'),'Locked in! Let us find out.',TEACHER,function(){setTimeout(function(){if(E.nav!==NAV)return;SFX.swish();toyPhase(E);},500);});
   };});
 }
 
 /* play with the toy */
 function toyPhase(E){
-  E.phase='toy';$('stg').style.display='none';$('toy').hidden=false;$('ep').classList.add('toying');
+  E.phase='toy';atStop(E,'toy');$('stg').style.display='none';$('toy').hidden=false;$('ep').classList.add('toying');
   $('panel').innerHTML='<div style="text-align:center"><button class="btn go big" id="doneBtn" type="button" disabled>I think I get it! ➤</button></div>';
-  bind('doneBtn',function(){stopSim();E.phase='reveal';E.beats=E.d.reveal;E.i=0;$('toy').hidden=true;$('stg').style.display='';$('ep').classList.remove('toying');SFX.swish();beat(E);});
+  bind('doneBtn',function(){SFX.swish();revealStart(E);});
   startSim(E);
+  if(E.far>E.stop){var db=$('doneBtn');if(db)db.disabled=false;}   /* they have been past this toy before */
   var w=$('who');w.textContent=NAMES[TEACHER];w.className='who '+TEACHER;$('say').className='say';typeText($('say'),PL.fmt(E.d.toyTip),TEACHER);
 }
 function rfT(face){var f={};f[TEACHER]=face;return f;}
 
 /* after the reveal: the words, then "but WHY?", then Your Turn */
 function afterReveal(E){
-  var d=E.d;E.phase='after';
+  var d=E.d;E.phase='after';E.whyI=0;atStop(E,'after');
   var chips='';E.newWords=0;
   (d.words||[]).forEach(function(id){if(PL.words[id]){if(PL.collect(id))E.newWords++;chips+='<button type="button" class="chip" data-w="'+id+'">'+esc(PL.words[id].w)+'</button>';}});
   var wc=$('wc');if(wc)wc.textContent='📚 '+PL.collected().length;
@@ -774,27 +872,28 @@ function whyNext(E){
   setTimeout(function(){if(!chat.parentNode||$('chat')!==chat)return;chat.insertAdjacentHTML('beforeend','<div class="msg a"><b>'+esc(NAMES[TEACHER]||'')+'</b>'+PL.fmt(w.a)+rdHTML('msg','Read')+'</div>');if(autoRead())PL.readAloud(PL.fmt(w.a),{auto:true,queue:true});SFX.ok();chat.lastElementChild.scrollIntoView({behavior:SB,block:'nearest'});var b=$('why');if(b){if(E.whyI>=d.why.length){b.disabled=true;b.textContent='That is all the whys!';}else b.textContent='🤔 But WHY again?';}},600);
 }
 function yourTurn(E){
-  E.phase='turn';E.turnI=0;E.qs=[];E.miss=[];E.agDone=false;$('ep').classList.add('asking');
+  E.phase='turn';E.turnI=0;E.agDone=false;$('ep').classList.add('asking');
   var w=$('who');w.textContent=NAMES[TEACHER];w.className='who '+TEACHER;typeText($('say'),T('turnIntro','Your Turn to Play! Choose, then tell me how sure you are.'),TEACHER);
   turnCard(E);
 }
 function turnCard(E){
   var d=E.d,q=d.turn[E.turnI];
   if(!q){againStart(E);return;}
-  react('calm');var ti=E.turnI;
-  askQ($('panel'),q,{label:'Your Turn · '+(E.turnI+1)+' of '+d.turn.length,ep:d.id,qid:d.id+':t'+E.turnI,kind:'turn',last:E.turnI+1>=d.turn.length,
+  react('calm');var ti=E.turnI;atStop(E,'turn',ti);
+  /* E.qa[ti] = the first answer to this question, kept with the place. A question met again (after "Carry on") is practice: it is not logged twice */
+  askQ($('panel'),q,{label:'Your Turn · '+(ti+1)+' of '+d.turn.length,ep:d.id,qid:d.id+':t'+ti,kind:'turn',last:ti+1>=d.turn.length,practice:!!E.qa[ti],
     react:function(ok,conf){react(ok?'cheer':(conf==='s'?'wow':'think'));},
-    done:function(r){if(!r.skipped){E.qs.push(r);if(!r.ok)E.miss.push(ti);}},next:function(){E.turnI++;turnCard(E);}});
+    done:function(r){if(!r.skipped&&!E.qa[ti]){E.qa[ti]={ok:!!r.ok};saveProg(E);}},next:function(){E.turnI=ti+1;turnCard(E);}});
 }
 function endEpisode(E){
-  var d=E.d,P=PL.P;E.phase='end';
+  var d=E.d,P=PL.P,all=progAll();E.phase='end';E.fin=true;if(all&&all[d.id])delete all[d.id];   /* finished: no place to keep (saved just below) */
   var first=!P.done||!P.done[d.id];
   P.done=P.done||{};if(first)P.done[d.id]=Date.now();P.gadgets=P.gadgets||[];if(P.gadgets.indexOf(d.gadget.id)<0)P.gadgets.push(d.gadget.id);PL.save();PL.touchStreak();
   SFX.tada();
   var w=$('who');w.textContent=NAMES[TEACHER];w.className='who '+TEACHER;typeText($('say'),PL.fmt(d.gadget.line),TEACHER);
   var cf2={};Object.keys(STG.people||{}).forEach(function(k){cf2[k]='cheer';});
   $('stg').innerHTML=stageSVG(TEACHER,cf2,{}).replace(/class="pl /g,'class="pl cheering ');burst($('stg'));
-  var n=E.qs.length,right=E.qs.filter(function(r){return r.ok;}).length;
+  var ks=Object.keys(E.qa),n=ks.length,right=ks.filter(function(k){return E.qa[k].ok;}).length;
   $('panel').innerHTML='<div class="card final"><h2>🎉 '+esc(T('gadgetTitle','A new prize for your shelf!'))+'</h2>'+ART.gadget(d.gadget.id)+'<p style="font-weight:700;font-size:1.1rem;margin:6px 0">'+esc(d.gadget.name)+'</p>'
    +(n?'<p class="muted">'+right+' of '+n+' right the first time. Every wrong answer is a clue about what to learn next.</p>':'')+'<button class="btn go big" id="fin" type="button">'+esc(T('gadgetBtn','Put it on the shelf ➤'))+'</button></div>';
   bind('fin',function(){cliff(E);});
@@ -819,7 +918,7 @@ function tbc(E){
    Practice only: nothing is recorded (cx.practice), the first answer already counts. Brain-busters and think questions are left out. */
 function againStart(E){
   var d=E.d,list=[];
-  if(!E.agDone)(E.miss||[]).forEach(function(i){var q=d.turn[i];if(q&&!q.hard&&!q.think&&list.indexOf(i)<0)list.push(i);});
+  if(!E.agDone)Object.keys(E.qa).map(Number).sort(function(a,b){return a-b;}).filter(function(i){return !E.qa[i].ok;}).forEach(function(i){var q=d.turn[i];if(q&&!q.hard&&!q.think&&list.indexOf(i)<0)list.push(i);});
   E.agDone=true;
   if(!list.length){endEpisode(E);return;}
   E.phase='again';E.ag={list:list.slice(0,3),i:0};
@@ -846,11 +945,12 @@ function stepsHTML(steps,blank,filled){
     if(typeof blank==='number'&&i>blank&&!filled)return '<li class="wkLater">… comes after your step</li>';
     return '<li'+(i===blank?' class="wkFilled"':'')+'>'+PL.fmt(s)+'</li>';}).join('')+'</ol>';
 }
-function workedStart(E){
-  var d=E.d;E.phase='worked';E.wk={shown:0};$('ep').classList.add('asking');
+function workedStart(E,at){   /* at (after "Carry on"): 1 = the worked example, k+2 = item k of the ones the child helps with */
+  var d=E.d;E.phase='worked';E.wk={shown:0,at:1};$('ep').classList.add('asking');
   var w=$('who');w.textContent=NAMES[TEACHER];w.className='who '+TEACHER;$('say').className='say';
+  if(at>1&&(d.fade||[])[at-2]){typeText($('say'),esc(T('resumeWorked','Let us carry on with the examples.')),TEACHER);fadeItem(E,at-2);return;}
   typeText($('say'),PL.fmt(d.worked.intro||T('workedIntro','Watch me solve one first. Then you help me, then you do one alone.')),TEACHER);
-  workedShow(E);
+  workedShow(E);saveProg(E);
 }
 function wkTotal(E){return 1+(E.d.fade||[]).length;}
 function workedShow(E){
@@ -865,6 +965,7 @@ function workedShow(E){
 function fadeItem(E,k){
   var F=(E.d.fade||[])[k];
   if(!F){E.wkDone=true;yourTurn(E);return;}
+  E.wk.at=k+2;saveProg(E);
   var solo=typeof F.blank!=='number',tag=solo?'🧠 Now you, on your own':'🤝 You help me',tot=wkTotal(E);
   function card(filled){return '<div class="card wk"><div class="wkTag">'+tag+' <small>'+(k+2)+' of '+tot+'</small></div><p class="qtext">'+PL.fmt(F.q)+'</p>'+(solo?(filled&&F.steps?stepsHTML(F.steps):''):stepsHTML(F.steps,F.blank,filled))+'</div>';}
   $('panel').innerHTML='<div id="wkCard">'+card(false)+'</div><div id="wkAsk"></div><button class="btn sm skip" id="wkSkip" type="button">Skip the examples ▸▸</button>';
