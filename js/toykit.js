@@ -57,7 +57,7 @@ TOYS.sort={
   mount:function(host,c,api){
     var M=TOYS.sort.model,s=M.init(c),sel=-1,ranDone=false;
     function draw(){
-      var tray=c.items.map(function(it,i){return s.placed[i]?'':'<button type="button" class="sortItem'+(sel===i?' sel':'')+'" data-i="'+i+'">'+esc(it.t)+'</button>';}).join('');
+      var tray=c.items.map(function(it,i){return s.placed[i]?'':'<button type="button" class="sortItem'+(sel===i?' sel':'')+'" data-i="'+i+'" aria-pressed="'+(sel===i)+'">'+esc(it.t)+'</button>';}).join('');
       var bins=c.bins.map(function(b){
         var got=c.items.map(function(it,i){return s.placed[i]===b.id?'<span class="sortItem good">'+esc(it.t)+'</span>':'';}).join(' ');
         return '<div class="sortBin'+(sel>=0?' hot':'')+'" data-b="'+esc(b.id)+'" role="button" tabindex="0"><h4>'+esc(b.label)+'</h4>'+got+'</div>';
@@ -1103,7 +1103,7 @@ TOYS.cards={
         if(sel===i)cls+=' sel';
         if(anim&&(anim.cmp===i||anim.cmp+1===i))cls+=anim.swapped?' swp':' cmp';
         if(s.won)cls+=' found';
-        h+='<button type="button" class="'+cls+'" data-a="pick" data-i="'+i+'" aria-label="Card '+(i+1)+': '+cardLabel(arr[i])+'"><span>'+cardLabel(arr[i])+'</span>'+(n>=6?'<small class="cd-pos">'+(i+1)+'</small>':'')+'</button>';
+        h+='<button type="button" class="'+cls+'" data-a="pick" data-i="'+i+'" aria-pressed="'+(sel===i)+'" aria-label="Card '+(i+1)+': '+cardLabel(arr[i])+'"><span>'+cardLabel(arr[i])+'</span>'+(n>=6?'<small class="cd-pos">'+(i+1)+'</small>':'')+'</button>';
       }
       h+='</div>';
       h+='<div class="cd-stat">Swaps: <b>'+s.swaps+'</b> &nbsp; Passes: <b>'+s.passes+'</b></div>';
@@ -1143,7 +1143,7 @@ TOYS.cards={
       if(!s.won)h+='<div class="cd-note">Tap one packet, then another, to swap them.</div>';
       h+='<div class="cd-flex">';
       for(i=0;i<n;i++){
-        h+='<button type="button" class="cd-card up cd-pk'+(sel===i?' sel':'')+(s.won?' found':'')+'" data-a="pick" data-i="'+i+'" aria-label="Packet '+(i+1)+': '+cardLabel(s.a[i])+'"><span>'+cardLabel(s.a[i])+'</span>'+(c.showNumbers?'<small class="cd-pos">'+esc(SMP.val(s.a[i]))+'</small>':'')+'</button>';
+        h+='<button type="button" class="cd-card up cd-pk'+(sel===i?' sel':'')+(s.won?' found':'')+'" data-a="pick" data-i="'+i+'" aria-pressed="'+(sel===i)+'" aria-label="Packet '+(i+1)+': '+cardLabel(s.a[i])+'"><span>'+cardLabel(s.a[i])+'</span>'+(c.showNumbers?'<small class="cd-pos">'+esc(SMP.val(s.a[i]))+'</small>':'')+'</button>';
       }
       h+='</div>';
       h+='<div class="cd-msg" aria-live="polite">'+esc(text)+'</div>';
@@ -1526,7 +1526,7 @@ TOYS.order={
         var q=s.perm[i];
         if(s.where[q]>=0)continue;
         left++;
-        h+='<button type="button" class="ord-item'+(sel===q?' sel':'')+'" data-a="item" data-i="'+q+'">'+fmt(c.items[q])+'</button>';
+        h+='<button type="button" class="ord-item'+(sel===q?' sel':'')+'" data-a="item" data-i="'+q+'" aria-pressed="'+(sel===q)+'">'+fmt(c.items[q])+'</button>';
       }
       if(!left)h+='<p class="ord-note">'+(M.done(s)?'All in order!':'Every step is in a box. Tap a box to take its step back.')+'</p>';
       h+='</div>';
@@ -2072,7 +2072,7 @@ function mount(host,c,api){
   function condText(cn){return sub(CTXT[cn]||cn,lab);}
   function curKey(){return s.cursor.join('.');}
   function rowHtml(k,cls,inner){return '<div class="rbt-row '+cls+(pend===k?' rbt-del':'')+'" data-row="'+k+'">'+inner+'<span class="rbt-x">\u2715 tap again to remove</span></div>';}
-  function labBtn(k,t){return '<button type="button" class="rbt-lab" data-a="rm" data-k="'+k+'">'+esc(t)+'</button>';}
+  function labBtn(k,t){return '<button type="button" class="rbt-lab" data-a="rm" data-k="'+k+'" aria-label="'+(pend===k?'Press again to remove: ':'Remove: ')+esc(String(t).replace(/^[^A-Za-z0-9]+/,''))+'">'+esc(t)+'</button>';}
   function chipBtn(k,t){return '<button type="button" class="rbt-chip" data-a="n" data-k="'+k+'">'+esc(t)+'</button>';}
   function footBtn(k,t){return '<button type="button" class="rbt-foot" data-a="focus" data-k="'+k+'">'+t+'</button>';}
   function bodyHtml(list,lpath,cap){
@@ -2449,7 +2449,7 @@ TOYS.highlight={
     function paint(i){
       var u=s.units[i],e=el(i);if(!e||u.kind!=='target')return;
       if(u.fix){e.textContent=u.fix;e.className=e.className.replace(/ ?hlFix/,'')+' hlFix';e.setAttribute('aria-label','changed '+u.t+' to '+u.fix);}
-      else{e.className=e.className.replace(/ ?hlFind/,'')+' hlFind';}
+      else{e.className=e.className.replace(/ ?hlFind/,'')+' hlFind';e.setAttribute('aria-pressed','true');}
       if(shown[i]&&!s.found[i])e.className+=' hlRev';
     }
     function wobble(i){

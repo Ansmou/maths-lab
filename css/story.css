@@ -201,6 +201,7 @@ button{font-family:inherit;color:inherit}
 .bbTag{display:inline-block;font-weight:800;background:#fff1b8;border:2px solid #e0a82a;border-radius:12px;padding:4px 10px;margin-bottom:6px}
 .bbTag small{font-weight:600;margin-left:6px}
 .qfoot{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:10px}
+.qfoot[hidden]{display:none}
 .qfoot .later{background:#eef6ff}
 .lat{margin:10px 0;padding:10px;border-top:2px dashed #e8dcc8}
 .toyDom{width:100%;min-height:240px;background:#fffdf6;border-radius:16px;padding:10px;box-sizing:border-box}
@@ -213,6 +214,8 @@ button{font-family:inherit;color:inherit}
 .sortItem{min-height:44px;padding:6px 12px;border-radius:12px;border:3px solid #17395c;background:#fff;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}
 .sortItem.sel{background:#ffe9a8;transform:translateY(-2px)}
 .sortItem.good{border-color:#5fa84f;background:#e3f5dc}.sortItem.bad{border-color:#e2574c;background:#ffe3df}
+/* an item that has been put in a box is a span: as plain inline text its padding and border ran over the line above and the box heading */
+.sortBin .sortItem{display:inline-block;min-height:0;margin:3px 2px;max-width:100%;overflow-wrap:anywhere}
 .toyWrap canvas[hidden],.toyDom[hidden]{display:none}
 
 /* speech bubbles over the speaker on the stage */
@@ -470,9 +473,26 @@ button{font-family:inherit;color:inherit}
 .skipToy:not(:focus-visible){width:1px;height:1px;min-width:0;min-height:0;padding:0;margin:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;box-shadow:none;pointer-events:none}
 /* easier to see and to tap */
 :focus-visible{outline:4px solid #17395c;outline-offset:2px}
+/* a place the engine moved the focus to when the screen changed (engine.js focusOn): a ring for someone using the keyboard, none for touch or mouse */
+[data-fx]:focus{outline:none}
+.kbd [data-fx]:focus{outline:4px solid #17395c;outline-offset:2px}
 .wd{position:relative}.wd::after{content:'';position:absolute;left:-6px;right:-6px;top:-10px;bottom:-10px}
 .card.note a{display:inline-block;padding:12px 4px}
 .newTag small,.wkTag small,.bbTag small{font-size:.85rem}
 .chip{min-width:44px;justify-content:center}
 .numpad .step{min-width:44px;flex:0 1 50px}
 @media (max-width:370px){.numpad{flex-wrap:wrap}.numv{order:-1;flex:1 1 100%}}
+/* ---- PACK.stepStrip: the row of steps at the top of a chapter (jump back to any part, forward as far as you have been). Unused unless a pack turns it on ---- */
+.stops{display:flex;align-items:center;gap:6px;margin:10px 12px 0}
+.stops[hidden]{display:none}
+.sRow{display:flex;gap:6px;overflow-x:auto;flex:1;padding:4px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sRow::-webkit-scrollbar{display:none}
+.sPill{flex:0 0 auto;font:inherit;font-size:.85rem;font-weight:700;padding:6px 11px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;min-height:44px;min-width:44px}
+.sPill.on{background:var(--gold);box-shadow:0 2px 0 rgba(58,36,24,.35)}
+.sPill.ok{border-color:var(--green)}.sPill.no{border-color:var(--red)}
+.sPill:disabled{opacity:.4;cursor:default;border-style:dashed}
+.sArr{flex:0 0 auto;font:inherit;font-weight:800;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.sArr:disabled{opacity:.3;cursor:default}
+/* ---- PACK.laterClassic: the first form of "save it for later" (the crate with a count, the list, the grown-ups cards) ---- */
+.crate .lateIc{font-size:52px;line-height:74px;height:74px}
+.lat1 .qtext,.latg p{margin:6px 0}

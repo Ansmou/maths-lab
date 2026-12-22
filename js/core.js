@@ -36,10 +36,14 @@ PL.worldDiscs=function(wid){return PL.discs.filter(function(d){var r=PL.roomById
 PL.roomWords=function(roomId){return PL.wordList.filter(function(w){return w.room===roomId;});};
 
 /* ---------- saves ---------- */
-/* key prefixes that belong to other apps on the same site: a pack must never use them */
+/* key prefixes that belong to other apps on the same site: a pack must never use them.
+   One of them has an owner that runs on this engine now: Physics Lab keeps 'plabNext_' (its children's saves are there). The prefix is
+   allowed for that one app, by name (PACK.app), and is refused for every other pack as before. */
 PL.FORBIDDEN_PREFIXES=['plabNext_','plabV2_','physicsLab_','lmMute','lmLast'];
+var KEY_OWNER={'plabNext_':'physics-lab'};
 var KEY=PACK.keyPrefix||'storyLab_';
-if(PL.FORBIDDEN_PREFIXES.some(function(f){return KEY.indexOf(f)===0||f.indexOf(KEY)===0;})){PL.errs.push('PACK.keyPrefix '+KEY+' clashes with another app: pick a new prefix');KEY='storyLabUnsafe_';}
+var ownKey=Object.prototype.hasOwnProperty.call(KEY_OWNER,KEY)&&KEY_OWNER[KEY]===PACK.app;
+if(!ownKey&&PL.FORBIDDEN_PREFIXES.some(function(f){return KEY.indexOf(f)===0||f.indexOf(KEY)===0;})){PL.errs.push('PACK.keyPrefix '+KEY+' clashes with another app: pick a new prefix');KEY='storyLabUnsafe_';}
 PL.KEY=KEY;
 /* ---------- errors a grown-up can see: a short list kept on this device only (KEY+'errs', last 20). Nothing is sent anywhere. ---------- */
 PL.chapter='';   /* the id of the chapter being played (set by engine.js) */
@@ -61,12 +65,20 @@ function lmMuted(){return !!(window.LM&&LM.isMuted&&LM.isMuted());}
 PL.muted=function(){return mute||lmMuted();};
 PL.setMuted=function(v){mute=!!v;safe(function(){localStorage.setItem(KEY+'mute',v?'1':'0');});if(v)PL.stopSpeak();};
 /* ---------- the save version this engine understands. A save with a higher v was made by a newer engine: never write over it. ---------- */
-PL.SAVEV=1;
+/* PACK.save (optional; for an app that had saves before it came onto this engine):
+     {v: its save version, fields: what a new profile holds, legacyIds: {id: buddy} profile ids made before 'p1', 'p2', ...}
+   Without it: version 1, the fields in blank() below, ids p1..p99. */
+var SAVE=PACK.save&&typeof PACK.save==='object'?PACK.save:{};
+PL.SAVEV=SAVE.v>=1&&SAVE.v<=8&&SAVE.v%1===0?SAVE.v:1;
 PL.frozen=false;   /* true while a backup is being put back: nothing may save until the page has reloaded */
 function newer(d){return !!(d&&typeof d==='object'&&Number(d.v)>PL.SAVEV);}
 PL.tooNew=false;   /* the profile that is open was saved by a newer engine */
-function newerRaw(raw){return !!raw&&/"v"\s*:\s*"?(?:[2-9]|1\d|1\.)/.test(raw)&&newer(safe(function(){return JSON.parse(raw);},null));}
-function blank(){return {v:1,name:'',avatar:'',disc:{},words:{},streak:{days:0,last:''},wotd:{day:'',id:''},lastDisc:'',later:[],made:Date.now()};}
+var NEWER=new RegExp('"v"\\s*:\\s*"?(?:['+(PL.SAVEV+1)+'-9]|1\\d|'+PL.SAVEV+'\\.)');   /* a quick look before parsing: v above ours (version 1: 2..19 or 1.x) */
+function newerRaw(raw){return !!raw&&NEWER.test(raw)&&newer(safe(function(){return JSON.parse(raw);},null));}
+function blank(){
+  var b=SAVE.fields&&typeof SAVE.fields==='object'?JSON.parse(JSON.stringify(SAVE.fields)):{v:1,name:'',avatar:'',disc:{},words:{},streak:{days:0,last:''},wotd:{day:'',id:''},lastDisc:'',later:[]};
+  b.v=PL.SAVEV;b.made=Date.now();return b;
+}
 function fix(d){
   var b=blank();d=d&&typeof d==='object'?d:{};
   for(var k in b)if(d[k]==null||typeof d[k]!==typeof b[k])d[k]=b[k];
@@ -96,7 +108,7 @@ PL.save=function(){
 /* Each child is a profile. Profiles are made on the device by typing a name (ids p1, p2, ...; F and H are earlier ones that still work).
    They are found by looking at the saves on this device, so there is no list that could get out of step with the saves. */
 PL.MAXP=6;
-var PID=/^p[1-9]\d?$/;
+var PID=new RegExp('^('+Object.keys(SAVE.legacyIds||{}).filter(function(k){return /^[A-Za-z0-9]{1,8}$/.test(k);}).concat(['p[1-9]\\d?']).join('|')+')$');   /* p1..p99, and PACK.save.legacyIds */
 PL.profiles=function(){
   var ids=[];
   safe(function(){for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(KEY)===0&&PID.test(k.slice(KEY.length)))ids.push(k.slice(KEY.length));}});
@@ -297,10 +309,10 @@ document.addEventListener('visibilitychange',function(){if(document.hidden)PL.st
 window.addEventListener('pagehide',function(){PL.stopSpeak();});
 
 /* ---------- backup and restore: one JSON file, made and read on this device. Nothing is uploaded. ----------
-   The file holds every key of this app (KEY+...) except the undo copy. Putting a file back only touches the keys in the file,
+   The file holds every key of this app (KEY+...) except the undo copy and the automatic safety copies a page kit may keep (..._backup_v1). Putting a file back only touches the keys in the file,
    and first keeps their old values in KEY+'undoRestore', so the last restore can be undone. */
 var UNDO=KEY+'undoRestore',FMT=1,MAXFILE=6e6;
-function ownKeys(){var a=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(KEY)===0&&k!==UNDO)a.push(k);}return a.sort();}
+function ownKeys(){var a=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(KEY)===0&&k!==UNDO&&!/_backup_v1$/.test(k))a.push(k);}return a.sort();}
 PL.backupData=function(){
   var data={};ownKeys().forEach(function(k){data[k]=localStorage.getItem(k);});
   return {kind:'story-lab-backup',format:FMT,app:KEY,title:PACK.title||'',date:new Date().toISOString(),data:data};

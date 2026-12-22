@@ -276,7 +276,7 @@ ART.scenes={rooftop:ART.vistaInner};
 ART.ctx=ART.ctx||{world:null,scene:null};   /* the engine sets it before each stage draw: cast drawings can read ART.ctx.world (outfits per world) */
 ART.vista=function(o){
   o=o||{};var P=window.PACK||{},sc=ART.scenes[o.scene||P.scene||'rooftop']||ART.scenes[P.scene||'rooftop']||ART.vistaInner;
-  return '<svg viewBox="0 0 800 340" preserveAspectRatio="xMidYMax slice" class="vista" role="img" aria-label="'+(o.label||P.sceneLabel||'The story stage')+'">'+sc(o)+'</svg>';
+  return '<svg viewBox="0 0 800 340" preserveAspectRatio="xMidYMax slice" class="vista" role="img" aria-label="'+(o.label||sc.label||P.sceneLabel||'The story stage')+'">'+sc(o)+'</svg>';   /* ART.scenes.kitchen.label='A cosy kitchen' */
 };
 /* place a character inside a vista: x,y = feet position in the 800 x 340 space; s = scale (1 = 200 units tall) */
 /* who = a PACK.cast key; the drawing comes from ART.cast[PACK.cast[who].art || who] */
@@ -299,11 +299,13 @@ ART.sprite=function(key,inner,w,h){
 };
 ART.charSprite=function(who,f,extra){
   var cc=ART.castOf(who)||ART.cast.sami,tall=cc.small?[100,100]:[120,200];
-  return ART.sprite(who+'|'+f+'|'+(extra||''),cc.fn(f,extra),tall[0],tall[1]);
+  return ART.sprite(who+'|'+(ART.ctx&&ART.ctx.world||'')+'|'+f+'|'+(extra||''),cc.fn(f,extra),tall[0],tall[1]);   /* the world is in the key: a cast member may dress differently in each world */
 };
-/* a head-and-shoulders picture of a cast member (profile buttons, the teach card) */
+/* a head-and-shoulders picture of a cast member (profile buttons, the teach card).
+   A drawing may bring its own frame: ART.cast.x.headBox='0 18 100 82', and ART.cast.x.miniBox for the small picture beside a teach question */
 ART.head=function(who,cls){
   var cc=ART.castOf(who);if(!cc)return '';
-  return '<svg viewBox="'+(cc.small?'0 6 100 92':'24 4 78 92')+'" class="'+(cls||'head')+'" aria-hidden="true">'+cc.fn('happy')+'</svg>';
+  var box=(cls==='mini'&&cc.miniBox)||cc.headBox||(cc.small?'0 6 100 92':'24 4 78 92');
+  return '<svg viewBox="'+box+'" class="'+(cls||'head')+'" aria-hidden="true">'+cc.fn('happy')+'</svg>';
 };
 })();

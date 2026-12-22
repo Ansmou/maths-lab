@@ -8,6 +8,9 @@ var NEXT=window.NEXT=window.NEXT||{};
 NEXT.episodes=[];NEXT.byId={};NEXT.concepts={};NEXT.miscs={};NEXT.errs=[];
 
 NEXT.episode=function(d){
+  /* an app whose chapter files carry no `age` (Physics Lab) lists the ages in its pack: PACK.ages = {chapter id: '10+'}; not listed = '8+' */
+  var ages=window.PACK&&window.PACK.ages;
+  if(ages&&d&&d.age==null)d.age=Object.prototype.hasOwnProperty.call(ages,d.id)?ages[d.id]:'8+';
   if(NEXT.byId[d.id])NEXT.errs.push('duplicate episode '+d.id);
   NEXT.episodes.push(d);NEXT.byId[d.id]=d;
 };
@@ -314,7 +317,7 @@ B.summaryLines=function(r){
   if(r.miscs.length){var m=r.miscs[0];L.push('A common wrong idea that showed up'+(m.n>1?' '+m.n+' times':'')+': '+m.parent+' Conversation starter: '+m.talk);}
   var sw=0;all.forEach(function(c){sw+=c.sureWrong;});
   if(sw>=2)L.push('There were '+sw+' answers where they felt SURE but were wrong. That is useful: those are the ideas worth talking about.');
-  if(r.later&&r.later.length)L.push(r.later.length+' question'+(r.later.length===1?' was':'s were')+' saved to ask you about (see “Questions saved for you”).');
+  if(r.later&&r.later.length&&!(window.PACK||{}).laterClassic)L.push(r.later.length+' question'+(r.later.length===1?' was':'s were')+' saved to ask you about (see “Questions saved for you”).');
   if(r.words.dueN)L.push(r.words.dueN+' word'+(r.words.dueN===1?' is':'s are')+' ready to be practised again.');
   return L;
 };
