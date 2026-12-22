@@ -2,12 +2,12 @@
    Covers C5.1: sensible metric units and converting between them. Toy: sort eight things into mm, cm, m or km.
    Numbers: rule card 12 m, 50 cm, 10 cm; tower 40 cm tall (under 50); 10 mm = 1 cm, 100 cm = 1 m, 1000 m = 1 km, 1000 g = 1 kg, 1000 ml = 1 l. */
 (function(){
-PL.word({id:'measure-unit',w:'unit',say:'YOU-nit',room:'3.1',
+PL.word({id:'measure-unit',ur:'پیمائش کی اکائی',w:'unit',say:'YOU-nit',room:'3.1',
   mean:'An agreed size to measure with, like a centimetre or a kilogram. It is the word that comes after the number.',
   ex:'In 50 cm, the cm is the unit and 50 is how many of them.',
   root:'From the Latin word unus, which means one. A unit is the one size that everybody counts in.',
   formal:'A unit is a fixed, agreed quantity used to measure something, such as a metre for length.'});
-PL.word({id:'capacity',w:'capacity',say:'kuh-PASS-ih-tee',room:'3.1',
+PL.word({id:'capacity',ur:'گنجائش',w:'capacity',say:'kuh-PASS-ih-tee',room:'3.1',
   mean:'How much a container can hold, like a jug or a bucket. We measure it in millilitres (ml) and litres (l).',
   ex:'The bucket has a capacity of 10 litres, so it holds 10 litres of water.',
   root:'From the Latin word capere, which means to hold or to take.',
@@ -144,6 +144,20 @@ NEXT.episode({
     {c:'unt-choose',transfer:true,q:'In a kitchen, which unit tells how much a jug of water holds?',
       opts:['litres, for how much fits in',{t:'metres, like a length',m:'unt-whatmeasure'},{t:'kilometres, for far things',m:'unt-whatmeasure'}],a:0,
       why:'How much a jug holds is its capacity, and we measure capacity in millilitres and litres. Metres and kilometres measure length.'}
+  ],
+
+  more:[
+    {c:'unt-choose',q:'Which unit fits best for a long car journey between two towns?',
+      opts:['Kilometres (km)',{t:'Centimetres (cm)',m:'unt-smallunit'},{t:'Millimetres (mm)',m:'unt-smallunit'}],a:0,
+      why:'Long journeys are measured in kilometres. Centimetres and millimetres are for small things.'},
+    {c:'unt-choose',q:'Pip wants to know how heavy a sack of sand is. Which unit should Pip use?',
+      opts:[{t:'Metres (m)',m:'unt-whatmeasure'},{t:'Millilitres (ml)',m:'unt-whatmeasure'},'Kilograms (kg)'],a:2,
+      why:'How heavy something is, its mass, is measured in grams and kilograms.'},
+    {type:'num',c:'unt-convert',q:'A big water can holds 3 litres. How many millilitres is that?',a:3000,unit:'ml',min:0,max:10000,step:100,
+      why:'1 litre is 1000 ml, so 3 litres is 1000 + 1000 + 1000 = 3000 ml.'},
+    {c:'unt-convert',q:'Which is longer: a shell that is 8 cm, or a stick that is 75 mm?',
+      opts:[{t:'The stick: 75 is more than 8',m:'unt-bignumber'},'The shell: 8 cm is 80 mm','They are the same length'],a:1,
+      why:'Each cm is 10 mm, so 8 cm is 80 mm. 80 mm is longer than 75 mm.'}
   ],
 
   recall:[

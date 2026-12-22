@@ -2,17 +2,17 @@
    Toy numbers: a gold star lamp on the gate (1 light) and 3 round lanterns on each lamp post. Lights up to post 1..8: 4, 7, 10, 13, 16, 19, 22, 25.
    Rule: add 3, first term 4. 6 posts = 19 = 1 + 3 + 3 + 3 + 3 + 3 + 3. 10 posts (Brain-buster) = 31. */
 (function(){
-PL.word({id:'sequence',w:'sequence',say:'SEE-kwunss',room:'6.1',
+PL.word({id:'sequence',ur:'عددی سلسلہ',w:'sequence',say:'SEE-kwunss',room:'6.1',
   mean:'A list of numbers that follows a pattern, one after another. The lights on the pier made the sequence 4, 7, 10, 13 and so on.',
   ex:'4, 7, 10, 13, 16, 19 is a sequence: each number is 3 more than the one before.',
   root:'From a Latin word for "follow": each number follows the one before it.',
   formal:'A sequence is an ordered list of numbers that follows a rule.'});
-PL.word({id:'term',w:'term',say:'TURM',room:'6.1',
+PL.word({id:'term',ur:'سلسلے کی رقم',w:'term',say:'TURM',room:'6.1',
   mean:'One number in a sequence. In 4, 7, 10, the first term is 4, the second term is 7 and the third term is 10.',
   ex:'The sixth term of 4, 7, 10, 13, 16, 19 is 19.',
   root:'From a Latin word for "an end or a limit": each number is one stop along the list.',
   formal:'A term is one of the numbers in a sequence.'});
-PL.word({id:'term-to-term-rule',w:'term-to-term rule',say:'turm too turm rool',room:'6.1',
+PL.word({id:'term-to-term-rule',ur:'اگلی رقم کا قاعدہ',w:'term-to-term rule',say:'turm too turm rool',room:'6.1',
   mean:'The rule that tells you how to get from one term to the next, like "add 3". You also need to know the first term to start.',
   ex:'The rule "add 3" with first term 4 gives 4, 7, 10, 13.',
   root:'It says how to go from one term to the next term, so the name says it twice.',
@@ -240,6 +240,18 @@ NEXT.episode({
       why:'The rule is add 2. After step 3 (7 blocks): step 4 is 9, step 5 is 11, step 6 is 13. That is 5 jumps of 2 from the 3 blocks of step 1.'},
     {type:'num',c:'seq-continue',hard:true,q:'How many lights would 10 lamp posts have?',a:31,min:0,max:40,step:1,wrong:{'40':'seq-scalefirst','34':'seq-sixjumps'},hint:'One gate star, and 3 on every post.',
       why:'3 × 10 = 30 lanterns, plus the gate star: 31.'}
+  ],
+  more:[
+    {type:'num',c:'seq-continue',q:'1 table seats 6 people, 2 tables in a row seat 10 and 3 seat 14. The pattern goes on. How many can 5 tables seat?',a:22,unit:'people',min:0,max:50,step:1,hint:'What changes each time?',
+      why:'Each new table adds 4 seats. 4 tables seat 14 + 4 = 18, and 5 tables seat 18 + 4 = 22.'},
+    {c:'seq-continue',q:'The numbers go 40, 34, 28, 22. What comes next?',
+      opts:[{t:'23, one more than 22',m:'seq-counton1'},'18, by taking away 4','16, by taking away 6'],a:2,
+      why:'Each number is 6 less than the one before, so 22 − 6 = 16.'},
+    {c:'seq-rule',q:'Which pattern has first term 7 and the rule “add 4”?',
+      opts:[{t:'4, 8, 12, 16',m:'seq-firstterm'},'7, 11, 15, 19',{t:'11, 15, 19, 23',m:'seq-firstterm'}],a:1,
+      why:'Start at 7, then keep adding 4: 7, 11, 15, 19. The other two add 4 but start in the wrong place.'},
+    {type:'num',c:'seq-rule',q:'The first term is 50. The rule is “take away 8”. What is the 4th term?',a:26,min:0,max:60,step:1,wrong:{'18':'seq-sixjumps'},hint:'The 1st term is 50.',
+      why:'The terms are 50, 42, 34, 26. You only need 3 jumps to reach the 4th term.'}
   ],
   recall:[
     {c:'mul-multiple',q:'Which list shows multiples of 3?',

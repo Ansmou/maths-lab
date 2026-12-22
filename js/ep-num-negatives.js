@@ -1,12 +1,12 @@
 /* Maths Lab, World 1, chapter 5 (room 1.5): Below the Harbour Mark. Negative numbers on a tide pole and a thermometer.
    Toy numbers: tide 4 to -3 is 7 steps (4 to the harbour mark, then 3 more); thermometer 6 to -2 is a fall of 8 degrees. */
 (function(){
-PL.word({id:'negative-number',w:'negative number',say:'NEG-uh-tiv NUM-ber',room:'1.5',
+PL.word({id:'negative-number',ur:'منفی عدد',w:'negative number',say:'NEG-uh-tiv NUM-ber',room:'1.5',
   mean:'A number below zero, written with a dash in front, like -3. The further below zero it is, the smaller it is.',
   ex:'The key hangs at -3 metres, so -3 is a negative number.',
   root:'From the Latin word negare, which means to say no.',
   formal:'A negative number is a number that is less than zero.'});
-PL.word({id:'integer',w:'integer',say:'IN-tuh-jer',room:'1.5',
+PL.word({id:'integer',ur:'صحیح عدد',w:'integer',say:'IN-tuh-jer',room:'1.5',
   mean:'A whole number. It can be above zero, zero itself, or below zero, like 5, 0 and -3.',
   ex:'Every mark on the tide pole is an integer, from 5 down to -5.',
   root:'From a Latin word meaning whole or untouched.',
@@ -257,6 +257,18 @@ NEXT.episode({
       why:'From 1 to 0 is one step, and from 0 to -1 is another. Zero is a real number and the water passes through it. That makes 2 steps.'},
     {type:'num',c:'neg-steps',q:'The air on the balcony is 5 °C at dusk and -4 °C at midnight. How many degrees does it fall?',a:9,unit:'degrees',min:0,max:12,step:1,wrong:{'1':'neg-fall4'},
       why:'5 down to 0 is 5 degrees. Then 0 down to -4 is 4 more. 5 + 4 = 9 degrees.'}
+  ],
+  more:[
+    {c:'neg-below',q:'Which of these temperatures is the coldest?',
+      opts:[{t:'-3 °C',m:'neg-bigger'},{t:'0 °C'},'-8 °C'],a:2,
+      why:'-8 is furthest below zero, so it is the smallest number and the coldest.'},
+    {type:'num',c:'neg-below',q:'A crab sits at -4 on the tide pole. It goes 3 marks further down. What number is it at now?',a:-7,min:-20,max:10,step:1,
+      why:'Below zero, going down goes further from 0: -5, -6, -7.'},
+    {type:'num',c:'neg-steps',q:'A thermometer reads -6 °C in the morning and 7 °C at noon. How many degrees has it gone up?',a:13,unit:'degrees',min:0,max:40,step:1,wrong:{'1':'neg-diff'},
+      why:'From -6 up to 0 is 6 degrees. From 0 up to 7 is 7 more. 6 + 7 = 13 degrees.'},
+    {c:'neg-steps',q:'The water rises from -2 m to 4 m on the tide pole. How many metres does it rise?',
+      opts:[{t:'2 metres, because 4 take away 2 is 2',m:'neg-diff'},'6 metres: 2 up to 0, then 4 more',{t:'7 metres, counting all of the marks',m:'neg-marks'}],a:1,
+      why:'From -2 to 0 is 2 metres, and from 0 to 4 is 4 metres. 2 + 4 = 6 metres.'}
   ],
   recall:[
     {c:'pri-prime',q:'Which of these is a prime number?',

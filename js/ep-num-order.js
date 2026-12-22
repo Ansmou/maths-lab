@@ -1,12 +1,12 @@
 /* Maths Lab, World 1 "The Lighthouse Locks", chapter 6 (the finale): The Lamp's Last Lock.
    Covers C1.6: the order of operations and brackets. Toy: two calculating machines (Left-to-Right and Rule). */
 (function(){
-PL.word({id:'order-of-operations',w:'order of operations',say:'OR-der of op-er-AY-shunz',room:'1.6',
+PL.word({id:'order-of-operations',ur:'عملوں کی ترتیب',w:'order of operations',say:'OR-der of op-er-AY-shunz',room:'1.6',
   mean:'The agreed order for the jobs in a sum: brackets first, then × and ÷, then + and −. Jobs of the same rank go from left to right.',
   ex:'The order of operations says 3 × 4 goes before the + in 2 + 3 × 4.',
   root:'An operation is a job you do to numbers, like adding or multiplying. The order tells you which job goes first.',
   formal:'The order of operations: brackets first, then multiplication and division, then addition and subtraction, working from left to right.'});
-PL.word({id:'brackets',w:'brackets',say:'BRACK-its',room:'1.6',
+PL.word({id:'brackets',ur:'بریکٹ',w:'brackets',say:'BRACK-its',room:'1.6',
   mean:'Curved marks ( ) around part of a sum. They mean: do this part first.',
   ex:'In (2 + 3) × 4, the brackets say to add first.',
   root:'A bracket is also the small metal support that holds up a shelf. Brackets in a sum hold one part of it together.',
@@ -269,6 +269,18 @@ NEXT.episode({
       why:'4 drinks at 3 tokens is 4 × 3 = 12. Add the 5-token ride: 12 + 5 = 17. Going left to right gives 27, as if you bought 9 drinks!'}
   ],
 
+  more:[
+    {type:'num',c:'ops-order',q:'Work out 20 − 12 ÷ 4.',a:17,min:0,max:40,step:1,wrong:{'2':'ops-ltr'},
+      why:'÷ goes before −. 12 ÷ 4 = 3, then 20 − 3 = 17.'},
+    {c:'ops-order',q:'In 30 + 40 × 2 − 5, which part do you work out first?',
+      opts:[{t:'30 + 40, because it comes first in line',m:'ops-ltr'},'40 × 2, because × ranks above + and −',{t:'30 + 40, as those numbers are bigger',m:'ops-bigfirst'}],a:1,
+      why:'The sign decides what goes first. × ranks above + and −, so 40 × 2 is worked out first.'},
+    {type:'num',c:'ops-brackets',q:'Work out 5 × (9 − 3).',a:30,min:0,max:60,step:1,wrong:{'42':'ops-nobrackets'},
+      why:'Brackets first: 9 − 3 = 6. Then 5 × 6 = 30.'},
+    {c:'ops-brackets',q:'Which of these sums gives 35?',
+      opts:[{t:'3 + 4 × 5',m:'ops-nobrackets'},{t:'3 × (4 + 5)'},'(3 + 4) × 5'],a:2,
+      why:'(3 + 4) × 5 is 7 × 5 = 35. 3 + 4 × 5 is 23, and 3 × (4 + 5) is 27.'}
+  ],
   recall:[
     {type:'num',c:'sqc-square',q:'36 tiles make a square floor. How many tiles long is each side? (That is the square root of 36.)',a:6,unit:'tiles',min:0,max:20,step:1,wrong:{'18':'sqc-roothalf'},
       why:'Try sides: 5 × 5 = 25 is too few, 6 × 6 = 36 is just right. So each side is 6 tiles long. Half of 36 is 18, and 18 × 18 is far too many.'},

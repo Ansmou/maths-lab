@@ -3,12 +3,12 @@
    Others: 1,1 -> 2; 2,1 -> 5; 2,2 -> 8; 3,1 -> 10; 3,2 -> 13; 3,3 -> 18; 4,1 -> 17; 4,2 -> 20; 4,4 -> 32 (only 4 and 3 give a whole side).
    The toy pulls the string perfectly straight; a real string sags a little. */
 (function(){
-PL.word({id:'hypotenuse',w:'hypotenuse',say:'hy-POT-en-yooz',room:'7.6',
+PL.word({id:'hypotenuse',ur:'وتر',w:'hypotenuse',say:'hy-POT-en-yooz',room:'7.6',
   mean:'The longest side of a right-angled triangle. It is the side opposite the right angle, so it stretches across from the corner that is square.',
   ex:'On the kite string triangle, the slanting string was the hypotenuse: 5 squares long.',
   root:'From a Greek word meaning "stretching under": it stretches across from the right angle.',
   formal:'The hypotenuse is the side of a right-angled triangle opposite the right angle. It is the longest side.'});
-PL.word({id:'pythagoras-theorem',w:'Pythagoras’ theorem',say:'py-THAG-or-us THEER-um',room:'7.6',
+PL.word({id:'pythagoras-theorem',ur:'مسئلہ فیثاغورث',w:'Pythagoras’ theorem',say:'py-THAG-or-us THEER-um',room:'7.6',
   mean:'In a right-angled triangle, the square on the hypotenuse holds as many small squares as the squares on the two other sides together. To find the hypotenuse, square the short sides, add, then find the side of that square.',
   ex:'The short sides were 4 and 3, so 16 + 9 = 25, and the hypotenuse was 5.',
   root:'Named after Pythagoras, a Greek thinker who lived about 2500 years ago. Clay tablets from Babylon show that people knew such triangles even earlier. A theorem is a maths fact that has been proved true.',
@@ -258,7 +258,7 @@ NEXT.episode({
   fade:[
     {q:'A ramp is a right-angled triangle, 8 squares across and 6 squares up. How long is the slope?',
       steps:['Square on the 8 side: 64.','Square on the 6 side: 36.','Together: 64 + 36 = 100.','10 × 10 = 100, so the slope is 10 squares.'],blank:2,
-      ask:{type:'num',q:'How many small squares fill the big square?',a:100,unit:'squares',min:80,max:120,step:10,hint:'Add the two squares: 64 and 36.',why:'8 × 8 = 64 and 6 × 6 = 36. 64 + 36 = 100.'}},
+      ask:{type:'num',q:'How many small squares fill the big square?',a:100,unit:'squares',min:0,max:200,step:10,hint:'Add the two squares: 64 and 36.',why:'8 × 8 = 64 and 6 × 6 = 36. 64 + 36 = 100.'}},
     {q:'The square on the longest side of a right-angled triangle holds 25 tiles. How long is that side?',
       steps:['Which number times itself makes 25?','5 × 5 = 25.','The side is 5.'],
       ask:{c:'pyt-side',q:'How long is that side?',opts:['5, as 5 × 5 = 25',{t:'25, as 25 tiles',m:'pyt-noroot'},{t:'12 and a half',m:'pyt-halfroot'}],a:0,hint:'Which number times itself makes 25?',why:'5 × 5 = 25, so the side is 5. The 25 is the tiles, not the length.'}}
@@ -284,6 +284,18 @@ NEXT.episode({
     {c:'pyt-side',hard:true,q:'Short sides of 1 square and 1 square. The big square holds 2 tiles. How long is its side?',
       opts:['Between 1 and 2, about 1.4',{t:'Exactly 2, as 2 tiles fill it',m:'pyt-noroot'},{t:'Exactly 1, as each side is 1'}],a:0,
       why:'1 × 1 = 1 is too small. 2 × 2 = 4 is too big. So the side is between 1 and 2 (about 1.4).'}
+  ],
+  more:[
+    {type:'num',c:'pyt-squares',q:'On a right-angled triangle, the square on the longest side holds 45 tiles. One other square holds 36 tiles. How many does the third hold?',a:9,unit:'tiles',min:0,max:100,step:1,hint:'The two smaller squares together make the big one.',
+      why:'The two smaller squares make 45 together. 45 − 36 = 9 tiles.'},
+    {c:'pyt-squares',q:'One side of a right-angled triangle is 7 squares long. How many tiles fill the square on that side?',
+      opts:['49 tiles, from 7 × 7',{t:'14 tiles, from 7 × 2',m:'pyt-double'},{t:'28 tiles, from 7 × 4'}],a:0,
+      why:'A square on a side of 7 has 7 rows of 7 tiles: 49. Squaring is not times 2.'},
+    {type:'num',c:'pyt-side',q:'A right-angled triangle has short sides of 9 squares and 12 squares. How long is the longest side?',a:15,unit:'squares',min:0,max:300,step:1,wrong:{'225':'pyt-noroot'},hint:'Square both sides, add, then ask which number times itself makes that.',
+      why:'81 + 144 = 225, and 15 × 15 = 225. The side is 15 squares.'},
+    {c:'pyt-side',q:'Short sides of 5 and 12 squares give 25 + 144 = 169 tiles in the big square. How long is the longest side?',
+      opts:[{t:'169, as it has 169 tiles',m:'pyt-noroot'},'13, as 13 × 13 = 169',{t:'84.5, as half of 169',m:'pyt-halfroot'}],a:1,
+      why:'The side is the number that times itself makes 169. 13 × 13 = 169.'}
   ],
   recall:[
     {c:'brg-clockwise',q:'From the kite post, the hill gate is due west. What is its bearing?',

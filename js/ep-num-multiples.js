@@ -1,12 +1,12 @@
 /* Chapter 1.4: Two Lamps, One Flash. Multiples, common multiples and the lowest common multiple (HCF only as a Brain-buster).
    Lamp A flashes every 4 s, lamp B (like Orla's beacon) every 6 s; together every 12 s. */
 (function(){
-PL.word({id:'multiple',w:'multiple',say:'MUL-tih-pul',room:'1.4',
+PL.word({id:'multiple',ur:'اضعاف',w:'multiple',say:'MUL-tih-pul',room:'1.4',
   mean:'What you land on when you count in jumps of a number. The multiples of 4 are 4, 8, 12, 16 and on and on. It is the times table of that number.',
   ex:'The lamp flashed at 4, 8 and 12 seconds, which are all multiples of 4.',
   root:'From a Latin word meaning "many folds": many copies of the same number.',
   formal:'A multiple of a number is the answer you get when you multiply that number by a whole number such as 1, 2 or 3.'});
-PL.word({id:'lowest-common-multiple',w:'lowest common multiple',say:'LOW-est KOM-un MUL-tih-pul',room:'1.4',
+PL.word({id:'lowest-common-multiple',ur:'ذواضعاف اقل',w:'lowest common multiple',say:'LOW-est KOM-un MUL-tih-pul',room:'1.4',
   mean:'The first number that is in the times tables of BOTH numbers. For 4 and 6 it is 12.',
   ex:'The two lamps first flash together at 12 seconds, the lowest common multiple of 4 and 6.',
   root:'Lowest means smallest, common means shared, and multiple is a number from a times table.',
@@ -209,6 +209,18 @@ NEXT.episode({
       why:'After 40 comes 44, then 48. You can always add another 4, so the multiples of 4 never stop.'},
     {type:'num',hard:true,c:'mul-common',q:'You have 12 shells and 18 shells. What is the biggest crate size that packs each pile exactly, with none left over?',unit:'shells',a:6,min:1,max:40,step:1,wrong:{'36':'mul-hcflcm','3':'mul-anycommon','2':'mul-anycommon'},
       why:'Crate sizes that pack 12 exactly: 1, 2, 3, 4, 6, 12. For 18: 1, 2, 3, 6, 9, 18. The biggest size in both lists is 6. This is called the highest common factor. 36 is a meeting time, not a crate size.'}
+  ],
+  more:[
+    {type:'num',c:'mul-multiple',q:'Count in 7s: 7, 14, 21 and so on. What is the 6th multiple of 7?',a:42,min:0,max:100,step:1,
+      why:'The multiples of 7 are 7, 14, 21, 28, 35, 42. The 6th one is 6 × 7 = 42.'},
+    {c:'mul-multiple',q:'Which list shows multiples of 8?',
+      opts:[{t:'The list 1, 2, 4, 8',m:'mul-factor'},'The list 8, 16, 24, 32',{t:'The list 8, 18, 28, 38'}],a:1,
+      why:'Multiples of 8 are the 8 times table: 8, 16, 24, 32. The numbers 1, 2 and 4 are factors of 8.'},
+    {type:'num',c:'mul-common',q:'One bell rings every 6 seconds and another every 8 seconds. They have just rung together. After how many seconds do they next ring together?',a:24,unit:'seconds',min:0,max:60,step:1,wrong:{'48':'mul-times','14':'mul-add'},
+      why:'6, 12, 18, 24 and 8, 16, 24. The first number in both lists is 24.'},
+    {c:'mul-common',q:'What is the lowest common multiple of 10 and 15?',
+      opts:[{t:'150, as 10 × 15 makes 150',m:'mul-times'},{t:'25, as 10 + 15 = 25',m:'mul-add'},'30, first in both lists'],a:2,
+      why:'10, 20, 30 and 15, 30. The first shared number is 30. 150 is shared too, but it comes much later.'}
   ],
   recall:[
     {c:'pri-prime',q:'Is the number 2 a prime number?',opts:['Yes, it has just two factors, 1 and 2',{t:'No, a prime number cannot be even',m:'pri-twonot'},{t:'No, it has only one factor, the number 2',m:'pri-forgetone'}],a:0,

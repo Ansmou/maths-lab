@@ -2,12 +2,12 @@
    Toy numbers: 18 -> + 7 -> 25 and backwards 25 -> - 7 -> 18; 5 -> 12; 10 -> 17; 9 -> double -> 18; 18 -> halve -> 9; 12 -> - 3 -> 9.
    Cards forwards: + 7, - 3, double, halve. Backwards the card shows the undo: - 7, + 3, halve, double. */
 (function(){
-PL.word({id:'function-machine',w:'function machine',say:'FUNK-shun muh-SHEEN',room:'6.4',
+PL.word({id:'function-machine',ur:'فنکشن مشین',w:'function machine',say:'FUNK-shun muh-SHEEN',room:'6.4',
   mean:'A machine that does the same step to every number that goes IN, and the new number comes OUT. A "+ 7" machine turns 18 into 25, and it turns 3 into 10.',
   ex:'The brass Recipe Machine added 7 to every tile: 5 came out 12, and 10 came out 17.',
   root:'A function is a job that something does. The machine is the picture we draw of that job.',
   formal:'A function machine applies the same rule to each input to give an output.'});
-PL.word({id:'inverse',w:'inverse',say:'IN-verse',room:'6.4',
+PL.word({id:'inverse',ur:'الٹا عمل',w:'inverse',say:'IN-verse',room:'6.4',
   mean:'The undo step. It puts a number back to where it was before the step. The undo of + 7 is − 7, and the undo of double is halve.',
   ex:'The machine added 7 to make 25, so the inverse took 7 away: 25 − 7 = 18.',
   root:'From a Latin word for "turned the other way".',
@@ -217,6 +217,18 @@ NEXT.episode({
       why:'The ride added 4 floors, so we undo it: 11 − 4 = 7. Check: 7 + 4 = 11.'},
     {type:'num',c:'fnm-inverse',hard:true,q:'Two cards: "+ 4", then "double". The number 18 comes OUT. What went IN?',a:5,min:0,max:20,step:1,wrong:{'7':'fnm-orderfwd'},hint:'Undo the last card first.',
       why:'Undo the last card first: halve 18 = 9. Then undo + 4: 9 − 4 = 5. Check: 5 + 4 = 9, and double 9 is 18.'}
+  ],
+  more:[
+    {type:'num',c:'fnm-machine',q:'A machine card says “double”. The number 35 goes IN. What comes OUT?',a:70,min:0,max:120,step:1,wrong:{'37':'fnm-addtwo'},hint:'Two lots of 35.',
+      why:'Double means two lots of the number: 35 + 35 = 70.'},
+    {c:'fnm-machine',q:'A machine turns 4 into 9, 10 into 15 and 20 into 25. What is it doing?',
+      opts:[{t:'It changes its step each time',m:'fnm-changerule'},'It doubles every number','It adds 5 every time'],a:2,
+      why:'4 + 5 = 9, 10 + 5 = 15 and 20 + 5 = 25. The machine does the same step to every number.'},
+    {type:'num',c:'fnm-inverse',q:'A machine card says “− 6”. The number 19 comes OUT. What went IN?',a:25,min:0,max:50,step:1,wrong:{'13':'fnm-samestep'},hint:'Undo the − 6.',
+      why:'The undo of − 6 is + 6, so 19 + 6 = 25. Check: 25 − 6 = 19.'},
+    {c:'fnm-inverse',q:'A machine does “double”, then “+ 3”. How do you run it backwards?',
+      opts:[{t:'Halve, then take away 3',m:'fnm-orderfwd'},'Take away 3, then halve',{t:'Double, then add 3',m:'fnm-samestep'}],a:1,
+      why:'Undo the last step first. 5 goes to 10 and then 13. Back again: 13 − 3 = 10, and half of 10 is 5.'}
   ],
   recall:[
     {type:'num',c:'mys-cup',q:'cup + 7 = 16. How many are in the cup?',a:9,min:0,max:25,step:1,wrong:{'23':'mys-addall','16':'mys-total'},hint:'Take 7 from 16.',

@@ -2,12 +2,12 @@
    Toy numbers: P1 cup + 3 = 10 -> b = 7; P2 cup + 6 = 15 -> b = 9; P3 cup - 2 = 4 -> b = 6; P4 cup + cup = 12 -> b = 6 (6 + 6 = 12).
    Check drops the "Try b" number into every b: 7 + 3 = 10 ok, 5 + 3 = 8 not 10. Letter toggle swaps b for n; answers stay the same. */
 (function(){
-PL.word({id:'algebra',w:'algebra',say:'AL-jeh-bruh',room:'6.6',
+PL.word({id:'algebra',ur:'الجبرا',w:'algebra',say:'AL-jeh-bruh',room:'6.6',
   mean:'Maths where a letter stands for a number. The letter is a label for a number we do not know yet, so b + 3 = 10 is a cup puzzle written the short way.',
   ex:'Juno stuck the label b on the cup and wrote b + 3 = 10. That was algebra.',
   root:'From the Arabic al-jabr, "putting broken parts back together", in a book written about 1200 years ago.',
   formal:'Algebra is the branch of mathematics that uses letters and symbols to stand for numbers.'});
-PL.word({id:'expression',w:'expression',say:'ik-SPRESH-un',room:'6.6',
+PL.word({id:'expression',ur:'الجبری جملہ',w:'expression',say:'ik-SPRESH-un',room:'6.6',
   mean:'A short piece of maths made of numbers and letters, like b + 4. It means "the number b, and 4 more".',
   ex:'The cup and 4 more pebbles is the expression b + 4.',
   root:'From a Latin word for "pressing out", as if the idea is squeezed into a few signs.',
@@ -243,6 +243,18 @@ NEXT.episode({
       why:'The note says s and 6 more make 20: s + 6 = 20. Undo the + 6: 20 − 6 = 14. Check: 14 + 6 = 20.'},
     {type:'num',c:'let-expr',hard:true,q:'2b means 2 × b, two cups. If b = 7, what is 2b?',a:14,min:0,max:30,step:1,wrong:{'27':'let-joinup'},hint:'Two cups of 7.',
       why:'2b = 2 × 7 = 14. The times sign is left out, but it is still there.'}
+  ],
+  more:[
+    {type:'num',c:'let-label',q:'k + 9 = 16. What number is k?',a:7,min:0,max:30,step:1,wrong:{'25':'let-ignoreletter'},hint:'Undo the + 9.',
+      why:'Take 9 from 16: k = 7. Check: 7 + 9 = 16.'},
+    {c:'let-label',q:'One puzzle says m + 4 = 12. A new puzzle says m + 4 = 20. What is m?',
+      opts:[{t:'m is 8 in both puzzles, it stays',m:'let-alwaysb'},'m is 8 first, then 16 in the new one',{t:'m is 13, as m is the 13th letter',m:'let-letterpos'}],a:1,
+      why:'12 − 4 = 8, and 20 − 4 = 16. A letter keeps its number only inside one puzzle.'},
+    {type:'num',c:'let-expr',q:'In one puzzle, k is 8. What is k + k?',a:16,min:0,max:30,step:1,hint:'Both k are the same number.',
+      why:'The same letter is the same number, so k + k = 8 + 8 = 16.'},
+    {c:'let-expr',q:'What does y + 9 mean?',
+      opts:['The number y, and 9 more',{t:'The two digits y and 9, joined up',m:'let-joinup'},'The number y, taken 9 times'],a:0,
+      why:'The plus sign says add: take the number y and put 9 more with it.'}
   ],
   recall:[
     {type:'num',c:'bal-solve',q:'A bag and 4 cubes balance 11 cubes. How many cubes are in the bag?',a:7,unit:'cubes',min:0,max:20,step:1,wrong:{'15':'bal-addall','11':'bal-bagall'},hint:'Take 4 off both sides.',

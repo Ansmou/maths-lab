@@ -3,12 +3,12 @@
    Toy numbers: tower 3 x 3 x 4 = 9 per layer x 4 layers = 36; fort 6 x 3 x 2 = 18 per layer x 2 layers = 36.
    Other fills: 4x3x3 = 36, 2x2x5 = 20, 6x4x5 = 120. */
 (function(){
-PL.word({id:'volume',w:'volume',say:'VOL-yoom',room:'3.7',
+PL.word({id:'volume',ur:'حجم',w:'volume',say:'VOL-yoom',room:'3.7',
   mean:'The amount of space a solid fills. We measure it by counting how many cubes fit inside.',
   ex:'The tower and the fort both hold 36 blocks, so they have the same volume.',
   root:'From a Latin word for a rolled scroll, like an old book. A fat scroll took up a lot of room, so the word came to mean size.',
   formal:'The volume of a solid is the amount of three-dimensional space it occupies. The volume of a cuboid is length × width × height.'});
-PL.word({id:'cubic-centimetre',w:'cubic centimetre',say:'KYOO-bik SEN-tee-mee-ter',room:'3.7',
+PL.word({id:'cubic-centimetre',ur:'مکعب سینٹی میٹر',w:'cubic centimetre',say:'KYOO-bik SEN-tee-mee-ter',room:'3.7',
   mean:'The volume of a small cube that is 1 cm along every edge. We write it cm³.',
   ex:'A box that holds 60 little 1 cm cubes has a volume of 60 cm³.',
   root:'Cubic means measured with cubes. A centimetre is a small length: 100 of them make a metre.',
@@ -221,6 +221,19 @@ NEXT.episode({
     {type:'num',c:'vol-layers',transfer:true,q:'A garden wall has 10 bricks in each layer and 4 layers. How many bricks?',a:40,unit:'bricks',min:10,max:50,step:1,wrong:{'14':'vol-addsides','10':'vol-onelayer'},
       hint:'4 layers of 10.',
       why:'Each layer has 10 bricks and there are 4 layers: 10 + 10 + 10 + 10 = 40 bricks.'}
+  ],
+
+  more:[
+    {type:'num',c:'vol-fill',q:'A solid block is made of 1 cm cubes. You can see 20 of the cubes, and 7 more are hidden. What is its volume?',a:27,unit:'cm³',min:0,max:60,step:1,wrong:{'20':'vol-visible'},
+      why:'Hidden cubes fill space too: 20 + 7 = 27 cubes, so the volume is 27 cm³.'},
+    {c:'vol-fill',q:'30 cubes fill Box A. Box B is taller, but only 24 of the same cubes fill it. Which box has the bigger volume?',
+      opts:[{t:'Box B, as it is the taller one',m:'vol-tallest'},'They tie, as both boxes are full','Box A, as more cubes fill it'],a:2,
+      why:'Volume is how many cubes fill the box. 30 is more than 24, however tall the boxes are.'},
+    {type:'num',c:'vol-layers',q:'A block has 4 rows of 6 cubes in each layer, and 2 layers. How many cubes are there?',a:48,unit:'cubes',min:0,max:100,step:1,wrong:{'12':'vol-addsides','24':'vol-onelayer'},
+      why:'One layer is 4 × 6 = 24 cubes. There are 2 layers: 24 × 2 = 48.'},
+    {c:'vol-layers',q:'A box is 5 cm long, 2 cm wide and 3 cm high. Which sum counts the 1 cm cubes that fill it?',
+      opts:[{t:'5 + 2 + 3 = 10',m:'vol-addsides'},'5 × 2 × 3 = 30',{t:'5 × 2 = 10',m:'vol-onelayer'}],a:1,
+      why:'One layer is 5 × 2 = 10 cubes. There are 3 layers: 10 × 3 = 30.'}
   ],
 
   recall:[

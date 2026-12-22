@@ -3,7 +3,7 @@
    Nibs's way (from 1 tray, each extra tray adds 1 scoop and 1 egg): trays 2, 3, 4 -> flour 4, 5, 6; sugar 2, 3, 4; eggs 3, 4, 5; too sweet.
    The toy treats every scoop as the same size, and keeps 6 buns a tray in both ways. */
 (function(){
-PL.word({id:'ratio',w:'ratio',say:'RAY-shee-oh',room:'6.2',
+PL.word({id:'ratio',ur:'نسبت',w:'ratio',say:'RAY-shee-oh',room:'6.2',
   mean:'A way to compare amounts in parts. 3 scoops of flour for every 1 scoop of sugar is the ratio 3 : 1, read "3 to 1". The order matters: flour first.',
   ex:'Pip’s dough has 6 scoops of flour and 2 of sugar. That is still the ratio 3 : 1.',
   root:'From a Latin word for "counting up" or "working out".',
@@ -195,6 +195,18 @@ NEXT.episode({
       why:'6 blue is 3 lots of 2 blue, so use 3 lots of 1 white: 3 pots.'},
     {type:'num',c:'rat-parts',hard:true,q:'Madame Crumb has 20 scoops to split into flour and sugar in the ratio 3 : 1. How many scoops of flour?',a:15,unit:'scoops',min:0,max:20,step:1,wrong:{'10':'rat-sharehalf'},hint:'3 + 1 = 4 parts.',
       why:'20 ÷ 4 = 5 scoops in each part. Flour is 3 parts: 3 × 5 = 15.'}
+  ],
+  more:[
+    {c:'rat-parts',q:'A necklace has 5 red beads for every 2 blue beads. What is the ratio of red to blue?',
+      opts:[{t:'2 : 5',m:'rat-order'},'5 : 2',{t:'5 : 7',m:'rat-partwhole'}],a:1,
+      why:'Red is said first, so its number goes first: 5 : 2. The 7 would be all the beads in one group.'},
+    {type:'num',c:'rat-parts',q:'A snack mix is nuts to raisins 4 : 1. You make 30 scoops in all. How many scoops are nuts?',a:24,unit:'scoops',min:0,max:50,step:1,wrong:{'15':'rat-sharehalf'},hint:'How many parts are there in all?',
+      why:'There are 4 + 1 = 5 parts, so each part is 30 ÷ 5 = 6 scoops. Nuts are 4 parts: 4 × 6 = 24.'},
+    {type:'num',c:'rat-scale',q:'A drink uses 3 cups of water for every 1 cup of syrup. How much water goes with 5 cups of syrup, to taste the same?',a:15,unit:'cups',min:0,max:30,step:1,wrong:{'7':'rat-addsame'},hint:'5 lots of each.',
+      why:'5 cups of syrup is 5 lots of 1, so use 5 lots of 3 cups of water: 15 cups.'},
+    {c:'rat-scale',q:'1 tray needs 4 spoons of oats and 2 spoons of honey. What do 3 trays need?',
+      opts:[{t:'6 oats and 4 honey',m:'rat-addsame'},{t:'12 oats and 2 honey',m:'rat-onlyone'},'12 oats and 6 honey'],a:2,
+      why:'Multiply every amount by 3: 4 × 3 = 12 and 2 × 3 = 6.'}
   ],
   recall:[
     {type:'num',c:'seq-rule',q:'A pattern goes 8, 13, 18, 23. What comes next?',a:28,min:0,max:40,step:1,wrong:{'24':'seq-counton1'},hint:'Find the jump.',

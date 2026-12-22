@@ -2,22 +2,22 @@
    Toy numbers: nets 1 and 2 fold into a cube (6 faces, 12 edges, 8 vertices); 3 (six in a row) and 4 (two rows of three) do not close;
    5 is the mould, an open box with 5 faces; 6 folds into a cuboid (6, 12, 8). */
 (function(){
-PL.word({id:'net',w:'net',say:'NET',room:'3.6',
+PL.word({id:'net',ur:'ٹھوس شکل کا کھلا خاکہ',w:'net',say:'NET',room:'3.6',
   mean:'A flat pattern of shapes that folds up into a solid. A cube net is 6 squares joined in the right way.',
   ex:'The cross of 6 squares is a net of a cube.',
   root:'This is a different net from a fishing net. It is a net in the sense of a flat pattern, a web of joined shapes.',
   formal:'A net is a two-dimensional pattern that can be folded to make a three-dimensional solid.'});
-PL.word({id:'face',w:'face',say:'FAYSS',room:'3.6',
+PL.word({id:'face',ur:'ٹھوس شکل کی سطح',w:'face',say:'FAYSS',room:'3.6',
   mean:'One flat side of a solid. A cube has 6 faces, and each one is a square.',
   ex:'The top of the box is one face, and the bottom is another.',
   root:'A face is the front of something, like the face you see on a clock.',
   formal:'A face is a flat surface of a solid shape.'});
-PL.word({id:'vertex',w:'vertex',say:'VER-tex',room:'3.6',
+PL.word({id:'vertex',ur:'راس',w:'vertex',say:'VER-tex',room:'3.6',
   mean:'A corner of a solid, where edges meet. Two or more of them are called vertices (VER-tuh-seez).',
   ex:'A cube has 8 vertices, one at each corner.',
   root:'From a Latin word for a turning point or the top of something.',
   formal:'A vertex is a point where two or more edges of a solid meet. The plural is vertices.'});
-PL.word({id:'cuboid',w:'cuboid',say:'KYOO-boyd',room:'3.6',
+PL.word({id:'cuboid',ur:'مکعب نما',w:'cuboid',say:'KYOO-boyd',room:'3.6',
   mean:'A box shape with 6 rectangle faces, like a brick or a cereal box. A cube is a cuboid whose faces are all squares.',
   ex:'Two cubes glued side by side make a cuboid.',
   root:'It means cube-like: it looks like a cube, but it can be longer in one direction.',
@@ -287,6 +287,19 @@ NEXT.episode({
     {type:'num',c:'net-count',transfer:true,q:'A model tent uses straws for edges and clay balls for corners. The tent is a triangular prism: a triangle at the front, a triangle at the back and 3 rectangles. How many clay balls?',a:6,unit:'balls',min:0,max:15,step:1,wrong:{'9':'net-mixnames'},
       hint:'Corners only: 3 at the front, 3 at the back.',
       why:'Corners are vertices: 3 at the front and 3 at the back make 6 clay balls. The 9 is the number of straws, the edges.'}
+  ],
+
+  more:[
+    {type:'num',c:'net-fold',q:'Aisha wants a net that folds into a cube-shaped box with no lid. How many squares does her net need?',a:5,unit:'squares',min:0,max:15,step:1,
+      why:'A closed cube needs 6 squares. With no lid, one face is left out, so the net has 5.'},
+    {c:'net-fold',q:'Four squares in a row fold round into a tube that is open at both ends. Where should 2 more squares join to make a cube?',
+      opts:['One on each open end of the tube',{t:'Both in line, to make a row of six',m:'net-anysix'},'Both on the same open end'],a:0,
+      why:'Each open end needs one face to close it. Six squares in one row would overlap and leave the ends open.'},
+    {type:'num',c:'net-count',q:'Bilal builds 2 separate cube frames, using one straw for each edge. How many straws does he need?',a:24,unit:'straws',min:0,max:60,step:1,wrong:{'16':'net-edgesbase'},
+      why:'One cube has 12 edges: 4 on top, 4 on the bottom and 4 upright. Two cubes need 12 + 12 = 24.'},
+    {c:'net-count',q:'A shoebox is a long cuboid. A dice is a small cube. How do their numbers of corners compare?',
+      opts:[{t:'The shoebox has more, as it is longer',m:'net-cuboidmore'},'They match: each one has 8 corners',{t:'The shoebox has only 6, as it is long',m:'net-mixnames'}],a:1,
+      why:'A cuboid is a stretched cube. Stretching it adds no corners, so both have 8.'}
   ],
 
   recall:[

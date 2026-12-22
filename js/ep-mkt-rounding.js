@@ -1,12 +1,12 @@
 /* Maths Lab, World 2 "Market Day", chapter 6 (the finale): The Wobbly Scales.
    Covers C1.9.1 rounding and C1.9.2 estimates (bounds as a Brain-buster). Toy: Plum's old weighing scales and a gram strip. */
 (function(){
-PL.word({id:'rounding',w:'rounding',say:'ROUND-ing',room:'2.6',
+PL.word({id:'rounding',ur:'راؤنڈ کرنا',w:'rounding',say:'ROUND-ing',room:'2.6',
   mean:'Changing a number to a nearby, tidier one, like the nearest 10. To round 496 to the nearest 10, find the tens either side (490 and 500) and pick the nearer one: 500.',
   ex:'Rounding 493 g to the nearest 10 g gives 490 g. A number exactly halfway, like 485, rounds up to 490.',
   root:'Something round has no sharp corners. Rounding takes the sharp, awkward corners off a number and leaves a tidy one.',
   formal:'Rounding to the nearest 10 means giving the multiple of 10 that is closest. A number exactly halfway between two tens is rounded up.'});
-PL.word({id:'estimate',w:'estimate',say:'ES-tih-mate',room:'2.6',
+PL.word({id:'estimate',ur:'اندازہ',w:'estimate',say:'ES-tih-mate',room:'2.6',
   mean:'A quick answer that is close but not exact. To estimate a sum, round each number first, then work it out.',
   ex:'496 + 504 + 493 is about 500 + 500 + 490 = 1490. The estimate is 1490 g.',
   root:'To estimate is to make a sensible guess about how much, using numbers that are easy to work with.',
@@ -215,6 +215,18 @@ NEXT.episode({
       why:'247 is 3 from 250 but 7 from 240. The nearer ten is 250, so there are about 250 cars.'}
   ],
 
+  more:[
+    {type:'num',c:'rnd-nearest',q:'Round 374 g to the nearest 10 g.',a:370,unit:'g',min:0,max:1000,step:10,wrong:{'380':'rnd-up','400':'rnd-hundred'},
+      why:'374 is 4 g from 370 and 6 g from 380. The nearer ten is 370.'},
+    {c:'rnd-nearest',q:'What is 865 g rounded to the nearest 10 g?',
+      opts:[{t:'860 g, as halfway goes down',m:'rnd-halfdown'},'870 g, as halfway goes up',{t:'900 g, the nearest hundred',m:'rnd-hundred'}],a:1,
+      why:'865 is halfway between 860 and 870. Halfway rounds up, so it is 870 g.'},
+    {type:'num',c:'rnd-estimate',q:'A basket holds three fish: 302 g, 199 g and 148 g. Round each to the nearest 10 g. About how much do they weigh together?',a:650,unit:'g',min:0,max:2000,step:10,wrong:{'630':'rnd-down'},
+      why:'The weights round to 300 g, 200 g and 150 g. 300 + 200 + 150 = 650 g.'},
+    {c:'rnd-estimate',q:'Mr Plum’s old weighing scales only show tens. They show 320 g. What could be true about the bag?',
+      opts:[{t:'It must be exactly 320 g, as it shows',m:'rnd-exact'},{t:'It could be 311 g, which is near 320 g',m:'rnd-bounds'},'It could be 318 g, which rounds up to 320'],a:2,
+      why:'318 is nearer to 320 than to 310, so it shows 320 g. But 311 is nearer to 310.'}
+  ],
   recall:[
     {type:'num',c:'pct-of',q:'What is 10% of 30 crabs?',a:3,unit:'crabs',min:0,max:30,step:1,wrong:{'10':'pct-alwaysten'},
       hint:'10% is a tenth.',

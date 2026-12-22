@@ -3,12 +3,12 @@
    Next ferry to leave 14:10 = 2:10 pm: wait 25 + 10 = 35 minutes. 14:10 lands 14:40 = 2:40 pm. 16:30 = 4:30 pm. 18:45 = 6:45 pm.
    12:00 midday, 00:00 midnight. 23:55 + 5 minutes = 00:00. */
 (function(){
-PL.word({id:'twenty-four-hour-clock',w:'24-hour clock',say:'twenty-four hour clock',room:'5.3',
+PL.word({id:'twenty-four-hour-clock',ur:'چوبیس گھنٹے والی گھڑی',w:'24-hour clock',say:'twenty-four hour clock',room:'5.3',
   mean:'A way of telling the time that counts all 24 hours of the day without starting again at midday. After 12:00 it goes on: 13:00, 14:00, 15:00, up to 23:59. Then 00:00 starts a new day.',
   ex:'The ferry board says 13:20. Take away 12 and it is 1:20 in the afternoon, or 1:20 pm.',
   root:'Twenty-four is how many hours a day has. Clock comes from an old word for a bell, because the first clocks rang bells.',
   formal:'The 24-hour clock gives each time of day one four-digit time, so "am" and "pm" are not needed.'});
-PL.word({id:'timetable',w:'timetable',say:'TIME-tay-bul',room:'5.3',
+PL.word({id:'timetable',ur:'ٹائم ٹیبل',w:'timetable',say:'TIME-tay-bul',room:'5.3',
   mean:'A table that lists when things happen, such as when each ferry leaves and lands. You find one trip by reading along its row.',
   ex:'On the ferry timetable, the row 14:10 and 14:40 is one trip: it leaves at 14:10 and lands at 14:40.',
   root:'It is a table of times. Table comes from a Latin word for a flat board.',
@@ -252,6 +252,18 @@ NEXT.episode({
       opts:['01:30, after passing midnight',{t:'25:30, as the hours count up',m:'tim-midnight'},{t:'19:30, by counting backwards'}],a:0,
       hint:'Add one hour at a time. What comes after 23:30?',
       why:'22:30 + 1 hour = 23:30, + 1 hour = 00:30 (midnight passed, a new day), + 1 hour = 01:30.'}
+  ],
+  more:[
+    {type:'num',c:'tim-24',q:'Supper is at 6 o’clock in the evening. On the 24-hour clock, what number comes before the two dots?',a:18,min:0,max:30,step:1,wrong:{'6':'tim-am','16':'tim-take10'},hint:'After midday, add 12.',
+      why:'6 in the evening is 6 hours after midday: 6 + 12 = 18, so supper is at 18:00.'},
+    {c:'tim-24',q:'A sign says the lighthouse shop shuts at 17:15. When is that on a 12-hour clock?',
+      opts:[{t:'7:15 pm',m:'tim-take10'},{t:'5:15 am',m:'tim-am'},'5:15 pm'],a:2,
+      why:'17 − 12 = 5. It is after midday, so the shop shuts at 5:15 pm.'},
+    {type:'num',c:'tim-durations',q:'A puppet show starts at 15:35 and ends at 16:20. How many minutes does it last?',a:45,unit:'minutes',min:0,max:120,step:5,wrong:{'85':'tim-hundred'},hint:'Count on to 16:00, then on to 16:20.',
+      why:'15:35 to 16:00 is 25 minutes, then 20 more: 45 minutes.'},
+    {c:'tim-durations',q:'One row of a ferry timetable reads 09:20 and then 09:55. What do the two times mean?',
+      opts:['It leaves at 09:20 and lands at 09:55',{t:'It lands at 09:20 and leaves at 09:55',m:'tim-row'},{t:'Two ferries leave: 09:20 and 09:55',m:'tim-row'}],a:0,
+      why:'Read along the row. The ferry leaves at the first time and lands at the second.'}
   ],
   recall:[
     {c:'qud-read',q:'On the town map, which point is left 3 and down 1?',

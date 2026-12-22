@@ -1,7 +1,7 @@
 /* Maths Lab, World 4 "The Summer Fair", chapter 2: Who Likes What?
    Builds toward C1.2 Venn diagrams (two sets, no notation). Toy: sort (cards into the four places of two hoops). */
 (function(){
-PL.word({id:'venn-diagram',w:'Venn diagram',say:'VEN DY-uh-gram',room:'4.2',
+PL.word({id:'venn-diagram',ur:'وین ڈایاگرام',w:'Venn diagram',say:'VEN DY-uh-gram',room:'4.2',
   mean:'A picture with overlapping hoops inside a box. Each hoop holds one kind of thing, the overlap holds things that are both, and the rest of the box holds things that are neither.',
   ex:'In our Venn diagram, Pip’s card sits in the overlap of the boats hoop and the kites hoop.',
   root:'Named after John Venn, who drew them in 1880.',
@@ -125,6 +125,18 @@ NEXT.episode({
       why:'The 2 in the overlap are in both counts, so 5 + 6 counts them twice. 11 − 2 = 9 people like boats or kites, and 9 + 1 = 10.'}
   ],
 
+  more:[
+    {c:'ven-hoops',q:'The hoops are “likes tea” and “likes milk”. A card is in the overlap. What does that person like?',
+      opts:['Both tea and milk',{t:'Neither tea nor milk',m:'ven-overlapneither'},'Tea, but not milk'],a:0,
+      why:'The overlap is inside both hoops. So that person likes tea and milk.'},
+    {c:'ven-hoops',q:'The hoops are “swims” and “rides a bike”. A card is in “swims only”. What do you know about that person?',
+      opts:[{t:'Swims, and may ride a bike too',m:'ven-onlymeans'},'Swims, but does not ride a bike','Rides a bike, but does not swim'],a:1,
+      why:'“Swims only” means swims and not the other thing. Someone who does both goes in the overlap.'},
+    {type:'num',c:'ven-count',q:'Art only has 6 children, both art and music has 3, and music only has 4. How many children like music?',a:7,unit:'children',min:0,max:20,step:1,wrong:{'4':'ven-noboth'},
+      why:'The music hoop holds “music only” and the overlap: 4 + 3 = 7.'},
+    {type:'num',c:'ven-count',q:'7 children like soup and 5 like rice. 2 of these children like both. How many children are inside the hoops?',a:10,unit:'children',min:0,max:25,step:1,wrong:{'12':'ven-addhoops'},
+      why:'7 + 5 = 12 counts the 2 in the overlap twice. Take them away once: 12 − 2 = 10.'}
+  ],
   recall:[
     {type:'num',c:'tly-tally',q:'A tally shows 3 gates and 1 stick. How many?',a:16,min:0,max:25,step:1,wrong:{'13':'tly-gate4','19':'tly-gate6'},hint:'Count the gates in fives, then add the stick.',
       why:'Each gate is 5: 5, 10, 15. Then 1 more stick makes 16.'},

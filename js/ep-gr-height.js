@@ -2,12 +2,12 @@
    Toy numbers (scripted): minutes since 13:50 -> metres: 0:20, 10:60, 20:100, 30:120, 40:100, 50:60, 60:40.
    Highest 120 m at 30 minutes; last 40 m at 60 minutes. Read between: 15 -> 80, 45 -> 80, 5 -> 40, 25 -> 110, 35 -> 110, 55 -> 50 (the Read at minute stepper moves in 5s). */
 (function(){
-PL.word({id:'line-graph',w:'line graph',say:'LINE graf',room:'5.4',
+PL.word({id:'line-graph',ur:'لائن گراف',w:'line graph',say:'LINE graf',room:'5.4',
   mean:'A picture of numbers that change, made of dots joined by lines. Time goes across and the amount goes up, so you can see it rise, peak and sink.',
   ex:'The line graph of Nimbus went up to a peak at 30 minutes and then sank.',
   root:'Graph comes from a Greek word meaning "to write" or "to draw". A line graph is drawn with a line.',
   formal:'A line graph plots data against time and joins the points in order.'});
-PL.word({id:'plot',w:'plot',say:'PLOT',room:'5.4',
+PL.word({id:'plot',ur:'گراف پر نقطہ لگانا',w:'plot',say:'PLOT',room:'5.4',
   mean:'To mark a dot on a graph for one row of a table. You go across to the time, then up to the height, and put the dot where they meet.',
   ex:'Pip plotted 60 minutes and 40 m: across to 60, up to 40, and a dot.',
   root:'Plot is an old English word for a small patch of ground. A plot on a graph is a small marked spot.',
@@ -230,6 +230,18 @@ NEXT.episode({
     {type:'num',c:'hgt-between',hard:true,q:'From 20 to 30 minutes Nimbus rose from 100 m to 120 m. How many metres did it rise each minute?',a:2,unit:'m',min:0,max:20,step:1,
       hint:'20 m shared between 10 minutes.',
       why:'120 − 100 = 20 m in 10 minutes. 20 ÷ 10 = 2 m each minute.'}
+  ],
+  more:[
+    {type:'num',c:'hgt-plot',q:'A graph’s height lines go up in 50s. A dot sits on the 3rd line above 0. How high is it, in metres?',a:150,unit:'m',min:0,max:400,step:10,
+      why:'The lines read 50, 100, 150. The dot is 150 m high.'},
+    {c:'hgt-plot',q:'A tank’s water is 80 cm deep at 2 minutes, 30 cm at 5 and 60 cm at 9. Which dots do you join first?',
+      opts:[{t:'Minute 5 to minute 9, lowest first',m:'hgt-joinorder'},'Minute 2 to minute 5, in time order',{t:'Minute 2 to minute 9, deepest first',m:'hgt-joinorder'}],a:1,
+      why:'Join dots in time order: 2 minutes, then 5, then 9. That shows what really happened.'},
+    {type:'num',c:'hgt-between',q:'A lift was 30 m up at 0 seconds and 90 m up at 10 seconds, rising steadily. About how high at 5 seconds, in metres?',a:60,unit:'m',min:0,max:200,step:10,
+      why:'5 seconds is halfway in time. Halfway between 30 m and 90 m is 60 m.'},
+    {c:'hgt-between',q:'A drone goes up past 40 m to a top, then comes back to the ground. Is it at 40 m a second time?',
+      opts:[{t:'No, each height happens only once',m:'hgt-onlyonce'},'Yes, but only at the very top','Yes, it passes it coming down'],a:2,
+      why:'To get back to the ground it must pass 40 m again. The same height comes at two times.'}
   ],
   recall:[
     {c:'tim-24',q:'What is 16:20 in 12-hour time?',

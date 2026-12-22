@@ -1,12 +1,12 @@
 /* Maths Lab, World 2 "Market Day", chapter 4: Nibs and the Bigger Half.
    Covers C1.5 (order quantities, the signs < and >). Toy: a sort board (less than, exactly, more than a half). */
 (function(){
-PL.word({id:'greater-than',w:'greater than',say:'GRAY-ter than',room:'2.4',
+PL.word({id:'greater-than',ur:'سے بڑا',w:'greater than',say:'GRAY-ter than',room:'2.4',
   mean:'Bigger than. The sign > means "greater than": its open side faces the bigger number.',
   ex:'504 g > 500 g, so 504 g is greater than 500 g.',
   root:'"Great" is an old word for "big", so "greater" means "bigger". The sign > is a mouth that opens towards the bigger number.',
   formal:'7 > 3 means 7 is greater than 3. The wide, open end of the sign faces the larger quantity.'});
-PL.word({id:'less-than',w:'less than',say:'LESS than',room:'2.4',
+PL.word({id:'less-than',ur:'سے چھوٹا',w:'less than',say:'LESS than',room:'2.4',
   mean:'Smaller than. The sign < means "less than": its open side faces the bigger number.',
   ex:'496 g < 500 g, so 496 g is less than 500 g.',
   root:'"Less" means "not as much". In 496 g < 500 g, the mouth opens towards the 500 g, the bigger one.',
@@ -137,6 +137,20 @@ NEXT.episode({
       opts:['Bottle B: 45 hundredths is more than 30',{t:'Bottle A: 0.3 is shorter, so bigger',m:'cmp-shorter'},'They hold the same'],a:0,
       hint:'Write 0.3 as 0.30, like 30p, and compare with 45p.',
       why:'0.3 = 0.30, which is 30 hundredths. 0.45 is 45 hundredths. 45 is more, so Bottle B holds more.'}
+  ],
+
+  more:[
+    {type:'num',c:'cmp-half',q:'A tray bake is cut into 14 equal pieces. What is the smallest number of pieces that is more than a half?',a:8,unit:'pieces',min:0,max:20,step:1,
+      why:'Half of 14 is 7. To be more than a half you need more than 7, so the smallest number is 8.'},
+    {c:'cmp-half',q:'Which of these fractions is more than a half?',
+      opts:[{t:'9/20, as 20 is a big number',m:'cmp-bigbottom'},'7/12, as half of 12 is 6','5/10, as half of 10 is 5'],a:1,
+      why:'Half of 12 is 6, and 7 is more than 6. Half of 20 is 10, so 9/20 is less than a half. 5/10 is exactly a half.'},
+    {c:'cmp-signs',q:'Which of these is written correctly?',
+      opts:[{t:'305 > 350',m:'cmp-signflip'},{t:'350 < 305',m:'cmp-signflip'},'305 < 350'],a:2,
+      why:'350 is the bigger number, so the open side of the sign must face 350.'},
+    {type:'fill',c:'cmp-signs',q:'793 ___ 739. Which sign goes in the gap?',
+      bank:['>',{t:'<',m:'cmp-signflip'},'='],a:'>',
+      why:'793 is bigger than 739, and the open side of > faces the bigger number.'}
   ],
 
   recall:[

@@ -3,17 +3,17 @@
    lopsided 6 -> 0,1,1,0,0,4 (throws 6 6 2 6 6 3); lopsided 60 -> 6,5,7,6,6,30; lopsided 600 -> 60,62,58,61,59,300.
    Expected: 1, 10, 100 for every set (throws / 6). */
 (function(){
-PL.word({id:'fair-dice',w:'fair dice',say:'fair DICE',room:'4.6',
+PL.word({id:'fair-dice',ur:'منصفانہ پانسہ',w:'fair dice',say:'fair DICE',room:'4.6',
   mean:'A dice where every number has the same chance, 1 out of 6. Over many throws, every number comes up about equally often.',
   ex:'The golden dice gave about 100 of each number in 600 throws, so it is a fair dice.',
   root:'"Fair" is a very old English word. One of its meanings is even-handed: a fair dice plays no favourites.',
   formal:'A fair dice is one where all outcomes are equally likely.'});
-PL.word({id:'bias',w:'bias',say:'BY-us',room:'4.6',
+PL.word({id:'bias',ur:'جانب داری',w:'bias',say:'BY-us',room:'4.6',
   mean:'When a dice or a game favours some outcomes more than others. A biased dice lands on one number more often than the rest.',
   ex:'The old wooden dice has a bias: it lands on 6 about half the time.',
   root:'From an old French word that meant slanting or sideways, like a ball that rolls to one side.',
   formal:'Bias is when the outcomes are not equally likely.'});
-PL.word({id:'expected-frequency',w:'expected frequency',say:'ex-PEK-tid FREE-kwen-see',room:'4.6',
+PL.word({id:'expected-frequency',ur:'متوقع تعداد',w:'expected frequency',say:'ex-PEK-tid FREE-kwen-see',room:'4.6',
   mean:'How many times you expect something to happen. For a fair dice, it is the number of throws shared by 6. Real counts land near it, not exactly on it.',
   ex:'In 600 throws of a fair dice, the expected frequency of each number is 600 ÷ 6 = 100.',
   root:'Expected means looked forward to. Frequency comes from a Latin word meaning crowded or often.',
@@ -210,6 +210,18 @@ NEXT.episode({
     {c:'frq-fair',hard:true,q:'The lopsided dice showed 6 in 300 of its 600 throws. About what chance of a 6 is that?',
       opts:['About 1 out of 2, half the throws','1 out of 6, like any dice',{t:'About 300, the number of sixes',m:'prb-count'}],a:0,
       why:'300 out of 600 is a half. A fair dice gives about 100 out of 600, so this dice is biased.'}
+  ],
+  more:[
+    {type:'num',c:'frq-expect',q:'A fair dice is thrown 120 times. About how many 4s do you expect?',a:20,unit:'fours',min:0,max:100,step:1,wrong:{'6':'frq-faces'},
+      why:'Share the 120 throws between the 6 numbers: 120 ÷ 6 = 20.'},
+    {c:'frq-expect',q:'A fair dice has just shown three 5s in a row. What is the chance of a 5 next time?',
+      opts:[{t:'Less than 1 in 6: 5 has had its turns',m:'frq-due'},'It is still 1 in 6, as on every throw',{t:'More than 1 in 6: 5 is on a run',m:'frq-predict'}],a:1,
+      why:'The dice has no memory. Every throw starts fresh, so each number is still 1 in 6.'},
+    {c:'frq-fair',q:'Bilal says a dice looks fair. Aisha threw it 600 times and got 240 ones. Who should you trust?',
+      opts:[{t:'Bilal: it looks normal, so it is fair',m:'frq-biaslook'},'Bilal: counts never come out exact','Aisha: many throws show it favours 1'],a:2,
+      why:'A fair dice gives about 100 ones in 600 throws. 240 is much more than a small wobble. A biased dice can look normal.'},
+    {type:'num',c:'frq-fair',q:'A dice showed 3 in 250 of 600 throws. How many more 3s is that than you expect from a fair dice?',a:150,unit:'more threes',min:0,max:400,step:10,
+      why:'A fair dice gives about 600 ÷ 6 = 100 threes. 250 − 100 = 150 more, so it looks biased.'}
   ],
   recall:[
     {c:'avg-middle',q:'Scores at the hoopla: 3, 9, 5, 5, 7. Which score is the mode?',

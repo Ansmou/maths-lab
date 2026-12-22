@@ -3,17 +3,17 @@
    gap between old H (across 5) and new T (across 7) is 2. Quarter turns clockwise about H: one T (5,8) S (7,4); two T (9,4) S (5,2);
    three T (5,0) S (3,4); four back. One anticlockwise = three clockwise. */
 (function(){
-PL.word({id:'translation',w:'translation',say:'trans-LAY-shun',room:'7.2',
+PL.word({id:'translation',ur:'شکل کو سرکانا',w:'translation',say:'trans-LAY-shun',room:'7.2',
   mean:'A slide. Every corner of the shape moves the same number of squares across and the same number of squares up or down. The shape does not turn, flip or change size.',
   ex:'The Comet on the flagpole is a translation of the pattern: 6 squares right and 2 squares up.',
   root:'From a Latin word meaning carried across.',
   formal:'A translation moves every point of a shape the same distance in the same direction.'});
-PL.word({id:'rotation',w:'rotation',say:'roh-TAY-shun',room:'7.2',
+PL.word({id:'rotation',ur:'شکل کو گھمانا',w:'rotation',say:'roh-TAY-shun',room:'7.2',
   mean:'A turn of a shape about one fixed point, the centre. To describe it, say the centre, how far it turns and which way.',
   ex:'The Comet on the kids’ tent is the pattern turned a quarter turn clockwise about the pin at H.',
   root:'From the Latin word for a wheel.',
   formal:'A rotation turns a shape through a given angle about a fixed point called the centre of rotation.'});
-PL.word({id:'clockwise',w:'clockwise',say:'KLOK-wyze',room:'7.2',
+PL.word({id:'clockwise',ur:'گھڑی وار',w:'clockwise',say:'KLOK-wyze',room:'7.2',
   mean:'The way the hands of a clock go round. The other way is called anticlockwise.',
   ex:'A clock hand pointing at 9 turns a quarter turn clockwise to point at 12.',
   root:'Made from clock and wise, an old word for way: the way a clock goes.',
@@ -336,6 +336,18 @@ NEXT.episode({
     {c:'mov-slide',hard:true,uses:['translation'],q:'A slide can be written as a column vector: a pair of numbers with across on top and up underneath. One has −3 on top and 1 underneath. Which slide is it?',
       opts:['3 left, 1 up',{t:'1 left and 3 up',m:'mov-acrossup'},'3 right and 1 up'],a:0,
       why:'Top: −3, so 3 squares left. Bottom: 1, so 1 square up.'}
+  ],
+  more:[
+    {type:'num',c:'mov-slide',q:'A shape slides. One corner goes from across 3, up 8 to across 12, up 5. How many squares right did the shape slide?',a:9,unit:'squares',min:0,max:20,step:1,wrong:{'3':'mov-acrossup'},hint:'Look only at the across numbers.',
+      why:'Across went from 3 to 12: 9 squares right. The up numbers tell you it also went 3 down.'},
+    {c:'mov-slide',q:'One corner of a tile slides from across 2, up 1 to across 5, up 6. Which slide is it?',
+      opts:[{t:'5 right and 3 up',m:'mov-acrossup'},'3 right and 5 up',{t:'5 right and 6 up'}],a:1,
+      why:'Across 2 to 5 is 3 right. Up 1 to 6 is 5 up. Say across first.'},
+    {c:'mov-turn',q:'An arrow points to the right. Give it a quarter turn anticlockwise. Where does it point now?',
+      opts:[{t:'Straight down',m:'mov-clock'},{t:'To the left'},'Straight up'],a:2,
+      why:'Anticlockwise goes the other way from clock hands: from pointing at 3 up to pointing at 12.'},
+    {type:'num',c:'mov-turn',q:'A shape makes a half turn and then a quarter turn, both clockwise about the same pin. How many degrees has it turned in all?',a:270,unit:'degrees',min:0,max:720,step:30,hint:'A half turn is 180°. A quarter turn is 90°.',
+      why:'180 + 90 = 270 degrees.'}
   ],
   recall:[
     {type:'num',c:'ref-line',q:'An upright mirror line. A corner is 3 squares to its left. How many squares right of the line is its reflection?',a:3,unit:'squares',min:0,max:8,step:1,wrong:{'1':'ref-distance','6':'ref-double'},hint:'Same distance, other side.',

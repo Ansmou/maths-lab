@@ -1,12 +1,12 @@
 /* Maths Lab, World 3 "The Sandcastle Contest", chapter 3 (room 3.3): Towels on the Sand. Area by counting 1 m towels, then rows x towels.
    Toy numbers (12 m of rope): 1x5 -> 5, 2x4 -> 8, 3x3 -> 9, 4x2 -> 8, 5x1 -> 5. Others: 4x3 -> 12, 6x4 -> 24, 6x5 -> 30. */
 (function(){
-PL.word({id:'area',w:'area',say:'AIR-ee-uh',room:'3.3',
+PL.word({id:'area',ur:'رقبہ',w:'area',say:'AIR-ee-uh',room:'3.3',
   mean:'How much flat surface a shape covers. You count it in squares, like towels laid edge to edge with no gaps.',
   ex:'Nine towels cover Team Starfish’s plot, so its area is 9 square metres.',
   root:'From a Latin word meaning an open, flat space.',
   formal:'Area is the amount of surface inside a 2D shape, measured in square units.'});
-PL.word({id:'square-metre',w:'square metre',say:'SKWAIR MEE-ter',room:'3.3',
+PL.word({id:'square-metre',ur:'مربع میٹر',w:'square metre',say:'SKWAIR MEE-ter',room:'3.3',
   mean:'The area of a square that is 1 metre long and 1 metre wide. It is written m². One towel covers one square metre.',
   ex:'A plot covered by 9 towels has an area of 9 square metres, or 9 m².',
   root:'A metre is the unit of length. A square metre is a square with sides of one metre.',
@@ -228,6 +228,19 @@ NEXT.episode({
     {type:'num',c:'are-rows',transfer:true,q:'A wall is 5 m wide and 2 m high. One tin of paint covers 1 square metre. How many tins cover the wall?',a:10,unit:'tins',min:0,max:20,step:1,wrong:{'14':'are-perimeter','7':'are-addsides'},
       hint:'Imagine the wall cut into 1 m squares.',
       why:'2 rows of 5 squares make 2 × 5 = 10 square metres, so 10 tins. Adding the sides gives 14, which is a length, not an area.'}
+  ],
+
+  more:[
+    {type:'num',c:'are-cover',q:'A shape is covered with 1 m² towels, with no gaps and no overlaps. One patch takes 4 towels and the rest takes 9. What is its area?',a:13,unit:'m²',min:0,max:40,step:1,
+      why:'Area is how many squares cover the whole shape: 4 + 9 = 13 square metres.'},
+    {c:'are-cover',q:'Shape A is made of 10 squares and Shape B of 12 squares, all the same size. Shape A has a longer fence round it. Which has the bigger area?',
+      opts:[{t:'Shape A, as it has more fence round it',m:'are-perimeter'},'Shape B, as it is made of more squares','They match, as both are made of squares'],a:1,
+      why:'Area counts the squares, and 12 is more than 10. The fence only tells you the distance round.'},
+    {type:'num',c:'are-rows',q:'Towels of 1 m² are laid in 4 rows, with 7 towels in each row. What area do they cover?',a:28,unit:'m²',min:0,max:60,step:1,wrong:{'11':'are-addsides'},
+      why:'4 rows of 7 towels make 4 × 7 = 28 square metres.'},
+    {c:'are-rows',q:'A beach plot is 6 m by 5 m. A rock fills a 2 m by 2 m corner. Which sum gives the area left for towels?',
+      opts:[{t:'6 × 5 = 30 m²',m:'are-lshape'},{t:'11 − 4 = 7 m²',m:'are-addsides'},'30 − 4 = 26 m²'],a:2,
+      why:'The whole plot is 6 × 5 = 30 m². The rock covers 2 × 2 = 4 m², so take that away: 26 m².'}
   ],
 
   recall:[

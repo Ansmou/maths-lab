@@ -2,12 +2,12 @@
    Toy numbers: triangle 1 (the Comet triangle) 40 + 110 + 30 = 180; triangle 2 90 + 60 + 30; triangle 3 70 + 50 + 60; triangle 4 20 + 20 + 140;
    every triangle 180. Kite shape 80 + 110 + 60 + 110 = 360, cut top to bottom into two triangles 180 + 180 = 360. */
 (function(){
-PL.word({id:'degree',w:'degree',say:'dih-GREE',room:'7.3',
+PL.word({id:'degree',ur:'ڈگری',w:'degree',say:'dih-GREE',room:'7.3',
   mean:'A small step of turn, written with a little circle: °. There are 360 degrees in a full turn, 180° in a half turn and 90° in a quarter turn.',
   ex:'The three torn corners made 40° + 110° + 30° = 180°, a half turn.',
   root:'From a Latin word meaning "a step".',
   formal:'A degree is a unit for measuring angles. A full turn is 360 degrees. (Temperature has degrees too, but that is a different use.)'});
-PL.word({id:'quadrilateral',w:'quadrilateral',say:'kwod-rih-LAT-er-ul',room:'7.3',
+PL.word({id:'quadrilateral',ur:'چار ضلعی شکل',w:'quadrilateral',say:'kwod-rih-LAT-er-ul',room:'7.3',
   mean:'A flat shape with four straight sides. Squares, rectangles and Ottoline’s kite shape are all quadrilaterals. Its four corners make 360°.',
   ex:'Ottoline’s kite shape is a quadrilateral: cut corner to corner it makes two triangles, so its corners make 180° + 180° = 360°.',
   root:'From Latin words for "four sides".',
@@ -246,7 +246,7 @@ NEXT.episode({
     {type:'teach',c:'tri-sum',q:'Nibs points at a HUGE triangle. He says: "Its corners must make more than 180°! Squawk." What do you tell him?',
       opts:['No: big or small, the corners still make 180°',{t:'Yes, a bigger triangle has more degrees',m:'tri-bigger'},{t:'No: every triangle makes 360° in all',m:'tri-360'}],a:0,
       why:'Corners measure turn, not size. Tear the corners off a huge triangle or a tiny one and they still fit a straight line: 180°.'},
-    {type:'num',c:'tri-line',q:'Three angles fit round a point. Two are 150° and 120°. How big is the third?',a:90,unit:'°',min:70,max:110,step:10,hint:'All the way round is 360°. Count on from 270.',
+    {type:'num',c:'tri-line',q:'Three angles fit round a point. Two are 150° and 120°. How big is the third?',a:90,unit:'°',min:0,max:180,step:10,hint:'All the way round is 360°. Count on from 270.',
       why:'150 + 120 = 270. From 270 to 360 is 90.'},
     {c:'tri-sum',q:'A kite shape has corners of 70°, 120°, 50° and 120°. What do they add up to?',
       opts:['360°, two lots of 180°',{t:'180°, like a triangle',m:'tri-quad180'},{t:'It depends on its size'}],a:0,
@@ -261,6 +261,18 @@ NEXT.episode({
       why:'The two angles share a straight line: 180°. From 70 to 180 is 110.'},
     {type:'num',c:'tri-sum',hard:true,q:'A triangle has one corner of 40°. Its other two corners are equal. How big is each?',a:70,unit:'°',min:50,max:90,step:10,hint:'Take 40 from 180, then share what is left between two corners.',
       why:'180 − 40 = 140, and 140 ÷ 2 = 70.'}
+  ],
+  more:[
+    {type:'num',c:'tri-line',q:'Three angles sit side by side on a straight line. Two are 45° and 75°. How big is the third?',a:60,unit:'°',min:0,max:360,step:5,wrong:{'240':'tri-linepoint','300':'tri-addon'},hint:'A straight line is 180°.',
+      why:'45 + 75 = 120. From 120 to 180 is 60.'},
+    {c:'tri-line',q:'A round pie is cut from its middle into 6 equal slices. How big is the angle at the tip of each slice?',
+      opts:[{t:'30°, as 6 × 30 = 180',m:'tri-linepoint'},'60°, as 6 × 60 = 360',{t:'6°, as there are 6 slices'}],a:1,
+      why:'The tips go all the way round a point, so they make 360°. 6 × 60 = 360.'},
+    {type:'num',c:'tri-sum',q:'A triangle has corners of 35° and 65°. How big is the third corner?',a:80,unit:'°',min:0,max:360,step:5,wrong:{'260':'tri-360'},hint:'All three corners make 180°.',
+      why:'35 + 65 = 100. From 100 to 180 is 80.'},
+    {c:'tri-sum',q:'A square of paper is cut from corner to corner into two triangles. What do the three corners of ONE triangle add up to?',
+      opts:[{t:'360°, like the whole square',m:'tri-360'},{t:'90°, as it has a square corner'},'180°, like any triangle'],a:2,
+      why:'Each piece is a triangle, and the corners of every triangle make 180°.'}
   ],
   recall:[
     {type:'num',c:'mov-slide',q:'A flag covers across 1 to 3. A slid copy covers across 7 to 9. How many squares right did it slide?',a:6,unit:'squares',min:0,max:10,step:1,wrong:{'4':'mov-gap'},hint:'Follow the left edge.',

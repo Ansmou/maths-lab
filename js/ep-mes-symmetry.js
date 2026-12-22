@@ -3,12 +3,12 @@
    Toy numbers: fish 1 line, order 1; square 4 lines, order 4; rectangle 2 lines, order 2 (corner lines do not match);
    starfish 5 lines, order 5; windmill 0 lines, order 4. */
 (function(){
-PL.word({id:'line-of-symmetry',w:'line of symmetry',say:'LYNE of SIM-uh-tree',room:'3.5',
+PL.word({id:'line-of-symmetry',ur:'تشاکل کا خط',w:'line of symmetry',say:'LYNE of SIM-uh-tree',room:'3.5',
   mean:'A fold line that splits a shape into two halves that match exactly. A mirror stood on the line shows the whole shape again.',
   ex:'A square tower top has a line of symmetry straight down the middle.',
   root:'Symmetry comes from Greek words meaning measured together: both sides have the same measure.',
   formal:'A line of symmetry divides a shape into two parts that are mirror images of each other.'});
-PL.word({id:'rotational-symmetry',w:'rotational symmetry',say:'roh-TAY-shun-ul SIM-uh-tree',room:'3.5',
+PL.word({id:'rotational-symmetry',ur:'گردشی تشاکل',w:'rotational symmetry',say:'roh-TAY-shun-ul SIM-uh-tree',room:'3.5',
   mean:'A shape has it if it looks exactly the same at some places while you spin it. The number of times it looks the same in one full turn is its order.',
   ex:'A square looks the same 4 times in one full turn, so its order of rotational symmetry is 4.',
   root:'Rotational comes from the Latin word for a wheel. The shape spins like a wheel.',
@@ -237,6 +237,19 @@ NEXT.episode({
       opts:['A, when folded down the middle',{t:'F, folded across the middle',m:'sym-nearly'},{t:'G, which is round, so it matches'}],a:0,
       why:'Fold the letter A down the middle and both halves match. Fold F across the middle and the top arm has nothing to match it. G has no matching fold either.'}
   ],
+  more:[
+    {type:'num',c:'sym-line',q:'A square and a long, thin rectangle are cut from card. How many more lines of symmetry does the square have than the rectangle?',a:2,unit:'lines',min:0,max:10,step:1,wrong:{'0':'sym-diagonal'},
+      why:'The square has 4 lines. The rectangle has only 2, because its corner folds do not match. 4 − 2 = 2.'},
+    {c:'sym-line',q:'Aisha folds a paper fish. Both halves match, except for one small fin on one side. Is that fold a line of symmetry?',
+      opts:[{t:'Yes, as most of it matches',m:'sym-nearly'},'No, because the fin has no partner',{t:'Yes, as long as the fin is small',m:'sym-nearly'}],a:1,
+      why:'On a line of symmetry, every part has a partner on the other side. Nearly matching is not matching.'},
+    {type:'num',c:'sym-turn',q:'A sand wheel has 12 equal spokes, spread evenly. What is its order of rotational symmetry?',a:12,min:0,max:30,step:1,wrong:{'13':'sym-countstart'},
+      why:'In one full turn the wheel looks the same 12 times, once for each spoke. The start and the finish count only once.'},
+    {c:'sym-turn',q:'A toy windmill has 3 sails, spread evenly and all leaning the same way. How many times does it match in one full turn?',
+      opts:[{t:'4 times, as the start counts too',m:'sym-countstart'},{t:'0 times: no fold lines',m:'sym-linesorder'},'3 times, once for each sail'],a:2,
+      why:'Each sail takes one turn at each place, so it matches 3 times. The start and finish count once.'}
+  ],
+
   recall:[
     {c:'ang-turn',q:'A clock hand goes from 12 to 6. What turn is that?',
       opts:['A half turn round',{t:'A quarter turn round',m:'ang-halfquarter'},'A full turn round'],a:0,

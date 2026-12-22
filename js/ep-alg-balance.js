@@ -3,7 +3,7 @@
    Toy numbers: P1 bag + 5 vs 17 -> 5 off both, bag alone vs 12, bag holds 12. P2 bag + 3 vs 9 -> 3 off both, bag vs 6, bag holds 6.
    P3 two bags + 2 vs 14 -> 2 off both, two bags vs 12, 6 each. The toy treats every cherry as the same weight and the paper bag as weightless. */
 (function(){
-PL.word({id:'solve',w:'solve',say:'SOLV',room:'6.5',
+PL.word({id:'solve',ur:'حل کرنا',w:'solve',say:'SOLV',room:'6.5',
   mean:'To find the hidden number in a puzzle. On the tray, you take the same loose things off both sides until the bag is alone, and the other side shows what is in it.',
   ex:'We took 5 cherries off both sides, and the bag balanced 12 cherries. That solved the puzzle.',
   root:'From a Latin word meaning "to loosen" or "to untie", like undoing a knot.',
@@ -223,6 +223,18 @@ NEXT.episode({
       why:'Take 4 off both sides. The tin is alone, and 13 − 4 = 9.'},
     {type:'num',c:'bal-solve',hard:true,q:'Two same bags and 4 cherries balance 16 cherries. How many cherries are in each bag?',a:6,unit:'cherries',min:0,max:20,step:1,wrong:{'12':'bal-twobags'},hint:'Take the 4 loose cherries off both sides first.',
       why:'Take 4 off both sides: two bags balance 12. Share 12 between 2 bags: 6 each.'}
+  ],
+  more:[
+    {c:'bal-same',q:'Juno’s tray is level. Which move keeps it level?',
+      opts:[{t:'Add 6 grapes to the left only',m:'bal-oneside'},{t:'Add 6 left, take 6 off the right',m:'bal-addside'},'Add 6 grapes to each of the sides'],a:2,
+      why:'Adding the same to both sides keeps the weights matching. Changing just one side, or both in different ways, tips the tray.'},
+    {type:'num',c:'bal-same',q:'A tray is level and all the shells weigh the same. The left has 8 shells and then 5 more. The right has only shells. How many are on the right?',a:13,unit:'shells',min:0,max:30,step:1,
+      why:'Level means both sides weigh the same. The left has 8 + 5 = 13 shells, so the right has 13 too.'},
+    {type:'num',c:'bal-solve',q:'A jar and 9 shells balance 24 shells. The shells all weigh the same. How many shells does the jar weigh as much as?',a:15,unit:'shells',min:0,max:40,step:1,wrong:{'33':'bal-addall','24':'bal-bagall'},hint:'Take 9 off both sides.',
+      why:'Take 9 shells off both sides. The jar is alone, and 24 − 9 = 15.'},
+    {c:'bal-solve',q:'A bag and 8 marbles balance 20 marbles. How do you find what the bag holds?',
+      opts:[{t:'Add the 8 marbles on to the 20',m:'bal-addall'},'Take 8 loose marbles off both sides',{t:'Say the bag holds all 20 marbles',m:'bal-bagall'}],a:1,
+      why:'Take 8 off both sides so the bag is alone. It balances 20 − 8 = 12 marbles.'}
   ],
   recall:[
     {c:'fnm-inverse',q:'What undoes "− 6"?',

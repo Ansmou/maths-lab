@@ -2,22 +2,22 @@
    Toy numbers: hoopla scores in queue order Pip 5, Juno 7, Nibs 3, Dot 8, Orla 12, Plum 3, Hector 4. Total 42; lined up 3 3 4 5 7 8 12;
    median 5 (Pip), most common 3 (twice), range 12 - 3 = 9, levelled 7 towers of 6 (9 cubes move: 12 gives 6, 8 gives 2, 7 gives 1). */
 (function(){
-PL.word({id:'median',w:'median',say:'MEE-dee-un',room:'4.5',
+PL.word({id:'median',ur:'درمیانی عدد',w:'median',say:'MEE-dee-un',room:'4.5',
   mean:'The middle score when you line the scores up from smallest to biggest. With seven scores, it is the fourth one.',
   ex:'Lined up, the middle tower had 5 cubes, so the median was 5.',
   root:'From a Latin word meaning "in the middle".',
   formal:'The median is the middle value of a set of data that has been put in order.'});
-PL.word({id:'mode',w:'mode',say:'MOHD',room:'4.5',
+PL.word({id:'mode',ur:'عادہ',w:'mode',say:'MOHD',room:'4.5',
   mean:'The score that comes up most often. It is the score itself, not how many times it came up.',
   ex:'Two players scored 3, and every other score came up once, so the mode was 3.',
   root:'From a French word meaning "fashion": the most popular one.',
   formal:'The mode is the value that occurs most often in a set of data.'});
-PL.word({id:'range',w:'range',say:'RAYNJ',room:'4.5',
+PL.word({id:'range',ur:'سعت',w:'range',say:'RAYNJ',room:'4.5',
   mean:'How spread out the scores are: the biggest score take away the smallest score.',
   ex:'The best score was 12 and the lowest was 3, so the range was 12 − 3 = 9.',
   root:'From an old French word for a row or a line of things.',
   formal:'The range is the largest value minus the smallest value.'});
-PL.word({id:'mean',w:'mean',say:'MEEN',room:'4.5',
+PL.word({id:'mean',ur:'اوسط',w:'mean',say:'MEEN',room:'4.5',
   mean:'The average that shares the total equally. Add all the scores, then split the total into equal shares, one for each score.',
   ex:'42 cubes shared between 7 towers gave 6 each, so the mean was 6.',
   root:'From an old word for "middle".',
@@ -250,6 +250,18 @@ NEXT.episode({
       why:'The warmest is 20 °C and the coolest is 14 °C. 20 − 14 = 6 °C.'},
     {type:'num',c:'avg-level',hard:true,uses:['mean'],q:'Scores 2, 3, 4, 7 and 9. Find the mean by adding and sharing.',a:5,min:0,max:30,step:1,wrong:{'25':'avg-meantotal','4':'avg-meanmid'},hint:'Add all five scores, then share between 5.',
       why:'2 + 3 + 4 + 7 + 9 = 25, and 25 ÷ 5 = 5.'}
+  ],
+  more:[
+    {type:'num',c:'avg-middle',q:'Five frogs jump in turn: 14, 5, 11, 6 and 8 hops. What is the median?',a:8,unit:'hops',min:0,max:25,step:1,wrong:{'11':'avg-nosort'},hint:'Line the numbers up first.',
+      why:'Lined up: 5, 6, 8, 11, 14. The middle one is 8.'},
+    {c:'avg-middle',q:'Four plants are 20, 35, 28 and 41 cm tall. What is the range?',
+      opts:[{t:'41 + 20, so 61 cm',m:'avg-rangeadd'},'41 − 20, so 21 cm',{t:'The tallest: 41 cm',m:'avg-rangebig'}],a:1,
+      why:'The range is the biggest take away the smallest: 41 − 20 = 21 cm.'},
+    {type:'num',c:'avg-level',q:'Four jars hold 2, 5, 9 and 12 sweets. They are shared so all jars match. How many sweets go in each jar?',a:7,unit:'sweets',min:0,max:30,step:1,wrong:{'28':'avg-meantotal'},hint:'Add them all, then share by 4.',
+      why:'2 + 5 + 9 + 12 = 28, and 28 ÷ 4 = 7.'},
+    {c:'avg-level',q:'Four players score 4, 5, 5 and 14. Is the mean the same as the middle score, 5?',
+      opts:[{t:'Yes: the mean is the middle one',m:'avg-meanmid'},{t:'No: it is 28, all added together',m:'avg-meantotal'},'No: it is 7, as 14 pulls it up'],a:2,
+      why:'4 + 5 + 5 + 14 = 28, and 28 ÷ 4 = 7. The big score of 14 lifts the level above 5.'}
   ],
   recall:[
     {c:'prb-outof',q:'A box has 10 shells and 4 of them are pink. You pick one without looking. What is the chance of pink?',

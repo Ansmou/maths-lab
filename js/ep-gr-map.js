@@ -4,17 +4,17 @@
    Pings in order: 5, 2 / 7, 1 / 4, 4 / OFF MAP. The pin walks across first, then up, 0.25 s a step, at most 14 steps.
    Nibs's pin goes to the swapped point: 5, 2 puts him at the lighthouse (2, 5). */
 (function(){
-PL.word({id:'coordinates',w:'coordinates',say:'koh-OR-din-its',room:'5.1',
+PL.word({id:'coordinates',ur:'محددات',w:'coordinates',say:'koh-OR-din-its',room:'5.1',
   mean:'The two numbers that tell you where a place is on a squared map. The first says how far across, the second how far up, counting from the corner.',
   ex:'The coordinates of the bandstand are (5, 2): 5 across, then 2 up.',
   root:'From Latin words for "ordered together": the two numbers work as a pair, in order.',
   formal:'The across number is called the x-coordinate and the up number the y-coordinate. They are written in brackets as (x, y).'});
-PL.word({id:'origin',w:'origin',say:'OR-ih-jin',room:'5.1',
+PL.word({id:'origin',ur:'مبدا',w:'origin',say:'OR-ih-jin',room:'5.1',
   mean:'The corner where you start counting, written (0, 0). Every place on the map is counted from the origin.',
   ex:'On Gale’s map the hut sits at the origin, the bottom-left corner.',
   root:'From a Latin word for "beginning" or "rising".',
   formal:'The origin is the point (0, 0), where the two axes meet.'});
-PL.word({id:'axis',w:'axis',say:'AX-iss',room:'5.1',
+PL.word({id:'axis',ur:'محور',w:'axis',say:'AX-iss',room:'5.1',
   mean:'One of the two lines you count along: the bottom line for across, the side line for up. Two of them are called axes.',
   ex:'The stile is at 3 across and 0 up, so it sits on the bottom axis.',
   root:'A Latin word for the pole a wheel turns on.',
@@ -42,8 +42,8 @@ NEXT.misc({id:'crd-squares',c:'crd-lines',
   parent:'Children count squares and put the point in the middle of one, as in some board games.',
   talk:'Ask: how many corners does a square have? So which corner would the numbers mean?'});
 NEXT.misc({id:'crd-fromone',c:'crd-lines',
-  kid:'Start counting at the corner, (0, 0), as zero. Count the jumps along the line. If you count the corner as 1, you go one line too far.',
-  parent:'Children count the starting line as 1, as they would when counting objects, and end one line too far.',
+  kid:'Start counting at the corner, (0, 0), as zero. Count the jumps along the line. If you count the corner as 1, your count comes out one wrong.',
+  parent:'Children count the starting line as 1, as they would when counting objects, so their count comes out one wrong.',
   talk:'Ask: how many jumps do you make to go from 0 to 3 on a ruler? Is the 0 mark a jump?'});
 NEXT.misc({id:'crd-zeroline',c:'crd-lines',
   kid:'A 0 means do not move that way. (3, 0) is across 3 and up nothing, so it sits on the bottom line. It is still on the map.',
@@ -236,12 +236,24 @@ NEXT.episode({
     {type:'fill',c:'crd-point',q:'In (4, 1), the first number tells you how far ___.',bank:['across',{t:'up',m:'crd-swap'},'down'],a:'across',
       hint:'Along the corridor first.',why:'The first number is across. The second number is up.'},
     {c:'crd-point',transfer:true,q:'In a ship-hunt game on squared paper, a friend calls "6, 1". Where do you look?',
-      opts:['Go across 6 first, then up 1',{t:'Go up 6 first, then across 1',m:'crd-swap'},{t:'Go across 7, then up 2',m:'crd-fromone'}],a:0,
+      opts:['Go across 6 first, then up 1',{t:'Go up 6 first, then across 1',m:'crd-swap'},'Go across 7, then up 2'],a:0,
       hint:'Start at the corner and count jumps.',why:'Across first: 6 jumps along, then 1 jump up. The corner counts as 0, not 1.'},
     {c:'crd-point',hard:true,q:'Three corners of a rectangle are (1, 1), (5, 1) and (5, 4). Where is the fourth corner?',
       opts:['(1, 4)',{t:'(4, 1)',m:'crd-swap'},{t:'(5, 5)'}],a:0,
       hint:'Draw the three corners. The fourth is straight above one and level with another.',
       why:'The fourth corner is straight above (1, 1) and level with (5, 4): across 1, up 4.'}
+  ],
+  more:[
+    {type:'num',c:'crd-point',q:'Aisha stands at (2, 6). Bilal stands at (9, 6). How many jumps across is it from Aisha to Bilal?',a:7,unit:'jumps',min:0,max:20,step:1,
+      why:'Both are 6 up, so only the across numbers differ: from 2 to 9 is 7 jumps.'},
+    {c:'crd-point',q:'A friend says, “The gate is 4 across.” Do you know where the gate is?',
+      opts:['Not yet: you need the up number',{t:'Yes: go 4 across, that is enough',m:'crd-onenumber'},{t:'Yes: 4 across means (4, 4)',m:'crd-onenumber'}],a:0,
+      why:'The gate could be anywhere up that line. You need two numbers to fix a place.'},
+    {type:'num',c:'crd-lines',q:'You walk on the grid lines from (0, 0): across and then up, to reach (7, 4). How many jumps do you make in all?',a:11,unit:'jumps',min:0,max:30,step:1,
+      why:'7 jumps across and 4 jumps up make 11 jumps.'},
+    {c:'crd-lines',q:'A tree is on the bottom line, 5 jumps from the corner. What are its coordinates?',
+      opts:[{t:'(6, 0)',m:'crd-fromone'},'(0, 5)','(5, 0)'],a:2,
+      why:'The corner is 0, so 5 jumps along gives 5 across. On the bottom line the up number is 0.'}
   ],
   recall:[
     {type:'num',c:'tly-bars',q:'A bar chart’s lines go up in 5s. A bar stops exactly on the third line above 0. How many?',a:15,min:0,max:25,step:1,wrong:{'3':'tly-scale'},

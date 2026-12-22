@@ -2,12 +2,12 @@
    Toy numbers: pointer turns clockwise from north in steps of 45. 000 tea tent, 045 music tent, 090 judges' flag, 135 kite shed (the flash),
    180 harbour (off the map), 225 lemonade stall, 270 hill gate, 315 kids' tent; 360 shows as 000. South-east = 90 + 45 = 135. */
 (function(){
-PL.word({id:'bearing',w:'bearing',say:'BAIR-ing',room:'7.5',
+PL.word({id:'bearing',ur:'سمت کا زاویہ',w:'bearing',say:'BAIR-ing',room:'7.5',
   mean:'A way to say which direction a place is in. Face north, then turn clockwise until you face the place. The turn in degrees is the bearing, written with three figures.',
   ex:'From the kite post, the judges’ flag is a quarter turn clockwise from north, so its bearing is 090.',
   root:'A sailors’ word: the way a ship bears, or points.',
   formal:'A three-figure bearing is an angle measured clockwise from north, from 000 to 359 degrees.'});
-PL.word({id:'compass-point',w:'compass point',say:'KUM-pus POINT',room:'7.5',
+PL.word({id:'compass-point',ur:'سمت',w:'compass point',say:'KUM-pus POINT',room:'7.5',
   mean:'One of the named directions on a compass: north, east, south and west, and the four in between, like north-east and south-west.',
   ex:'South-east sits halfway between south and east, so it is a compass point with bearing 135.',
   root:'A compass is the tool sailors use to find north. The word comes from old words for "to measure by steps".',
@@ -253,7 +253,7 @@ NEXT.episode({
     {type:'teach',c:'brg-clockwise',q:'Nibs says: "I turn the other way from north, so east is 270! Squawk." What do you tell him?',
       opts:['Turn clockwise, so east is 090',{t:'Either way round is fine',m:'brg-anticlock'},{t:'East is 000: start at east',m:'brg-fromeast'}],a:0,
       why:'Bearings turn clockwise from north, so east is a quarter turn, 090. Turning the other way gives 270, which is west.'},
-    {type:'num',c:'brg-three',q:'The lemonade stall is south-west of the kite post. What is its bearing?',a:225,unit:'',min:210,max:240,step:5,hint:'South is 180. Add half a quarter turn.',
+    {type:'num',c:'brg-three',q:'The lemonade stall is south-west of the kite post. What is its bearing?',a:225,unit:'',min:0,max:360,step:5,hint:'South is 180. Add half a quarter turn.',
       why:'South is 180, and south-west is 45 more: 180 + 45 = 225.'},
     {c:'brg-clockwise',q:'Which way do you turn to measure a bearing?',
       opts:['Clockwise from north',{t:'Anticlockwise from north',m:'brg-anticlock'},{t:'Clockwise, but from east',m:'brg-fromeast'}],a:0,
@@ -270,6 +270,18 @@ NEXT.episode({
     {c:'brg-three',hard:true,q:'From the kite post, the kite shed is on bearing 135. What is the bearing of the kite post FROM the shed?',
       opts:['315',{t:'135',m:'brg-from'},{t:'045'}],a:0,
       why:'Turn round: a half turn, 180 more. 135 + 180 = 315.'}
+  ],
+  more:[
+    {type:'num',c:'brg-clockwise',q:'You face north. Then you make a quarter turn ANTICLOCKWISE to face a barn. What is the bearing of the barn?',a:270,min:0,max:360,step:5,wrong:{'90':'brg-anticlock'},hint:'Which way is the barn? Now turn clockwise from north to get there.',
+      why:'You now face west. Going clockwise from north to west is three quarter turns: 270.'},
+    {c:'brg-clockwise',q:'Aisha and Bilal both face north. Aisha makes a quarter turn clockwise. Bilal makes one anticlockwise. Who now faces bearing 090?',
+      opts:['Aisha, who turned clockwise',{t:'Bilal, who turned anticlockwise',m:'brg-anticlock'},{t:'Both, as each made a quarter turn',m:'brg-anticlock'}],a:0,
+      why:'Bearings turn clockwise from north, so Aisha faces 090, east. Bilal faces west.'},
+    {type:'num',c:'brg-three',q:'Pip looks due south. Then Pip turns 30 degrees further clockwise to face a boat. What is the bearing of the boat?',a:210,min:0,max:360,step:5,hint:'What is the bearing of south? Now go on clockwise.',
+      why:'South is 180. Going 30 degrees further clockwise makes 180 + 30 = 210.'},
+    {c:'brg-three',q:'How do you write a bearing of 7 degrees?',
+      opts:[{t:'070, with a zero on each side'},'007, with two zeros in front',{t:'7, as zeros count for nothing',m:'brg-twofig'}],a:1,
+      why:'A bearing always has three figures, so 7 is written 007. 070 would mean 70 degrees.'}
   ],
   recall:[
     {c:'enl-map',q:'Map scale: 1 square = 10 m. The bandstand is 5 squares from the gate. How far is it really?',

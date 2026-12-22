@@ -8,17 +8,17 @@ function pieSvg(n){
   return s+'</svg>';
 }
 
-PL.word({id:'fraction',w:'fraction',say:'FRAK-shun',room:'2.1',
+PL.word({id:'fraction',ur:'کسر',w:'fraction',say:'FRAK-shun',room:'2.1',
   mean:'A number that names some equal parts of one whole. 3/4 means 3 of the 4 equal parts the whole was cut into.',
   ex:'If a pie is cut into 4 equal slices and you eat 1, you ate the fraction 1/4.',
   root:'It comes from an old word for “broken”: a fraction is a piece broken off a whole.',
   formal:'A fraction is written as one whole number over another, such as 3/4. It describes part of a whole or part of a set.'});
-PL.word({id:'denominator',w:'denominator',say:'dee-NOM-in-ay-ter',room:'2.1',
+PL.word({id:'denominator',ur:'مخرج',w:'denominator',say:'dee-NOM-in-ay-ter',room:'2.1',
   mean:'The bottom number of a fraction. It says how many equal parts the whole is cut into.',
   ex:'In 3/8, the denominator is 8: the pie was cut into 8 equal parts.',
   root:'It comes from a word meaning “to name”: the bottom number names the kind of part, like quarters or eighths.',
   formal:'The denominator is the number below the line in a fraction. It shows into how many equal parts the whole is divided.'});
-PL.word({id:'numerator',w:'numerator',say:'NEW-mer-ay-ter',room:'2.1',
+PL.word({id:'numerator',ur:'شمار کنندہ',w:'numerator',say:'NEW-mer-ay-ter',room:'2.1',
   mean:'The top number of a fraction. It says how many of the equal parts we take.',
   ex:'In 3/8, the numerator is 3: we take 3 of the 8 parts.',
   root:'It comes from a word meaning “to count”: the top number counts the parts we have.',
@@ -299,6 +299,18 @@ NEXT.episode({
       why:'The pizza is 8 equal slices, so the bottom number is 8. You ate 3 of them, so the top number is 3: 3/8.'}
   ],
 
+  more:[
+    {type:'num',c:'shr-equal',q:'What is 2/5 of 20 cherries?',a:8,unit:'cherries',min:0,max:20,step:1,wrong:{'4':'shr-unit'},
+      why:'1/5 of 20 is 4, because 20 makes 5 equal piles of 4. Two piles are 4 + 4 = 8.'},
+    {c:'shr-equal',q:'A ribbon is cut into 6 equal pieces. Juno takes 5 of them. What fraction of the ribbon does Juno have?',
+      opts:[{t:'5/1: Juno has 5 and 1 is left',m:'shr-outof'},'5/6: Juno has 5 of the 6 parts',{t:'1/6: the piece left on the table',m:'shr-shadedleft'}],a:1,
+      why:'The ribbon has 6 equal parts, so the bottom number is 6. Juno has 5 of them: 5/6.'},
+    {c:'shr-more',q:'The same cake can be cut into 3, 6 or 10 equal pieces. Which way gives the biggest piece?',
+      opts:['Cutting into 3: the fewest pieces',{t:'Cutting into 10: the biggest number',m:'shr-bigger'},{t:'All the same: it is the same cake'}],a:0,
+      why:'The fewer equal pieces you cut, the bigger each one is. So 1/3 is bigger than 1/6 or 1/10.'},
+    {type:'num',c:'shr-more',q:'24 plums are shared equally. How many more plums does each person get with 3 people than with 6 people?',a:4,unit:'plums',min:0,max:24,step:1,
+      why:'With 3 people each gets 8 plums. With 6 people each gets 4. 8 − 4 = 4 more.'}
+  ],
   recall:[
     {c:'plv-zero',q:'A crate holds 10 cups and a cup holds 10 shells. Pip has 3 crates, 0 cups and 4 loose shells. How many shells is that?',
       opts:['304, with zero for no tens',{t:'34, the zero is not needed',m:'plv-dropzero'},{t:'3004, written as I hear it',m:'plv-chunks'}],a:0,

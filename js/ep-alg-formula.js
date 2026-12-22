@@ -1,17 +1,17 @@
 /* Maths Lab, World 6, chapter 7 (room 6.7): Buns for Everyone. Formulas, variables and substituting a number for a letter.
    Toy numbers: b = 6t. One tray holds 6 buns. t = 0 -> 0; 1 -> 6; 2 -> 12; 3 -> 18; 4 -> 24; 5 -> 30; 6 -> 36. 24 tasters need 4 trays. */
 (function(){
-PL.word({id:'formula',w:'formula',say:'FOR-myoo-la',room:'6.7',
+PL.word({id:'formula',ur:'فارمولا',w:'formula',say:'FOR-myoo-la',room:'6.7',
   mean:'A rule written in short with letters, that works for every number. b = 6t says: the buns are 6 times the trays, whether there is 1 tray or 100.',
   ex:'The formula b = 6t gave 24 buns for 4 trays and 36 buns for 6 trays.',
   root:'Latin for "a little rule".',
   formal:'A formula is a rule that links quantities, written using letters (variables).'});
-PL.word({id:'variable',w:'variable',say:'VAIR-ee-uh-bul',room:'6.7',
+PL.word({id:'variable',ur:'متغیر',w:'variable',say:'VAIR-ee-uh-bul',room:'6.7',
   mean:'A letter whose number can change. In b = 6t, the number of trays t can be 1, 2, 3 or more, and the buns b change with it.',
   ex:'In b = 6t, both b and t are variables: when t changes from 2 to 3, b changes from 12 to 18.',
   root:'From a word meaning "something that can vary", or change.',
   formal:'A variable is a letter that stands for a number that can take different values.'});
-PL.word({id:'substitute',w:'substitute',say:'SUB-sti-tyoot',room:'6.7',
+PL.word({id:'substitute',ur:'حرف کی جگہ عدد رکھنا',w:'substitute',say:'SUB-sti-tyoot',room:'6.7',
   mean:'To put a number in place of the letter, and then work it out. With t = 4, 6t becomes 6 × 4, which is 24.',
   ex:'Substituting t = 5 into b = 6t gives b = 6 × 5 = 30.',
   root:'From a Latin word for "to put in the place of another".',
@@ -215,6 +215,19 @@ NEXT.episode({
       why:'Wheels are 3 times the tricycles: w = 3 × t, written w = 3t. With 5 tricycles, w = 3 × 5 = 15.'},
     {type:'num',c:'fml-sub',hard:true,q:'Madame Crumb adds 2 spare buns: b = 6t + 2. How many buns for t = 3?',a:20,min:0,max:40,step:1,wrong:{'30':'fml-orderops'},hint:'Times first, then add the 2.',
       why:'Times first: 6 × 3 = 18. Then 18 + 2 = 20.'}
+  ],
+  more:[
+    {type:'num',c:'fml-sub',q:'The formula e = 4c gives the eggs for c cakes. How many eggs for 7 cakes?',a:28,unit:'eggs',min:0,max:60,step:1,wrong:{'11':'fml-add','47':'fml-joindigit'},hint:'4c means 4 × c.',
+      why:'Put 7 in place of c: e = 4 × 7 = 28.'},
+    {c:'fml-sub',q:'p = 5n + 3. What is p when n = 4?',
+      opts:[{t:'35: do 4 + 3, then times 5',m:'fml-orderops'},{t:'57: put 5 by 4, then add 3',m:'fml-joindigit'},'23: do 5 × 4, and then add 3'],a:2,
+      why:'5n means 5 × n, and times comes first: 5 × 4 = 20. Then 20 + 3 = 23.'},
+    {c:'fml-write',q:'The rule j = 2s gives the jars on s shelves. When does this formula work?',
+      opts:['For any number of shelves at all',{t:'Only for 2 shelves, as it has a 2',m:'fml-onlyone'},{t:'Only for the first number you try',m:'fml-onlyone'}],a:0,
+      why:'A formula is a rule for every number. For 5 shelves, j = 2 × 5 = 10. For 9 shelves, j = 18.'},
+    {c:'fml-write',q:'1 vase holds 7 flowers, 2 vases hold 14 and 3 vases hold 21. Which formula gives f flowers for v vases?',
+      opts:[{t:'v = 7f, 7 for each flower',m:'fml-swap'},'f = 7v, as each vase has 7',{t:'f = v + 6, 6 more than v'}],a:1,
+      why:'Each vase holds 7, so f = 7 × v. Check: 7 × 3 = 21. The rule v + 6 only works for 1 vase.'}
   ],
   recall:[
     {c:'let-label',q:'b + 4 = 11. What is b?',opts:['7',{t:'2',m:'let-letterpos'},{t:'15',m:'let-ignoreletter'}],a:0,

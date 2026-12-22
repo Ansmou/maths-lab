@@ -51,8 +51,8 @@ function ageTag(e){return e&&e.age?'<span class="age a'+String(e.age).replace('+
 /* ---------- "save it for later": questions a child wants to ask a grown-up about (P.later; additive) ---------- */
 function askWho(){return T('askWho','a grown-up');}
 function qById(qid){
-  var m=/^(.*):([tr])(\d+)$/.exec(String(qid||''));if(!m)return null;var d=NEXT.byId[m[1]];if(!d)return null;
-  return (m[2]==='t'?d.turn:d.recall)[+m[3]]||null;
+  var m=/^(.*):([trm])(\d+)$/.exec(String(qid||''));if(!m)return null;var d=NEXT.byId[m[1]];if(!d)return null;
+  return ((m[2]==='t'?d.turn:(m[2]==='m'?d.more:d.recall))||[])[+m[3]]||null;
 }
 function laterList(){if(!Array.isArray(PL.P.later))PL.P.later=[];return PL.P.later;}
 function laterAdd(qid,ep){var L=laterList();if(L.some(function(x){return x.qid===qid&&!x.done;}))return;L.push({qid:qid,ep:ep||'',t:Date.now(),done:0});if(L.length>60)L.splice(0,L.length-60);PL.save();}
@@ -287,15 +287,18 @@ function who(){
   var oh=PACK.homeLink?'<div style="margin-top:18px"><a class="btn sm" style="text-decoration:none" href="'+esc(PACK.homeLink.href)+'">← '+esc(PACK.homeLink.text)+'</a></div>':'';
   scr().innerHTML='<div class="bar" style="justify-content:center">'+signHTML()+sndHTML()+'</div><div class="panel" style="text-align:center"><h2 style="font-size:1.4rem;margin:18px 0 10px">'+(ids.length?'Who is exploring today?':'Welcome! Who is exploring?')+'</h2><div class="whoRow">'+cards+'</div><div id="addBox"></div>'+oh+'</div>';
   function showAdd(){
-    var first=!ids.length,av=AVATARS[ids.length%AVATARS.length];
-    $('addBox').innerHTML='<div class="card addCard"><p style="margin:0 0 8px;font-weight:700">'+(first?'Type a name, and pick a buddy.':'What should '+esc(NAMES[TEACHER]||'we')+' call you?')+'</p><input id="nm" class="nmIn" maxlength="14" autocomplete="off" autocapitalize="words" placeholder="Name" aria-label="Name"><div class="avRow" id="avRow">'+AVATARS.map(function(a){return '<button type="button" class="av'+(a===av?' on':'')+'" data-a="'+a+'" aria-label="'+esc(NAMES[a]||a)+'">'+headSVG(a)+'</button>';}).join('')+'</div><div style="margin-top:10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn go" id="nmOk" type="button">Let’s go! ➤</button>'+(first?'':'<button class="btn sm" id="nmNo" type="button">Cancel</button>')+'</div></div>';
-    var inp=$('nm');inp.focus();
+    var first=!ids.length,av=AVATARS[ids.length%AVATARS.length],fam=PL.famNames().map(cleanName).filter(Boolean);
+    $('addBox').innerHTML='<div class="card addCard"><p style="margin:0 0 8px;font-weight:700">'+(first?(fam.length?'Tap your name, or type a new one. Then pick a buddy.':'Type a name, and pick a buddy.'):'What should '+esc(NAMES[TEACHER]||'we')+' call you?'+(fam.length?' Tap your name, or type a new one.':''))+'</p>'
+      +(fam.length?'<div class="famRow" id="famRow">'+fam.map(function(n){return '<button type="button" class="btn sm">'+esc(n)+'</button>';}).join('')+'</div>':'')+'<input id="nm" class="nmIn" maxlength="14" autocomplete="off" autocapitalize="words" placeholder="Name" aria-label="Name"><div class="avRow" id="avRow">'+AVATARS.map(function(a){return '<button type="button" class="av'+(a===av?' on':'')+'" data-a="'+a+'" aria-label="'+esc(NAMES[a]||a)+'">'+headSVG(a)+'</button>';}).join('')+'</div><div style="margin-top:10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn go" id="nmOk" type="button">Let’s go! ➤</button>'+(first?'':'<button class="btn sm" id="nmNo" type="button">Cancel</button>')+'</div></div>';
+    var inp=$('nm'),fb=$('famRow')?$('famRow').querySelectorAll('button'):[];
+    if(fb.length)fb[0].focus();else inp.focus();   /* names to tap: do not bring up the keyboard over them */
+    Array.prototype.forEach.call(fb,function(b,i){b.onclick=function(){SFX.pop();inp.value=fam[i];};});
     Array.prototype.forEach.call(document.querySelectorAll('#avRow .av'),function(b){b.onclick=function(){SFX.pop();av=b.getAttribute('data-a');Array.prototype.forEach.call(document.querySelectorAll('#avRow .av'),function(x){x.classList.toggle('on',x===b);});};});
     function fin(){
       var v=cleanName(inp.value);
       if(!v){SFX.almost();PL.toast('Type a name first.');inp.focus();return;}
       if(ids.some(function(id){return nameOf(id).toLowerCase()===v.toLowerCase();})){SFX.almost();PL.toast('Someone here is already called '+esc(v)+'. Add a letter or a number.');inp.focus();return;}
-      var id=PL.newProfileId();PL.load(id);PL.P.name=v;PL.P.avatar=av;PL.save();SFX.tada();go('home');
+      var id=PL.newProfileId();PL.load(id);PL.P.name=v;PL.P.avatar=av;PL.save();PL.famSync(id,true);SFX.tada();go('home');
     }
     bind('nmOk',fin);bind('nmNo',function(){$('addBox').innerHTML='';});
     inp.onkeydown=function(e){if(e.key==='Enter')fin();};
@@ -397,6 +400,32 @@ function makeApi(canvas,ctrl,E){
   };
   return api;
 }
+/* a toy type redraws itself after every tap, which throws away the button that had the keyboard focus. For keyboard users only (a touch or
+   a click switches this off) put the focus back on the same control, or on its nearest neighbour when it is gone. It also lets Enter and
+   Space work on a control that is not a real button (role="button"). One place, so every toy type gets it. */
+function toyKeys(dom){
+  var kb=false,want=null;
+  function all(){return Array.prototype.slice.call(dom.querySelectorAll('button,[tabindex="0"],input,select,a[href]'));}
+  function sig(e){return e.tagName+Array.prototype.map.call(e.attributes,function(a){return a.name.indexOf('data-')===0?' '+a.name+'='+a.value:'';}).join('');}
+  function note(e){want=e&&dom.contains(e)?{s:sig(e),i:all().indexOf(e)}:null;}
+  dom.addEventListener('keydown',function(e){
+    kb=true;var t=e.target;
+    if(e.defaultPrevented||e.repeat||(e.key!=='Enter'&&e.key!==' ')||t.tagName==='BUTTON'||t.getAttribute('role')!=='button')return;
+    e.preventDefault();e.stopPropagation();t.click();
+  });
+  dom.addEventListener('pointerdown',function(){kb=false;want=null;});
+  dom.addEventListener('focusin',function(e){note(e.target);});
+  dom.addEventListener('focusout',function(e){if(e.relatedTarget&&!dom.contains(e.relatedTarget))want=null;});
+  if(!window.MutationObserver)return;
+  new MutationObserver(function(){
+    var a=document.activeElement;
+    if(!kb||!want||(a&&a!==document.body))return;
+    var l=all(),e=l.filter(function(x){return sig(x)===want.s;})[0];
+    if(e&&e.disabled)return;   /* it is only resting (an animation): wait for it */
+    if(!e){var ok=l.filter(function(x){return !x.disabled;});e=ok[Math.min(want.i,ok.length-1)];}
+    if(e)e.focus({preventScroll:true});
+  }).observe(dom,{childList:true,subtree:true});
+}
 function toyErr(E,e){PL.errs.push('toy '+E.d.id+': '+e.message);PL.logErr('toy: '+e.message,'',0);}
 function startSim(E){
   var canvas=$('toyCv'),ctrl=$('ctrl'),dom=$('toyDom');
@@ -405,10 +434,16 @@ function startSim(E){
     canvas.hidden=true;dom.hidden=false;
     var T=NEXT.TOYS&&NEXT.TOYS[E.d.toy.type],api0=makeApi(canvas,ctrl,E);api0.dom=dom;sim.api=api0;sim.on=false;
     if(!T){PL.errs.push('toy type '+E.d.toy.type+' is not built');return api0;}
+    toyKeys(dom);
     try{T.mount(dom,E.d.toy,api0);}catch(e){toyErr(E,e);}
     return api0;
   }
   canvas.hidden=false;dom.hidden=true;
+  /* a drawing cannot be played by keyboard alone: a "skip link", seen only while it has the keyboard focus (css .skipToy) */
+  if(!$('skipToy')){
+    canvas.insertAdjacentHTML('beforebegin','<button type="button" class="btn sm skipToy" id="skipToy">Skip this toy</button>');
+    bind('skipToy',function(){var b=$('doneBtn');if(b){b.disabled=false;b.focus();}});
+  }
   canvas.setAttribute('role','img');canvas.setAttribute('aria-label',PL.spoken(E.d.toyTip)||(E.d.title+' toy'));
   var dpr=Math.min(2,window.devicePixelRatio||1);
   canvas.width=Math.round(PL.W*dpr);canvas.height=Math.round(PL.H*dpr);
@@ -599,12 +634,12 @@ function qAuto(host){if(autoRead()){var c=host.querySelector('.qc');if(c)PL.read
 /* ---------- riddles (the RIDDLER role): older ideas come back, dressed as a different little puzzle ---------- */
 function rf(face){var f={};f[RIDDLER]=face;return f;}
 function castSfx(who){var c=CAST[who];if(c&&c.sfx&&SFX[c.sfx])SFX[c.sfx]();}
-function warmPhase(E,items){
+function warmPhase(E,items){   /* E.practise = an idea's id: the "Practise" button of the grown-ups page */
   stageOff();
   E.phase='warm';E.warm={items:items,i:0,ok:0};$('ep').classList.add('asking');
   $('stg').style.display='';$('stg').innerHTML=stageSVG(RIDDLER,rf('happy'));
   var w=$('who');w.textContent=NAMES.narrator;w.className='who narrator';$('say').className='say narr';castSfx(RIDDLER);
-  typeText($('say'),E.riddleMode?T('riddleOpen','Riddle time!'):pickT('riddleIntro','Riddles first. Story after.'),'narrator');
+  typeText($('say'),E.practise?'Practice time! A few questions on one idea.':E.riddleMode?T('riddleOpen','Riddle time!'):pickT('riddleIntro','Riddles first. Story after.'),'narrator');
   $('panel').innerHTML='<div id="qhost"></div>'+(E.riddleMode?'':'<button class="btn sm skip" id="skipW" type="button">Skip the riddles ▸▸</button>');
   if(!E.riddleMode)bind('skipW',function(){stopTyper();hookStart(E);});
   warmCard(E);
@@ -612,7 +647,7 @@ function warmPhase(E,items){
 function warmCard(E){
   var W=E.warm,it=W.items[W.i];
   if(!it){warmEnd(E);return;}
-  askQ($('qhost'),it.q,{label:'Riddle '+(W.i+1)+' of '+W.items.length+(E.riddleMode?'':' · from a chapter you have done'),ep:it.ep,qid:it.qid,kind:E.riddleMode?'riddle':'warm',last:W.i+1>=W.items.length,
+  askQ($('qhost'),it.q,{label:(E.practise?'Question ':'Riddle ')+(W.i+1)+' of '+W.items.length+(E.riddleMode?'':' · from a chapter you have done'),ep:it.ep,qid:it.qid,kind:E.riddleMode?'riddle':'warm',last:W.i+1>=W.items.length,
     react:function(ok){var st=$('stg');if(st){st.innerHTML=stageSVG(RIDDLER,rf(ok?'cheer':'worry'));if(ok){burst(st);castSfx(RIDDLER);}else SFX.almost();}},
     done:function(r){if(r.ok)W.ok++;},next:function(){W.i++;warmCard(E);}});
 }
@@ -620,20 +655,21 @@ function warmEnd(E){
   var W=E.warm;
   if(E.riddleMode){
     var st=$('stg');st.innerHTML=stageSVG(RIDDLER,rf('cheer'));SFX.tada();
-    var w=$('who');w.textContent=NAMES.narrator;w.className='who narrator';typeText($('say'),T('riddleDone','Riddles done!'),'narrator');
-    $('panel').innerHTML='<div class="card final"><h2>Riddles done!</h2><p style="font-weight:700;font-size:1.1rem">You got '+W.ok+' of '+W.items.length+' right.</p><p class="muted">Any you missed will come back in a few days, wearing a different costume. That is how brains keep ideas for a long time.</p><button class="btn go big" id="fin" type="button">Back to the workshop</button></div>';
-    bind('fin',function(){go('home');});return;
+    var w=$('who');w.textContent=NAMES.narrator;w.className='who narrator';typeText($('say'),E.practise?'Practice done!':T('riddleDone','Riddles done!'),'narrator');
+    $('panel').innerHTML='<div class="card final"><h2>'+(E.practise?'Practice done!':'Riddles done!')+'</h2><p style="font-weight:700;font-size:1.1rem">You got '+W.ok+' of '+W.items.length+' right.</p><p class="muted">Any you missed will come back in a few days, wearing a different costume. That is how brains keep ideas for a long time.</p><button class="btn go big" id="fin" type="button">'+(E.practise?'Back to the grown-ups page':'Back to the workshop')+'</button></div>';
+    bind('fin',E.leave);return;
   }
   $('stg').innerHTML=stageSVG(RIDDLER,rf('happy'));
   var w2=$('who');w2.textContent=NAMES.narrator;w2.className='who narrator';
   typeText($('say'),T('riddleStep','The story can begin!'),'narrator',function(){setTimeout(function(){hookStart(E);},900);});
   $('panel').innerHTML='';
 }
-function riddles(){
+function riddles(p){
   stopSim();stopTyper();closeSheet();
-  var E={d:{id:'riddles',title:T('riddleCrate','Riddles')},kind:'riddles',riddleMode:true,phase:'warm',ran:0};
-  shell(E.d.title,function(){go('home');},E);
-  var items=B.pick(3,null);
+  var c=p&&p.c&&NEXT.concepts[p.c]?p.c:null;
+  var E={d:{id:'riddles',title:c?'Practise: '+NEXT.concepts[c].name:T('riddleCrate','Riddles')},kind:'riddles',riddleMode:true,practise:c,phase:'warm',ran:0,leave:function(){if(c)go('gu',{});else go('home');}};
+  shell(E.d.title,E.leave,E);
+  var items=c?B.pickIdea(c,5):B.pick(3,null);
   if(!items.length){$('stg').innerHTML=stageSVG(RIDDLER,rf('happy'));$('panel').innerHTML='<div class="card">No riddles yet. Finish a story first, and there will be something to ask.</div>';return;}
   warmPhase(E,items);
 }
@@ -645,7 +681,7 @@ function shell(title,back,E){
    +'<div class="dlg" id="dlg"><div class="who" id="who"></div><div class="say" id="say"></div><div class="dlgFoot">'+rdHTML('dlg','Read')+'<div class="more" id="more" hidden>▶</div></div></div><div class="panel" id="panel"></div></div></div>';
   bind('back',back);
   $('dlg').onclick=function(e){if(e.target.closest&&e.target.closest('.wd'))return;advance(E);};   /* a tap on a word opens its card and does not move the story on */
-  document.onkeydown=function(e){if((e.key==='Enter'||e.key===' ')&&$('dlg')&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')&&!(e.target&&e.target.closest&&e.target.closest('button'))){e.preventDefault();advance(E);}};
+  document.onkeydown=function(e){if((e.key==='Enter'||e.key===' ')&&$('dlg')&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')&&!(e.target&&e.target.closest&&e.target.closest('button,[role=button]'))){e.preventDefault();advance(E);}};
 }
 function episode(p){
   var d=NEXT.byId[p.id];if(!d){go('home');return;}
@@ -936,12 +972,15 @@ function grownups(p){
   h+='<div class="card sumc"><h3>'+esc(nm)+' at a glance <button class="btn sm" id="rn" type="button" style="margin-left:8px;padding:2px 12px">✏ Rename</button></h3><div id="rnBox"></div>'+lines.map(function(l){return '<p>'+esc(l)+'</p>';}).join('')+'<button class="btn sm" id="cp" type="button">📋 Copy this summary</button></div>';
   h+=safeHTML();
   if(!r.worlds.length)h+='<div class="card">Nothing to show yet. After a story and a few questions, each idea will appear here with how it is going.</div>';
+  else h+='<p class="sm2 rule">An idea is called Strong only after right answers on at least two different days. If it is not revisited for a long time, it fades.</p>';
+  var canP={};B.pool().forEach(function(it){canP[it.q.c]=1;});
   r.worlds.forEach(function(w){
     h+='<h3 class="gh">'+esc(w.name)+'</h3>';
     w.list.forEach(function(c){
       h+='<div class="cpt '+c.key+'"><div class="cptTop"><b>'+esc(c.name)+'</b><span class="lbl">'+esc(c.label)+'</span></div><div class="bar2"><i style="width:'+Math.max(4,c.pct)+'%"></i></div>'
        +'<div class="ev">'+(c.n?c.ok+' of '+c.n+' right':'No questions yet')+(c.pre[1]?' · guessed right before playing '+c.pre[0]+' of '+c.pre[1]:'')+(c.sureWrong?' · '+c.sureWrong+' sure but wrong':'')+(c.last?' · last seen '+esc(c.lastText):'')+(c.due&&c.n?' · ready to revisit':'')+'</div>'
-       +'<div class="sm2">'+esc(c.sum)+'</div></div>';
+       +'<div class="sm2">'+esc(c.sum)+'</div>'
+       +(canP[c.id]&&/^(visit|growing|today|faded)$/.test(c.key)?'<button class="btn sm prac" type="button" data-pr="'+esc(c.id)+'" aria-label="Practise: '+esc(c.name)+'">Practise</button>':'')+'</div>';
     });
   });
   if(r.cal.sureTotal+r.cal.guessTotal+r.cal.thinkTotal>=4){
@@ -953,7 +992,7 @@ function grownups(p){
     r.miscs.slice(0,6).forEach(function(m){h+='<div class="card mis"><b>'+esc(m.cname)+'</b> <span class="muted">· seen '+m.n+' time'+(m.n>1?'s':'')+', '+esc(m.lastText)+'</span><p>'+esc(m.parent)+'</p><p class="talk">Conversation starter: '+esc(m.talk)+'</p></div>';});
   }
   var all=[];r.worlds.forEach(function(w){w.list.forEach(function(c){all.push(c);});});
-  var todo=all.filter(function(c){return c.key==='visit'||c.key==='early'||c.key==='growing';}).sort(function(a,c){return a.p-c.p;}).slice(0,2);
+  var todo=all.filter(function(c){return c.key==='visit'||c.key==='early'||c.key==='growing'||c.key==='faded';}).sort(function(a,c){return a.p-c.p;}).slice(0,2);
   if(todo.length){h+='<h3 class="gh">Try together this week</h3>';todo.forEach(function(c){h+='<div class="card try"><b>'+esc(c.name)+'</b><p><b>Dinner question:</b> '+esc(c.dinner||'')+'</p><p><b>Five-minute experiment:</b> '+esc(c.home||'')+'</p></div>';});}
   var lat=laterOpen();
   if(lat.length){
@@ -976,9 +1015,10 @@ function grownups(p){
   bind('rn',function(){
     $('rnBox').innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><input id="rnIn" class="nmIn" style="max-width:220px" maxlength="14" autocomplete="off" aria-label="Name" value="'+esc(PL.P.name||'')+'"><button class="btn sm" id="rnOk" type="button">Save name</button></div>';
     $('rnIn').focus();
-    function fin(){var v=cleanName($('rnIn').value);if(!v){PL.toast('Type a name first.');return;}if(PL.profiles().some(function(id){return id!==PL.pid&&nameOf(id).toLowerCase()===v.toLowerCase();})){PL.toast('Someone here already has that name.');return;}PL.P.name=v;PL.save();grownups({});}
+    function fin(){var v=cleanName($('rnIn').value);if(!v){PL.toast('Type a name first.');return;}if(PL.profiles().some(function(id){return id!==PL.pid&&nameOf(id).toLowerCase()===v.toLowerCase();})){PL.toast('Someone here already has that name.');return;}PL.P.name=v;PL.save();PL.famSync(PL.pid,true);grownups({});}
     bind('rnOk',fin);$('rnIn').onkeydown=function(e){if(e.key==='Enter')fin();};
   });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pr]'),function(b){b.onclick=function(){SFX.swish();go('riddles',{c:b.getAttribute('data-pr')});};});
   Array.prototype.forEach.call(document.querySelectorAll('[data-lq]'),function(b){b.onclick=function(){SFX.ok();laterList().forEach(function(x){if(x.qid===b.getAttribute('data-lq'))x.done=Date.now();});PL.save();grownups({});};});
   Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){b.onclick=function(){SFX.tap();var x=b.getAttribute('data-p');if(x!==PL.pid){PL.load(x);}grownups({});scr().scrollTop=0;};});
 }
@@ -1002,6 +1042,7 @@ function laterScreen(){
 }
 NEXT.boot=function(){
   var last=PL.lastProfile();
+  PL.famSync();
   if(last){PL.load(last);history.replaceState({s:'home',p:{}},'');cur={s:'home',p:{}};}
   else{history.replaceState({s:'who',p:{}},'');cur={s:'who',p:{}};}
   render();

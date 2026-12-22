@@ -4,12 +4,12 @@
    Shells -> crowns: 20 -> 5, 12 -> 3, 10 -> 2 and a half, 6 -> 1 and a half, 40 -> 10 (Shells stepper: 0, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40; the last stepper touched sets the direction).
    Pip: 20 shells - 12 shells = 8 left. Nibs's red line: 1 crown = 1 shell, so 3 crowns "= 3 shells". */
 (function(){
-PL.word({id:'conversion-graph',w:'conversion graph',say:'con-VER-zhun graf',room:'5.5',
+PL.word({id:'conversion-graph',ur:'تبدیلی کا گراف',w:'conversion graph',say:'con-VER-zhun graf',room:'5.5',
   mean:'A graph that changes one kind of amount into another. For the Swap Board, go up from the sea-crowns to the line, then across to read the shells. It works backwards too.',
   ex:'On the conversion graph, 3 sea-crowns reach the line at 12 shells.',
   root:'"Convert" comes from a Latin word meaning "to turn around" or "to change": you turn one amount into another.',
   formal:'A conversion graph is a straight-line graph used to change between two units or currencies.'});
-PL.word({id:'exchange-rate',w:'exchange rate',say:'ex-CHAYNJ rayt',room:'5.5',
+PL.word({id:'exchange-rate',ur:'شرح تبادلہ',w:'exchange rate',say:'ex-CHAYNJ rayt',room:'5.5',
   mean:'How many of one token you get for ONE of the other. On the Swap Board, 1 sea-crown = 4 shells, so the exchange rate is 4 shells for each sea-crown.',
   ex:'The exchange rate is 4 shells for 1 sea-crown, so 2 sea-crowns are 8 shells.',
   root:'"Exchange" comes from an old French word for swapping one thing for another. "Rate" comes from a Latin word for "worked out".',
@@ -233,6 +233,18 @@ NEXT.episode({
     {type:'num',c:'cnv-both',hard:true,q:'The Swap Board stops at 10 sea-crowns. How many shells for 15 sea-crowns?',a:60,unit:'shells',min:0,max:80,step:2,
       hint:'10 sea-crowns = 40 shells, and 5 more sea-crowns = 20 shells.',
       why:'40 + 20 = 60 shells, or 15 × 4 = 60. Doubling and adding work because every sea-crown is worth the same.'}
+  ],
+  more:[
+    {type:'num',c:'cnv-line',q:'On a conversion graph, 1 gold coin swaps for 3 silver coins. How many silver coins for 7 gold coins?',a:21,unit:'silver coins',min:0,max:50,step:1,wrong:{'10':'cnv-addfour'},
+      why:'Each gold coin gives 3 silver coins. 7 lots of 3 is 21.'},
+    {c:'cnv-line',q:'On another swap graph, the tickets lines go up in 5s. A point is on the 3rd tickets line above 0. How many tickets is that?',
+      opts:[{t:'3 tickets',m:'cnv-scale'},'15 tickets','20 tickets'],a:1,
+      why:'The lines read 5, 10, 15. So the 3rd line is 15 tickets.'},
+    {type:'num',c:'cnv-both',q:'6 sea-crowns swap for 24 shells. How many shells do 12 sea-crowns swap for?',a:48,unit:'shells',min:0,max:100,step:2,
+      why:'12 is double 6, so the shells double too: 24 + 24 = 48.'},
+    {c:'cnv-both',q:'You have 16 shells and want to know how many sea-crowns that is. Where do you start on the graph?',
+      opts:[{t:'On the sea-crowns line, at 16',m:'cnv-wrongaxis'},'On the shells line, at 4','On the shells line, at 16'],a:2,
+      why:'Start on the line of what you have. You have 16 shells, so find 16 on the shells line.'}
   ],
   recall:[
     {type:'num',c:'hgt-between',q:'A kite was 30 m up at 0 minutes and 50 m up at 10 minutes, rising steadily. About how high at 5 minutes?',a:40,unit:'m',min:0,max:60,step:10,wrong:{'30':'hgt-nearest','50':'hgt-nearest'},

@@ -4,7 +4,7 @@
    Nibs drops every minus: (-3, 2) -> bakery (3, 2); (-3, -2) -> (3, 2) bakery; (-4, -3) -> (4, 3) park gates.
    The pin walks across first, then up, 0.25 s a step, at most 9 steps. Windmill to bakery across: 3 + 3 = 6 steps. */
 (function(){
-PL.word({id:'quadrant',w:'quadrant',say:'KWOD-rant',room:'5.2',
+PL.word({id:'quadrant',ur:'ربع',w:'quadrant',say:'KWOD-rant',room:'5.2',
   mean:'One of the four quarters of a map. The across line and the up line cross in the middle and cut the map into four quadrants: right and up, left and up, left and down, right and down.',
   ex:'The windmill is in the left-and-up quadrant of the town map.',
   root:'From a Latin word for "a quarter". Four quadrants make a whole map, like four quarters make a whole.',
@@ -262,6 +262,18 @@ NEXT.episode({
       opts:['(-2, -2): 3 steps below (-2, 1)',{t:'(2, -2): the left side moved right',m:'qud-nosign'},{t:'(-2, 2): just above the corner'}],a:0,
       hint:'Count the length of one side first.',
       why:'Each side is 3 long. The fourth corner is 3 below (-2, 1) and level with (1, -2). Below (-2, 1) by 3 is (-2, -2).'}
+  ],
+  more:[
+    {type:'num',c:'qud-read',q:'A diver is at (2, -6) and a gull is at (2, 3). How many steps up is it from the diver to the gull?',a:9,unit:'steps',min:0,max:20,step:1,wrong:{'3':'qud-acrosszero'},hint:'Count up to the middle line first, then keep going.',
+      why:'6 steps up to the middle line, then 3 more above it: 9 steps.'},
+    {c:'qud-read',q:'On a map, (0, 0) is a tent. A kite is stuck at (4, -3). Where is the kite?',
+      opts:[{t:'Right 4 and up 3',m:'qud-nosign'},'Right 4 and down 3',{t:'Left 4, then down 3'}],a:1,
+      why:'4 has no minus, so go right 4. The -3 is the up number, so its minus means down 3.'},
+    {c:'qud-four',q:'Which of these points is in the left-and-up quadrant?',
+      opts:[{t:'The point (5, -2)'},{t:'The point (-5, -2)',m:'qud-whichquarter'},'The point (-5, 2)'],a:2,
+      why:'Left needs a minus on the across number. Up needs no minus on the up number. So it is (-5, 2).'},
+    {type:'num',c:'qud-four',q:'A flag is at (-8, 0) and a tree is at (-3, 0). How many steps further from the middle is the flag?',a:5,unit:'steps',min:0,max:20,step:1,hint:'Count how far each one is from (0, 0).',
+      why:'The flag is 8 steps left of the middle and the tree is 3 steps left. 8 take away 3 is 5.'}
   ],
   recall:[
     {c:'crd-point',q:'On a squared map, which way do you go first for (4, 1)?',

@@ -1,22 +1,22 @@
 /* Maths Lab, World 3 "The Sandcastle Contest", chapter 4 (room 3.4): The Turning Beam. Angles as amounts of turn.
    Toy numbers: Harbour to Sea 90, to Beach huts 180, to Dunes 270, back to Harbour 360 (four quarter turns). Small turn = 30. */
 (function(){
-PL.word({id:'angle',w:'angle',say:'ANG-gul',room:'3.4',
+PL.word({id:'angle',ur:'زاویہ',w:'angle',say:'ANG-gul',room:'3.4',
   mean:'An amount of turn. Two lines that meet at a point make an angle, and the angle tells how far you turn to go from one line to the other.',
   ex:'The lamp beam turned from the harbour to the sea: that turn is an angle.',
   root:'From a Latin word meaning a corner or a bend.',
   formal:'An angle is the amount of turn between two lines that meet at a point, measured in degrees.'});
-PL.word({id:'right-angle',w:'right angle',say:'RITE ANG-gul',room:'3.4',
+PL.word({id:'right-angle',ur:'قائمہ زاویہ',w:'right angle',say:'RITE ANG-gul',room:'3.4',
   mean:'A quarter turn: a square corner. It is 90 degrees. Degrees are small steps of turn, and 360 of them make a full turn.',
   ex:'The corner of a book is a right angle.',
   root:'The word right comes from a Latin word meaning upright, like a wall standing straight up.',
   formal:'A right angle is an angle of exactly 90 degrees, a quarter of a full turn.'});
-PL.word({id:'parallel',w:'parallel',say:'PARE-uh-lel',room:'3.4',
+PL.word({id:'parallel',ur:'متوازی',w:'parallel',say:'PARE-uh-lel',room:'3.4',
   mean:'Lines that stay the same distance apart and never meet, however far they go.',
   ex:'The two long walls of the fort are parallel.',
   root:'From Greek words meaning alongside one another.',
   formal:'Parallel lines are always the same distance apart, so they never meet.'});
-PL.word({id:'perpendicular',w:'perpendicular',say:'per-pen-DIK-yoo-lar',room:'3.4',
+PL.word({id:'perpendicular',ur:'عمودی',w:'perpendicular',say:'per-pen-DIK-yoo-lar',room:'3.4',
   mean:'Meeting at a right angle, a square corner. One line stands straight up from the other.',
   ex:'A wall of the fort is perpendicular to the wall beside it.',
   root:'From a Latin word for a plumb line, a string with a weight that hangs straight down.',
@@ -251,6 +251,19 @@ NEXT.episode({
       opts:['A quarter of a full turn',{t:'Half of a full turn',m:'ang-halfquarter'},{t:'A turn of 100 degrees',m:'ang-hundred'}],a:0,
       hint:'The whole clock face is a full turn. 12 to 3 is one slice out of four.',
       why:'The clock face has 12 numbers. 12 to 3 is one quarter of the way round: a quarter turn, 90°.'}
+  ],
+  more:[
+    {type:'num',c:'ang-turn',q:'A weathervane swings round and makes 5 quarter turns. How many degrees does it turn?',a:450,unit:'degrees',min:0,max:900,step:10,wrong:{'500':'ang-hundred'},hint:'Each quarter turn is 90°.',
+      why:'5 lots of 90 is 450. That is one full turn and a quarter turn more.'},
+    {c:'ang-turn',q:'Which is more turn: a quarter turn drawn with long lines, or a half turn drawn with tiny lines?',
+      opts:[{t:'The quarter turn with the long lines',m:'ang-longarms'},'The half turn with the tiny lines',{t:'Neither: they are the same turn'}],a:1,
+      why:'An angle is how far you turn. A half turn is 180°, more than 90°, however long the lines are.'},
+    {c:'ang-types',q:'Hector’s lamp turns through an angle of 200°. What kind of angle is that?',
+      opts:[{t:'Obtuse',m:'ang-acuteobtuse'},{t:'Acute'},'Reflex'],a:2,
+      why:'200° is more than a straight line, which is 180°. So it is reflex.'},
+    {c:'ang-types',q:'Two lines meet at a square corner. Then the whole drawing is tilted. What are the two lines now?',
+      opts:['Still perpendicular to each other',{t:'Parallel, as they are on a slant',m:'ang-parperp'},{t:'Neither: tilting spoils the corner',m:'ang-tilted'}],a:0,
+      why:'Tilting a picture does not change the turn between the lines. They still meet at a right angle.'}
   ],
   recall:[
     {type:'num',c:'are-rows',q:'A rug is 3 m by 2 m. How many square metres does it cover?',a:6,unit:'square metres',min:0,max:15,step:1,wrong:{'10':'are-perimeter','5':'are-addsides'},

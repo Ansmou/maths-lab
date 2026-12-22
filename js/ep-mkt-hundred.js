@@ -2,12 +2,12 @@
    Numbers the story quotes (all produced by the toy): 50 out of 100 = 50% = 1/2; 25 out of 100 = 25% = 1/4; 10 out of 100 = 10% = 1/10;
    1 shell = 1%; tray of 40: 50% = 20, 25% = 10, 10% = 4; Plum's 100 bags: 50% light + 40% heavy + 10% exact = 100%. */
 (function(){
-PL.word({id:'per-cent',w:'per cent',say:'per SENT',room:'2.5',
+PL.word({id:'per-cent',ur:'فی صد',w:'per cent',say:'per SENT',room:'2.5',
   mean:'Per cent means “out of 100”. We write it with the sign %.',
   ex:'50 per cent is 50 out of 100, which is one half.',
   root:'It comes from the Latin “per centum”, which means “by the hundred”. A century is 100 years.',
   formal:'Per cent means parts per hundred. The symbol % stands for “out of 100”.'});
-PL.word({id:'percentage',w:'percentage',say:'per-SEN-tij',room:'2.5',
+PL.word({id:'percentage',ur:'فی صد مقدار',w:'percentage',say:'per-SEN-tij',room:'2.5',
   mean:'A number written out of 100, with the % sign. It tells you how big a part is, whatever the size of the whole.',
   ex:'If 25 out of 100 shells are pink, the percentage of pink shells is 25%.',
   root:'Percentage is “per cent” plus “age”, like “mileage” for miles. It is a count of hundredths.',
@@ -249,6 +249,18 @@ NEXT.episode({
       why:'10% is a tenth. £20 shared into 10 equal parts is £2 each, so the game is £2 cheaper. The 10 in 10% is not £10.'}
   ],
 
+  more:[
+    {type:'num',c:'pct-hundred',q:'On a hundred-square, Juno colours 3 whole rows of 10 and then 7 more squares. What per cent is coloured?',a:37,unit:'%',min:0,max:100,step:1,
+      why:'3 rows of 10 are 30 squares. 30 and 7 make 37 squares out of 100, which is 37%.'},
+    {c:'pct-hundred',q:'Out of 20 pencils, 7 are red. What per cent of the pencils are red?',
+      opts:[{t:'7%, the number of red pencils',m:'pct-nothundred'},'35%, as 7 of 20 is 35 of 100',{t:'65%, the share that is not red'}],a:1,
+      why:'Per cent is out of 100. 20 × 5 = 100, so 7 × 5 = 35 out of 100. That is 35%.'},
+    {type:'num',c:'pct-of',q:'What is 25% of 60 shells?',a:15,unit:'shells',min:0,max:60,step:1,wrong:{'25':'pct-number'},
+      why:'25% is a quarter. 60 shells shared into 4 equal groups is 15 in each group.'},
+    {c:'pct-of',q:'Is 10% of 90 the same amount as 10% of 70?',
+      opts:[{t:'Yes: 10% is always 10',m:'pct-alwaysten'},{t:'No: it is 80 against 60'},'No: it is 9 against 7'],a:2,
+      why:'10% is a tenth of the amount. A tenth of 90 is 9, but a tenth of 70 is 7.'}
+  ],
   recall:[
     {c:'eqv-same',q:'Which fraction is the same as 1/2?',
       opts:['4/8, double the top and bottom twice',{t:'2/3, add 1 to the top and bottom',m:'eqv-addsame'},{t:'1/4, only the bottom changes',m:'eqv-onlyone'}],a:0,

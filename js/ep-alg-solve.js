@@ -2,7 +2,7 @@
    Toy numbers: E1 s + 9 = 14 -> 14 - 9 = 5; E2 4s = 20 -> 20 / 4 = 5; E3 s - 2 = 3 -> 3 + 2 = 5; bonus E4 6t = 24 -> 24 / 6 = 4.
    Check every clue: 5 + 9 = 14, 4 x 5 = 20, 5 - 2 = 3, all fit. The toy tray treats every cherry as the same weight and the bags as weighing almost nothing. */
 (function(){
-PL.word({id:'equation',w:'equation',say:'ih-KWAY-zhun',room:'6.8',
+PL.word({id:'equation',ur:'مساوات',w:'equation',say:'ih-KWAY-zhun',room:'6.8',
   mean:'A puzzle with an equals sign and a letter for the number we want to find, like s + 9 = 14. It says both sides are the same amount.',
   ex:'The clue s + 9 = 14 is an equation. Taking 9 from both sides gave s = 5.',
   root:'From a Latin word for "make equal".',
@@ -222,6 +222,18 @@ NEXT.episode({
       why:'Undo + 3: 13 − 3 = 10. Then undo × 2: 10 ÷ 2 = 5. Check: 2 × 5 + 3 = 13.'},
     {type:'num',c:'sol-check',hard:true,q:'The pier lights: l = 3p + 1 for p lamp posts. How many lights for 12 posts?',a:37,min:0,max:40,step:1,wrong:{'39':'fml-orderops'},hint:'Put 12 in place of p. Times first.',
       why:'3 × 12 = 36, then + 1 for the gate star: 37.'}
+  ],
+  more:[
+    {type:'num',c:'sol-undo',q:'Solve d − 9 = 16. What is d?',a:25,min:0,max:50,step:1,wrong:{'7':'sol-subadd'},hint:'Put the 9 back.',
+      why:'Add 9 to both sides: d = 16 + 9 = 25. Check: 25 − 9 = 16.'},
+    {c:'sol-undo',q:'7m = 42. What should you do to both sides to find m?',
+      opts:[{t:'Take 7 from both sides',m:'sol-timessub'},'Share both sides into 7',{t:'Times both sides by 7',m:'sol-timesmult'}],a:1,
+      why:'7m means 7 lots of m. Sharing into 7 undoes it: m = 42 ÷ 7 = 6.'},
+    {c:'sol-check',q:'Two clues are 11 = n + 4 and 2n = 14. Which is right?',
+      opts:['7 fits both, making 11 and 14',{t:'No number: 11 cannot come first',m:'sol-equationanswer'},'15 fits both: it is 11 + 4'],a:0,
+      why:'Put 7 back in: 7 + 4 = 11 and 2 × 7 = 14. The 11 may sit on either side of the equals sign.'},
+    {type:'num',c:'sol-check',q:'Dot thinks k is 8. To check, Dot puts 8 into 3k + 2. What number comes out?',a:26,min:0,max:60,step:1,hint:'Times first, then add 2.',
+      why:'Put 8 in place of k: 3 × 8 = 24, then 24 + 2 = 26.'}
   ],
   recall:[
     {c:'fml-sub',q:'c = 4d. If d = 3, what is c?',

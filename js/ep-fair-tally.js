@@ -2,17 +2,17 @@
    Toy numbers (fixed ticket order, 32 prizes): stickers 12, bubble pots 9, yo-yos 7, teddies 4. Tally of 12 = 2 gates and 2 sticks.
    Bars: scale 0 to 12. Pictogram: 1 star = 2 prizes, so 6, 4 and a half, 3 and a half, 2. */
 (function(){
-PL.word({id:'tally',w:'tally',say:'TAL-ee',room:'4.1',
+PL.word({id:'tally',ur:'گنتی کے نشان',w:'tally',say:'TAL-ee',room:'4.1',
   mean:'A way to keep count by drawing one stick for each thing. Every fifth stick goes across the four before it, which makes a gate of 5.',
   ex:'Pip drew 2 gates and 2 sticks for the stickers, so the tally shows 12.',
   root:'From the Latin word talea, a stick. People once cut notches in wooden sticks to count.',
   formal:'A tally is a record of counts made with marks, grouped in fives, used to collect data.'});
-PL.word({id:'bar-chart',w:'bar chart',say:'BAR chart',room:'4.1',
+PL.word({id:'bar-chart',ur:'بار گراف',w:'bar chart',say:'BAR chart',room:'4.1',
   mean:'A picture of counts. Each thing gets a bar, and the height of the bar on the scale up the side tells you how many.',
   ex:'On the prize chart, the sticker bar is the tallest, so stickers were the most common prize.',
   root:'Bar means a long block. Chart comes from a Latin word for a sheet of paper.',
   formal:'A bar chart shows data as bars of equal width whose heights show the frequencies.'});
-PL.word({id:'pictogram',w:'pictogram',say:'PIK-toh-gram',room:'4.1',
+PL.word({id:'pictogram',ur:'تصویری گراف',w:'pictogram',say:'PIK-toh-gram',room:'4.1',
   mean:'A chart that uses small pictures instead of bars. A key tells you what one picture is worth.',
   ex:'The key says 1 star is 2 prizes, so 3 stars mean 6 prizes.',
   root:'From the Latin word pictus, painted, and the Greek word gramma, something written.',
@@ -237,6 +237,18 @@ NEXT.episode({
       why:'Only the height on the scale shows how many. The width and the place in the row do not matter.'},
     {type:'num',c:'tly-tally',transfer:true,q:'A bird-watcher’s tally of robins in a park: 2 gates and 1 stick. How many robins?',a:11,min:0,max:20,step:1,wrong:{'9':'tly-gate4','13':'tly-gate6'},hint:'Two gates make 10.',
       why:'Two gates are 10. One more stick makes 11 robins.'}
+  ],
+  more:[
+    {type:'num',c:'tly-tally',q:'Bilal tallies 23 cars. How many full gates does Bilal draw?',a:4,unit:'gates',min:0,max:12,step:1,wrong:{'5':'tly-gate4'},
+      why:'Each gate is 5. Four gates make 20, and the other 3 cars are loose sticks.'},
+    {c:'tly-tally',q:'A tally has 3 gates and no loose sticks. How many is that?',
+      opts:[{t:'12, as each gate is 4',m:'tly-gate4'},'15, as each gate is 5',{t:'18, as each gate is 6',m:'tly-gate6'}],a:1,
+      why:'A gate is 4 sticks and 1 across, which is 5. Count 5, 10, 15.'},
+    {type:'num',c:'tly-bars',q:'On a pictogram, 1 picture = 2 books. A row shows 6 and a half pictures. How many books?',a:13,unit:'books',min:0,max:30,step:1,wrong:{'6':'tly-picone'},
+      why:'6 whole pictures are 12 books. Half a picture is 1 more book: 13.'},
+    {c:'tly-bars',q:'A bar chart of pets shows 6 cats, 4 dogs and 2 fish. How many pets in all?',
+      opts:[{t:'6, the tallest bar',m:'tly-total'},'3, the number of bars','12, the bars added'],a:2,
+      why:'The total is all the bars added together: 6 + 4 + 2 = 12.'}
   ],
   recall:[
     {c:'mul-multiple',q:'Gates make us count in fives. Which list shows multiples of 5, the 5 times table?',

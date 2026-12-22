@@ -2,12 +2,12 @@
    Toy numbers: P1 cup + 3 = 10 -> 7 (10 - 3 = 7); P2 cup + 8 = 12 -> 4; P3 10 = cup + 4 -> 6 (the total comes first);
    P4 cup - 2 = 6 -> 8 (2 tipped out, 6 left inside). The toy treats every pebble as the same size. */
 (function(){
-PL.word({id:'unknown',w:'unknown',say:'un-NOHN',room:'6.3',
+PL.word({id:'unknown',ur:'نامعلوم عدد',w:'unknown',say:'un-NOHN',room:'6.3',
   mean:'A number we do not know yet. In the toy, the cup hides it. We can still work it out from the other numbers in the puzzle.',
   ex:'In cup + 3 = 10, the number of pebbles under the cup is the unknown. It turned out to be 7.',
   root:'From old English: "un" means not, and "known" means we know it.',
   formal:'An unknown is a quantity whose value has not been found yet.'});
-PL.word({id:'equals-sign',w:'equals sign',say:'EE-kwulz sine',room:'6.3',
+PL.word({id:'equals-sign',ur:'برابر کا نشان',w:'equals sign',say:'EE-kwulz sine',room:'6.3',
   mean:'The sign = . It says that the two sides are the same amount. It does not mean "the answer comes next".',
   ex:'In 10 = cup + 4, the 10 comes first, and the puzzle still makes sense, because both sides are the same amount.',
   root:'First drawn in a book in 1557: two short lines of the same length, because nothing is more alike than two lines the same.',
@@ -230,6 +230,18 @@ NEXT.episode({
       why:'20 − 8 = 12. Check: 12 + 8 = 20.'},
     {type:'num',c:'mys-cup',hard:true,q:'cup + cup + 3 = 11, with two cups that look the same. What is in each cup?',a:4,min:0,max:20,step:1,wrong:{'14':'mys-addall'},hint:'Take the 3 away first. Then share between the two cups.',
       why:'Take the 3 away: 11 − 3 = 8. Two cups share 8: 4 each. Check: 4 + 4 + 3 = 11.'}
+  ],
+  more:[
+    {type:'num',c:'mys-cup',q:'cup + 14 = 30. How many pebbles are in the cup?',a:16,unit:'pebbles',min:0,max:50,step:1,wrong:{'44':'mys-addall','30':'mys-total'},hint:'Take the 14 away from 30.',
+      why:'Take the 14 loose pebbles away: 30 − 14 = 16. Check: 16 + 14 = 30.'},
+    {c:'mys-cup',q:'cup + 6 = 13. How do you find what is in the cup?',
+      opts:[{t:'13 + 6, add the two numbers',m:'mys-addall'},'13 − 6, take the loose ones',{t:'No sum: the cup holds 13',m:'mys-total'}],a:1,
+      why:'The 13 is the cup and the 6 loose pebbles together. 13 − 6 = 7 pebbles are in the cup.'},
+    {type:'num',c:'mys-equals',q:'23 = cup + 8. How many pebbles are in the cup?',a:15,unit:'pebbles',min:0,max:40,step:1,wrong:{'31':'mys-addall','23':'mys-total'},hint:'Both sides are the same amount.',
+      why:'23 = cup + 8 says the same as cup + 8 = 23. So the cup holds 23 − 8 = 15.'},
+    {c:'mys-equals',q:'What does the = sign tell you in 17 = cup + 8?',
+      opts:[{t:'The answer comes after it',m:'mys-equalsnext'},'The left side is the bigger one','Both sides are the same amount'],a:2,
+      why:'The equals sign is like a level tray. 17 on one side is the same amount as the cup and 8 on the other.'}
   ],
   recall:[
     {type:'num',c:'rat-scale',q:'One tray needs 2 eggs. How many eggs for 3 trays?',a:6,min:0,max:12,step:1,wrong:{'4':'rat-addsame'},hint:'2 for every tray.',

@@ -1,12 +1,12 @@
 /* Maths Lab, World 2 "Market Day", chapter 2: Same Size, Different Names.
    Covers C1.4.2: equivalent fractions and the simplest form. Toy: a paper strip you can fold and unfold. */
 (function(){
-PL.word({id:'equivalent-fractions',w:'equivalent fractions',say:'ih-KWIV-uh-lent FRAK-shunz',room:'2.2',
+PL.word({id:'equivalent-fractions',ur:'معادل کسریں',w:'equivalent fractions',say:'ih-KWIV-uh-lent FRAK-shunz',room:'2.2',
   mean:'Fractions with different numbers that name exactly the same amount.',
   ex:'1/2, 2/4 and 4/8 are equivalent fractions: they are the same amount of paper.',
   root:'Equi- means equal, and valent comes from a word for worth. Equivalent means equal in worth.',
   formal:'Equivalent fractions have the same value. Multiplying or dividing the numerator and the denominator by the same number gives an equivalent fraction.'});
-PL.word({id:'simplest-form',w:'simplest form',say:'SIM-plest form',room:'2.2',
+PL.word({id:'simplest-form',ur:'مختصر ترین شکل',w:'simplest form',say:'SIM-plest form',room:'2.2',
   mean:'The same fraction written with the smallest whole numbers you can use. You unfold it as far as it will go.',
   ex:'4/8 unfolds to 2/4 and then to 1/2. So 1/2 is the simplest form of 4/8.',
   root:'Simplest means the easiest, with the least fuss. Form means the way something is written.',
@@ -208,6 +208,19 @@ NEXT.episode({
     {type:'num',c:'eqv-same',transfer:true,q:'A recipe needs 1/2 cup of milk. Your measuring cup only has quarter marks. How many quarter cups?',a:2,unit:'quarter cups',min:0,max:8,step:1,wrong:{'1':'eqv-onlyone'},
       hint:'How many quarters fit in one half?',
       why:'1/2 = 2/4, so you pour milk up to the second quarter mark: 2 quarter cups.'}
+  ],
+
+  more:[
+    {c:'eqv-same',q:'Aisha eats 3/6 of a bar. Bilal eats 1/2 of a bar the same size. Who eats more?',
+      opts:['They both eat the same amount',{t:'Aisha, as 3 and 6 are bigger',m:'eqv-bignumbers'},{t:'Bilal, as 3/6 is in small bits',m:'eqv-fewer'}],a:0,
+      why:'3 of 6 equal pieces is half the bar. 3/6 and 1/2 are the same amount.'},
+    {type:'num',c:'eqv-same',q:'A cake is cut into 12 equal slices. How many slices are the same amount as 1/2 of the cake?',a:6,unit:'slices',min:0,max:20,step:1,
+      why:'Half of 12 slices is 6 slices, so 6/12 is the same amount as 1/2.'},
+    {type:'num',c:'eqv-double',q:'5/6 of a strip is shaded. Every part is cut in two. How many twelfths are shaded now?',a:10,unit:'twelfths',min:0,max:24,step:1,wrong:{'5':'eqv-onlyone'},
+      why:'Every shaded part is cut too, so 5 becomes 10 and 6 becomes 12: 5/6 = 10/12.'},
+    {c:'eqv-double',q:'3/5 of a strip is shaded. Every part is cut in two. What fraction is shaded now?',
+      opts:[{t:'3/10, as only the bottom changes',m:'eqv-onlyone'},'6/10, as both numbers double',{t:'4/6, as both numbers go up by 1',m:'eqv-addsame'}],a:1,
+      why:'Cutting doubles the shaded parts and all the parts: 3/5 = 6/10.'}
   ],
 
   recall:[

@@ -2,12 +2,12 @@
    Toy numbers: wheel of 8 parts; 7 red -> "likely", scripted 8 spins RRRBRRBR = 6 red, 2 blue (blue on spins 4 and 7);
    4 red -> even chance; 0 red -> impossible; 8 red -> certain; 1 red -> unlikely. */
 (function(){
-PL.word({id:'probability',w:'probability',say:'prob-uh-BIL-ih-tee',room:'4.3',
+PL.word({id:'probability',ur:'امکان',w:'probability',say:'prob-uh-BIL-ih-tee',room:'4.3',
   mean:'How likely something is, written as a number on a line from 0 to 1. 0 means it cannot happen. 1 means it is certain to happen.',
   ex:'The wheel has 7 red parts out of 8, so the probability of red is close to 1.',
   root:'From the Latin word probare, which means to test or to prove.',
   formal:'Probability is a measure of the chance that an event happens, on a scale from 0 to 1.'});
-PL.word({id:'even-chance',w:'even chance',say:'EE-ven chans',room:'4.3',
+PL.word({id:'even-chance',ur:'برابر کا امکان',w:'even chance',say:'EE-ven chans',room:'4.3',
   mean:'A chance halfway between impossible and certain: one half. It is as likely to happen as not to happen.',
   ex:'A wheel with 4 red parts out of 8 gives red an even chance.',
   root:'"Even" here means level or equal: the two sides are level.',
@@ -213,6 +213,19 @@ NEXT.episode({
     {c:'lik-words',transfer:true,q:'A drawer holds only blue socks. You pull one out without looking. How likely is a red sock?',
       opts:['Impossible',{t:'Unlikely',m:'lik-unlikelyimpossible'},{t:'Even chance: blue or red',m:'lik-evenany'}],a:0,
       why:'There are no red socks in the drawer, so red has no part at all. That makes it impossible, not just unlikely.'}
+  ],
+  more:[
+    {c:'lik-words',q:'A wheel has 6 yellow parts and 2 purple parts. How likely is yellow?',
+      opts:['Likely, but it is not certain',{t:'Certain: yellow has the most',m:'lik-likelycertain'},{t:'Even chance: there are two colours',m:'lik-evenany'}],a:0,
+      why:'Yellow has most of the wheel, so it is likely. Purple can still come up, so yellow is not certain.'},
+    {type:'num',c:'lik-words',q:'A wheel has 12 equal parts, only red and green. How many parts must be red for an even chance of red?',a:6,unit:'parts',min:0,max:20,step:1,
+      why:'Even chance needs equal parts. 6 red and 6 green make 12.'},
+    {c:'lik-scale',q:'Bilal says, “I am so sure that my chance is 2.” What is wrong?',
+      opts:[{t:'Nothing: 2 just means he is very sure',m:'lik-biggerthan1'},'The line ends at 1, which is certain',{t:'It should be 10, which is very sure',m:'lik-biggerthan1'}],a:1,
+      why:'The chance line runs from 0 to 1. Nothing is more sure than certain, which is 1.'},
+    {c:'lik-scale',q:'A mark on the chance line is just above 0. What does it tell you?',
+      opts:[{t:'Even chance, as it is at one end',m:'lik-evenend'},'Likely, as any mark above 0 is likely','Unlikely, but it could still happen'],a:2,
+      why:'0 is impossible. A little above 0 means it can happen, but it probably will not.'}
   ],
   recall:[
     {type:'num',c:'ven-count',q:'Pet hoops: dogs only 4, both dogs and cats 3, cats only 2. How many children like dogs?',a:7,unit:'children',min:0,max:12,step:1,wrong:{'4':'ven-noboth'},hint:'Dog fans are in the dogs-only part AND in the overlap.',

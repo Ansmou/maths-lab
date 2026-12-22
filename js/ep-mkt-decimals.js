@@ -4,17 +4,17 @@
    £1 = 10 x 10p = 100 x 1p. 150p - 105p = 45p. */
 (function(){
 
-PL.word({id:'decimal',w:'decimal',say:'DESS-im-ul',room:'2.3',
+PL.word({id:'decimal',ur:'اعشاری عدد',w:'decimal',say:'DESS-im-ul',room:'2.3',
   mean:'A number with a point in it, like £1.25. The point splits whole things (before the point) from parts of one (after the point).',
   ex:'In the decimal 1.25, the 1 is one whole pound, and the 25 is part of a pound.',
   root:'From the Latin word for ten. Each place after the point is ten times smaller than the one before.',
   formal:'A decimal is a number written with a decimal point. The digits after the point are tenths, hundredths, and so on.'});
-PL.word({id:'tenth',w:'tenth',say:'TENTH',room:'2.3',
+PL.word({id:'tenth',ur:'دسواں حصہ',w:'tenth',say:'TENTH',room:'2.3',
   mean:'One part when a whole is cut into 10 equal parts. A 10p coin is one tenth of a pound.',
   ex:'10p is one tenth of £1, and we write it £0.10 or 1/10 of a pound.',
   root:'Ten plus th, the same way fifth comes from five. A tenth is a share when the whole is split ten ways.',
   formal:'A tenth is 1/10 of a whole. It is the first place after the decimal point: 0.1.'});
-PL.word({id:'hundredth',w:'hundredth',say:'HUN-dredth',room:'2.3',
+PL.word({id:'hundredth',ur:'سوواں حصہ',w:'hundredth',say:'HUN-dredth',room:'2.3',
   mean:'One part when a whole is cut into 100 equal parts. A penny is one hundredth of a pound.',
   ex:'1p is one hundredth of £1, and we write it £0.01 or 1/100 of a pound.',
   root:'Hundred plus th. A hundredth is much smaller than a tenth, because the whole is cut into 100 parts, not 10.',
@@ -203,7 +203,7 @@ NEXT.episode({
   fade:[
     {q:'How many pence is £2.40?',
       steps:['2 pound coins: 200p.','4 ten-pence coins: 40p.','0 pennies: the 0 holds the place.','200p + 40p = 240p.'],blank:3,
-      ask:{type:'num',c:'dec-tenths',q:'Finish the last step: how many pence is £2.40?',a:240,unit:'p',min:200,max:260,step:1,wrong:{'204':'dec-pennyplace'},
+      ask:{type:'num',c:'dec-tenths',q:'Finish the last step: how many pence is £2.40?',a:240,unit:'p',min:0,max:600,step:1,wrong:{'204':'dec-pennyplace'},
         hint:'The 4 is in the tenths place: it counts ten-pence coins.',why:'200p + 40p = 240p. Reading the 4 as pennies would give 204p.'}},
     {q:'Write 307p in pounds.',
       steps:['307p is 3 pounds (300p) and 7 pennies.','There are no 10p coins, so the tenths place holds a 0.','So 307p = £3.07.'],
@@ -234,6 +234,19 @@ NEXT.episode({
     {c:'dec-hundredths',transfer:true,q:'A bus ticket costs £1.05. Which coins pay it exactly?',
       opts:['A £1 coin and a 5p coin',{t:'A £1 coin and five 10p coins',m:'dec-zeroplace'},'Two 10p and a 5p coin'],a:0,
       why:'£1.05 is 1 pound, no tenths and 5 hundredths: a £1 coin and a 5p coin. Five 10p coins would make £1.50.'}
+  ],
+
+  more:[
+    {type:'num',c:'dec-tenths',q:'A kite is priced at £1.7. How many pence is that?',a:170,unit:'p',min:0,max:500,step:1,wrong:{'107':'dec-pennyplace'},
+      why:'The 7 is in the tenths place, so it means seven 10p coins: 100p + 70p = 170p.'},
+    {c:'dec-tenths',q:'A label says £2.3. Which coins make that price?',
+      opts:[{t:'Two £1 coins and three 1p coins',m:'dec-pennyplace'},'Two £1 coins and three 10p coins',{t:'Twenty-three £1 coins',m:'dec-nopoint'}],a:1,
+      why:'The first place after the point counts tenths, so the 3 means three 10p coins.'},
+    {type:'num',c:'dec-hundredths',q:'Pip has two £1 coins and six 1p coins. How many pence is that altogether?',a:206,unit:'p',min:0,max:500,step:1,wrong:{'260':'dec-zeroplace'},
+      why:'Two pounds are 200p and six pennies are 6p. That makes 206p, or £2.06.'},
+    {c:'dec-hundredths',q:'Which one shows 2 pounds and 9 pennies?',
+      opts:[{t:'£2.9',m:'dec-zeroplace'},{t:'£2.90',m:'dec-zeroplace'},'£2.09'],a:2,
+      why:'Pennies go in the hundredths place. The 0 holds the empty tenths place: £2.09.'}
   ],
 
   recall:[

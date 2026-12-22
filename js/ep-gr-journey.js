@@ -4,12 +4,12 @@
    Stops: 15:10 to 15:20 (10 minutes, gorse bush, 300 m) and 15:30 to 16:00 (30 minutes, hawthorn tree, 900 m).
    Slow part 300 m in 10 minutes; fast part 600 m in 10 minutes (twice as fast). Gust speed 600 / 10 = 60 m each minute. */
 (function(){
-PL.word({id:'distance-time-graph',w:'distance-time graph',say:'DIS-tuns TIME graf',room:'5.6',
+PL.word({id:'distance-time-graph',ur:'فاصلہ وقت گراف',w:'distance-time graph',say:'DIS-tuns TIME graf',room:'5.6',
   mean:'A graph of a journey. Time goes across, and the distance from the start goes up. Going up means moving away, and a flat part means stopped.',
   ex:'On Nimbus’s distance-time graph the line is flat from 15:30 to 16:00, so the balloon was stuck for 30 minutes.',
   root:'Distance comes from a Latin word meaning "to stand apart". Graph comes from a Greek word meaning "to draw".',
   formal:'A distance-time graph, also called a travel graph, plots distance against time. Its steepness shows the speed.'});
-PL.word({id:'speed',w:'speed',say:'speed',room:'5.6',
+PL.word({id:'speed',ur:'رفتار',w:'speed',say:'speed',room:'5.6',
   mean:'How far something goes in each minute, or each hour. A faster journey goes more metres in the same time.',
   ex:'In the gust, Nimbus went 600 m in 10 minutes, a speed of 60 m each minute.',
   root:'A very old English word that first meant "success" or "getting on well".',
@@ -212,6 +212,18 @@ NEXT.episode({
       why:'11:45 to 12:00 is 15 minutes, then 10 more to 12:10. 15 + 10 = 25 minutes.'},
     {type:'num',c:'trv-steep',hard:true,uses:['speed'],q:'In the gust, Nimbus went 600 m in 10 minutes. How many metres each minute?',a:60,unit:'m',min:0,max:100,step:10,hint:'Share 600 m between 10 minutes.',
       why:'600 ÷ 10 = 60 m each minute. That is its speed in the gust.'}
+  ],
+  more:[
+    {type:'num',c:'trv-read',q:'A walker’s distance-time graph climbs until 09:20, is flat until 09:55, then climbs again. How many minutes was the stop?',a:35,unit:'minutes',min:0,max:90,step:5,
+      why:'The stop is the flat part, from 09:20 to 09:55. That is 35 minutes.'},
+    {c:'trv-read',q:'Aisha cycles away from home along a flat road. What does the line on the distance-time graph do?',
+      opts:['It goes up: home gets further away',{t:'It stays flat, like the flat road',m:'trv-hill'},{t:'It stays level: Aisha is not climbing',m:'trv-height'}],a:0,
+      why:'Up on this graph means further from the start. It does not show hills or height.'},
+    {type:'num',c:'trv-steep',q:'A cyclist goes 900 m in 3 minutes at a steady speed. How many metres each minute?',a:300,unit:'m',min:0,max:1000,step:10,
+      why:'Share the 900 m between the 3 minutes: 900 ÷ 3 = 300 m each minute.'},
+    {c:'trv-steep',q:'In the same 5 minutes, Aisha’s line climbs 400 m and Bilal’s climbs 250 m. Who is faster?',
+      opts:[{t:'Bilal, whose line is gentler',m:'trv-steepslow'},'Aisha, whose line is steeper','Neither: both took 5 minutes'],a:1,
+      why:'More metres in the same time is faster. Aisha’s line is steeper.'}
   ],
   recall:[
     {type:'num',c:'cnv-line',q:'On the Swap Board, 1 sea-crown is 4 shells. How many shells for 5 sea-crowns?',a:20,unit:'shells',min:0,max:40,step:1,wrong:{'5':'cnv-same','9':'cnv-addfour'},hint:'4 shells for each sea-crown.',

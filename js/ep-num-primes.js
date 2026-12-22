@@ -1,12 +1,12 @@
 /* World 1, chapter 2 (room 1.2): The Door That Only Likes Primes. Lock 2 of 6: the tile panel on the lighthouse door.
    Words: factor, prime-number. Concepts: pri-factor, pri-prime. Canvas toy: arrange tiles into rows. */
 (function(){
-PL.word({id:'factor',w:'factor',say:'FAK-ter',room:'1.2',
+PL.word({id:'factor',ur:'جزو ضربی',w:'factor',say:'FAK-ter',room:'1.2',
   mean:'A factor of a number is a number of rows that lays the tiles in a neat rectangle, with none left over. 3 is a factor of 12, because 3 rows of 4 use all 12 tiles.',
   ex:'Pip laid 12 tiles in 4 rows of 3, so 4 is a factor of 12.',
   root:'From a Latin word that means a maker: factors are the numbers you multiply to make a number.',
   formal:'A factor of a number is a whole number that divides it exactly, with nothing left over.'});
-PL.word({id:'prime-number',w:'prime number',say:'PRYME NUM-ber',room:'1.2',
+PL.word({id:'prime-number',ur:'مفرد عدد',w:'prime number',say:'PRYME NUM-ber',room:'1.2',
   mean:'A number with exactly two factors, 1 and itself. Its tiles make only one rectangle, a single line. 7 is prime. 12 is not. 1 is not prime, because it has only one factor.',
   ex:'Dot laid out 7 tiles. They only make one line, so 7 is a prime number.',
   root:'From a Latin word, primus, that means first. Every whole number bigger than 1 is a prime or can be made by multiplying primes.',
@@ -246,6 +246,18 @@ NEXT.episode({
       why:'12 = 2 × 6, but 6 is not prime, and 6 = 2 × 3. So 12 = 2 × 2 × 3. All three are prime. We never use 1, because it is not prime.'}
   ],
 
+  more:[
+    {type:'num',c:'pri-factor',q:'You have 16 tiles. Count every number of rows that makes a neat rectangle. How many factors does 16 have?',a:5,unit:'factors',min:0,max:12,step:1,
+      why:'The factors of 16 are 1, 2, 4, 8 and 16. That is 5 factors.'},
+    {c:'pri-factor',q:'Which list shows all the factors of 8?',
+      opts:[{t:'2 and 4, no others',m:'pri-forgetone'},'1, 2, 4 and 8',{t:'8, 16 and 24',m:'pri-factormultiple'}],a:1,
+      why:'8 tiles make neat rectangles with 1, 2, 4 or 8 rows. The end factors 1 and 8 count too.'},
+    {c:'pri-prime',q:'Which pile of tiles can make only one rectangle, a single line?',
+      opts:['17 tiles',{t:'21 tiles',m:'pri-oddprime'},{t:'25 tiles',m:'pri-oddprime'}],a:0,
+      why:'17 has only two factors, 1 and 17. 21 makes 3 rows of 7, and 25 makes 5 rows of 5.'},
+    {type:'num',c:'pri-prime',q:'How many prime numbers are there from 1 to 10?',a:4,unit:'primes',min:0,max:10,step:1,wrong:{'5':'pri-oneprime','3':'pri-twonot'},
+      why:'The primes are 2, 3, 5 and 7. That makes 4. The number 1 is not prime.'}
+  ],
   recall:[
     {c:'plv-groups',
       q:'Mia packs shells into bags of 10. She has 4 full bags and 6 loose shells. How many shells is that?',
