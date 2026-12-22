@@ -2,22 +2,22 @@
    Toy numbers: nets 1 and 2 fold into a cube (6 faces, 12 edges, 8 vertices); 3 (six in a row) and 4 (two rows of three) do not close;
    5 is the mould, an open box with 5 faces; 6 folds into a cuboid (6, 12, 8). */
 (function(){
-PL.word({id:'net',ur:'ٹھوس شکل کا کھلا خاکہ',w:'net',say:'NET',room:'3.6',
+PL.word({id:'net',w:'net',say:'NET',room:'3.6',
   mean:'A flat pattern of shapes that folds up into a solid. A cube net is 6 squares joined in the right way.',
   ex:'The cross of 6 squares is a net of a cube.',
   root:'This is a different net from a fishing net. It is a net in the sense of a flat pattern, a web of joined shapes.',
   formal:'A net is a two-dimensional pattern that can be folded to make a three-dimensional solid.'});
-PL.word({id:'face',ur:'ٹھوس شکل کی سطح',w:'face',say:'FAYSS',room:'3.6',
+PL.word({id:'face',w:'face',say:'FAYSS',room:'3.6',
   mean:'One flat side of a solid. A cube has 6 faces, and each one is a square.',
   ex:'The top of the box is one face, and the bottom is another.',
   root:'A face is the front of something, like the face you see on a clock.',
   formal:'A face is a flat surface of a solid shape.'});
-PL.word({id:'vertex',ur:'راس',w:'vertex',say:'VER-tex',room:'3.6',
+PL.word({id:'vertex',w:'vertex',say:'VER-tex',room:'3.6',
   mean:'A corner of a solid, where edges meet. Two or more of them are called vertices (VER-tuh-seez).',
   ex:'A cube has 8 vertices, one at each corner.',
   root:'From a Latin word for a turning point or the top of something.',
   formal:'A vertex is a point where two or more edges of a solid meet. The plural is vertices.'});
-PL.word({id:'cuboid',ur:'مکعب نما',w:'cuboid',say:'KYOO-boyd',room:'3.6',
+PL.word({id:'cuboid',w:'cuboid',say:'KYOO-boyd',room:'3.6',
   mean:'A box shape with 6 rectangle faces, like a brick or a cereal box. A cube is a cuboid whose faces are all squares.',
   ex:'Two cubes glued side by side make a cuboid.',
   root:'It means cube-like: it looks like a cube, but it can be longer in one direction.',

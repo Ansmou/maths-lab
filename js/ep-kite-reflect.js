@@ -4,12 +4,12 @@
    Flat mirror line at up 6, 5, 4: gap 1: T and H images at up 4, S image at up 2. Gap 2: T, H at up 2, S at up 0. Gap 0: T and H stay, S at up 4.
    The bakery kite (T 13, H 9, S 9) fits only the upright mirror at gap 2. */
 (function(){
-PL.word({id:'reflection',ur:'عکس',w:'reflection',say:'ree-FLEK-shun',room:'7.1',
+PL.word({id:'reflection',w:'reflection',say:'ree-FLEK-shun',room:'7.1',
   mean:'A mirror copy of a shape, drawn on paper. It has the same shape and size, but it faces the other way. Every corner lands as far past the mirror line as it was in front of it.',
   ex:'The Comet flipped in an upright mirror line had its tail on the right. That was a reflection of the Comet.',
   root:'From a Latin word meaning "to bend back".',
   formal:'A reflection is a transformation that flips a shape in a mirror line. Each point and its image are the same distance from the line, on opposite sides.'});
-PL.word({id:'mirror-line',ur:'عکس کا خط',w:'mirror line',say:'MIR-er line',room:'7.1',
+PL.word({id:'mirror-line',w:'mirror line',say:'MIR-er line',room:'7.1',
   mean:'The straight line where the mirror stands. It can be upright, or it can lie flat. A corner that sits on the mirror line stays exactly where it is.',
   ex:'The mirror line stood 2 squares to the right of H, so every corner landed the same distance on the other side of it.',
   root:'"Mirror" comes from a Latin word meaning "to look at with wonder".',

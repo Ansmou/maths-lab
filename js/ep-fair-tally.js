@@ -2,17 +2,17 @@
    Toy numbers (fixed ticket order, 32 prizes): stickers 12, bubble pots 9, yo-yos 7, teddies 4. Tally of 12 = 2 gates and 2 sticks.
    Bars: scale 0 to 12. Pictogram: 1 star = 2 prizes, so 6, 4 and a half, 3 and a half, 2. */
 (function(){
-PL.word({id:'tally',ur:'گنتی کے نشان',w:'tally',say:'TAL-ee',room:'4.1',
+PL.word({id:'tally',w:'tally',say:'TAL-ee',room:'4.1',
   mean:'A way to keep count by drawing one stick for each thing. Every fifth stick goes across the four before it, which makes a gate of 5.',
   ex:'Pip drew 2 gates and 2 sticks for the stickers, so the tally shows 12.',
   root:'From the Latin word talea, a stick. People once cut notches in wooden sticks to count.',
   formal:'A tally is a record of counts made with marks, grouped in fives, used to collect data.'});
-PL.word({id:'bar-chart',ur:'بار گراف',w:'bar chart',say:'BAR chart',room:'4.1',
+PL.word({id:'bar-chart',w:'bar chart',say:'BAR chart',room:'4.1',
   mean:'A picture of counts. Each thing gets a bar, and the height of the bar on the scale up the side tells you how many.',
   ex:'On the prize chart, the sticker bar is the tallest, so stickers were the most common prize.',
   root:'Bar means a long block. Chart comes from a Latin word for a sheet of paper.',
   formal:'A bar chart shows data as bars of equal width whose heights show the frequencies.'});
-PL.word({id:'pictogram',ur:'تصویری گراف',w:'pictogram',say:'PIK-toh-gram',room:'4.1',
+PL.word({id:'pictogram',w:'pictogram',say:'PIK-toh-gram',room:'4.1',
   mean:'A chart that uses small pictures instead of bars. A key tells you what one picture is worth.',
   ex:'The key says 1 star is 2 prizes, so 3 stars mean 6 prizes.',
   root:'From the Latin word pictus, painted, and the Greek word gramma, something written.',

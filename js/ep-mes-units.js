@@ -2,12 +2,12 @@
    Covers C5.1: sensible metric units and converting between them. Toy: sort eight things into mm, cm, m or km.
    Numbers: rule card 12 m, 50 cm, 10 cm; tower 40 cm tall (under 50); 10 mm = 1 cm, 100 cm = 1 m, 1000 m = 1 km, 1000 g = 1 kg, 1000 ml = 1 l. */
 (function(){
-PL.word({id:'measure-unit',ur:'پیمائش کی اکائی',w:'unit',say:'YOU-nit',room:'3.1',
+PL.word({id:'measure-unit',w:'unit',say:'YOU-nit',room:'3.1',
   mean:'An agreed size to measure with, like a centimetre or a kilogram. It is the word that comes after the number.',
   ex:'In 50 cm, the cm is the unit and 50 is how many of them.',
   root:'From the Latin word unus, which means one. A unit is the one size that everybody counts in.',
   formal:'A unit is a fixed, agreed quantity used to measure something, such as a metre for length.'});
-PL.word({id:'capacity',ur:'گنجائش',w:'capacity',say:'kuh-PASS-ih-tee',room:'3.1',
+PL.word({id:'capacity',w:'capacity',say:'kuh-PASS-ih-tee',room:'3.1',
   mean:'How much a container can hold, like a jug or a bucket. We measure it in millilitres (ml) and litres (l).',
   ex:'The bucket has a capacity of 10 litres, so it holds 10 litres of water.',
   root:'From the Latin word capere, which means to hold or to take.',

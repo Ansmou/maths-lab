@@ -4,12 +4,12 @@
    Stops: 15:10 to 15:20 (10 minutes, gorse bush, 300 m) and 15:30 to 16:00 (30 minutes, hawthorn tree, 900 m).
    Slow part 300 m in 10 minutes; fast part 600 m in 10 minutes (twice as fast). Gust speed 600 / 10 = 60 m each minute. */
 (function(){
-PL.word({id:'distance-time-graph',ur:'فاصلہ وقت گراف',w:'distance-time graph',say:'DIS-tuns TIME graf',room:'5.6',
+PL.word({id:'distance-time-graph',w:'distance-time graph',say:'DIS-tuns TIME graf',room:'5.6',
   mean:'A graph of a journey. Time goes across, and the distance from the start goes up. Going up means moving away, and a flat part means stopped.',
   ex:'On Nimbus’s distance-time graph the line is flat from 15:30 to 16:00, so the balloon was stuck for 30 minutes.',
   root:'Distance comes from a Latin word meaning "to stand apart". Graph comes from a Greek word meaning "to draw".',
   formal:'A distance-time graph, also called a travel graph, plots distance against time. Its steepness shows the speed.'});
-PL.word({id:'speed',ur:'رفتار',w:'speed',say:'speed',room:'5.6',
+PL.word({id:'speed',w:'speed',say:'speed',room:'5.6',
   mean:'How far something goes in each minute, or each hour. A faster journey goes more metres in the same time.',
   ex:'In the gust, Nimbus went 600 m in 10 minutes, a speed of 60 m each minute.',
   root:'A very old English word that first meant "success" or "getting on well".',

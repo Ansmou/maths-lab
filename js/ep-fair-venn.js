@@ -1,7 +1,7 @@
 /* Maths Lab, World 4 "The Summer Fair", chapter 2: Who Likes What?
    Builds toward C1.2 Venn diagrams (two sets, no notation). Toy: sort (cards into the four places of two hoops). */
 (function(){
-PL.word({id:'venn-diagram',ur:'وین ڈایاگرام',w:'Venn diagram',say:'VEN DY-uh-gram',room:'4.2',
+PL.word({id:'venn-diagram',w:'Venn diagram',say:'VEN DY-uh-gram',room:'4.2',
   mean:'A picture with overlapping hoops inside a box. Each hoop holds one kind of thing, the overlap holds things that are both, and the rest of the box holds things that are neither.',
   ex:'In our Venn diagram, Pip’s card sits in the overlap of the boats hoop and the kites hoop.',
   root:'Named after John Venn, who drew them in 1880.',

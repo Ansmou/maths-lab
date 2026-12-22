@@ -1,12 +1,12 @@
 /* Maths Lab, World 1, chapter 5 (room 1.5): Below the Harbour Mark. Negative numbers on a tide pole and a thermometer.
    Toy numbers: tide 4 to -3 is 7 steps (4 to the harbour mark, then 3 more); thermometer 6 to -2 is a fall of 8 degrees. */
 (function(){
-PL.word({id:'negative-number',ur:'منفی عدد',w:'negative number',say:'NEG-uh-tiv NUM-ber',room:'1.5',
+PL.word({id:'negative-number',w:'negative number',say:'NEG-uh-tiv NUM-ber',room:'1.5',
   mean:'A number below zero, written with a dash in front, like -3. The further below zero it is, the smaller it is.',
   ex:'The key hangs at -3 metres, so -3 is a negative number.',
   root:'From the Latin word negare, which means to say no.',
   formal:'A negative number is a number that is less than zero.'});
-PL.word({id:'integer',ur:'صحیح عدد',w:'integer',say:'IN-tuh-jer',room:'1.5',
+PL.word({id:'integer',w:'integer',say:'IN-tuh-jer',room:'1.5',
   mean:'A whole number. It can be above zero, zero itself, or below zero, like 5, 0 and -3.',
   ex:'Every mark on the tide pole is an integer, from 5 down to -5.',
   root:'From a Latin word meaning whole or untouched.',

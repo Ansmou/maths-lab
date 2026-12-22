@@ -4,17 +4,17 @@
    £1 = 10 x 10p = 100 x 1p. 150p - 105p = 45p. */
 (function(){
 
-PL.word({id:'decimal',ur:'اعشاری عدد',w:'decimal',say:'DESS-im-ul',room:'2.3',
+PL.word({id:'decimal',w:'decimal',say:'DESS-im-ul',room:'2.3',
   mean:'A number with a point in it, like £1.25. The point splits whole things (before the point) from parts of one (after the point).',
   ex:'In the decimal 1.25, the 1 is one whole pound, and the 25 is part of a pound.',
   root:'From the Latin word for ten. Each place after the point is ten times smaller than the one before.',
   formal:'A decimal is a number written with a decimal point. The digits after the point are tenths, hundredths, and so on.'});
-PL.word({id:'tenth',ur:'دسواں حصہ',w:'tenth',say:'TENTH',room:'2.3',
+PL.word({id:'tenth',w:'tenth',say:'TENTH',room:'2.3',
   mean:'One part when a whole is cut into 10 equal parts. A 10p coin is one tenth of a pound.',
   ex:'10p is one tenth of £1, and we write it £0.10 or 1/10 of a pound.',
   root:'Ten plus th, the same way fifth comes from five. A tenth is a share when the whole is split ten ways.',
   formal:'A tenth is 1/10 of a whole. It is the first place after the decimal point: 0.1.'});
-PL.word({id:'hundredth',ur:'سوواں حصہ',w:'hundredth',say:'HUN-dredth',room:'2.3',
+PL.word({id:'hundredth',w:'hundredth',say:'HUN-dredth',room:'2.3',
   mean:'One part when a whole is cut into 100 equal parts. A penny is one hundredth of a pound.',
   ex:'1p is one hundredth of £1, and we write it £0.01 or 1/100 of a pound.',
   root:'Hundred plus th. A hundredth is much smaller than a tenth, because the whole is cut into 100 parts, not 10.',

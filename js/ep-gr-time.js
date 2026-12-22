@@ -3,12 +3,12 @@
    Next ferry to leave 14:10 = 2:10 pm: wait 25 + 10 = 35 minutes. 14:10 lands 14:40 = 2:40 pm. 16:30 = 4:30 pm. 18:45 = 6:45 pm.
    12:00 midday, 00:00 midnight. 23:55 + 5 minutes = 00:00. */
 (function(){
-PL.word({id:'twenty-four-hour-clock',ur:'چوبیس گھنٹے والی گھڑی',w:'24-hour clock',say:'twenty-four hour clock',room:'5.3',
+PL.word({id:'twenty-four-hour-clock',w:'24-hour clock',say:'twenty-four hour clock',room:'5.3',
   mean:'A way of telling the time that counts all 24 hours of the day without starting again at midday. After 12:00 it goes on: 13:00, 14:00, 15:00, up to 23:59. Then 00:00 starts a new day.',
   ex:'The ferry board says 13:20. Take away 12 and it is 1:20 in the afternoon, or 1:20 pm.',
   root:'Twenty-four is how many hours a day has. Clock comes from an old word for a bell, because the first clocks rang bells.',
   formal:'The 24-hour clock gives each time of day one four-digit time, so "am" and "pm" are not needed.'});
-PL.word({id:'timetable',ur:'ٹائم ٹیبل',w:'timetable',say:'TIME-tay-bul',room:'5.3',
+PL.word({id:'timetable',w:'timetable',say:'TIME-tay-bul',room:'5.3',
   mean:'A table that lists when things happen, such as when each ferry leaves and lands. You find one trip by reading along its row.',
   ex:'On the ferry timetable, the row 14:10 and 14:40 is one trip: it leaves at 14:10 and lands at 14:40.',
   root:'It is a table of times. Table comes from a Latin word for a flat board.',

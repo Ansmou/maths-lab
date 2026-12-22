@@ -2,22 +2,22 @@
    Toy numbers: hoopla scores in queue order Pip 5, Juno 7, Nibs 3, Dot 8, Orla 12, Plum 3, Hector 4. Total 42; lined up 3 3 4 5 7 8 12;
    median 5 (Pip), most common 3 (twice), range 12 - 3 = 9, levelled 7 towers of 6 (9 cubes move: 12 gives 6, 8 gives 2, 7 gives 1). */
 (function(){
-PL.word({id:'median',ur:'درمیانی عدد',w:'median',say:'MEE-dee-un',room:'4.5',
+PL.word({id:'median',w:'median',say:'MEE-dee-un',room:'4.5',
   mean:'The middle score when you line the scores up from smallest to biggest. With seven scores, it is the fourth one.',
   ex:'Lined up, the middle tower had 5 cubes, so the median was 5.',
   root:'From a Latin word meaning "in the middle".',
   formal:'The median is the middle value of a set of data that has been put in order.'});
-PL.word({id:'mode',ur:'عادہ',w:'mode',say:'MOHD',room:'4.5',
+PL.word({id:'mode',w:'mode',say:'MOHD',room:'4.5',
   mean:'The score that comes up most often. It is the score itself, not how many times it came up.',
   ex:'Two players scored 3, and every other score came up once, so the mode was 3.',
   root:'From a French word meaning "fashion": the most popular one.',
   formal:'The mode is the value that occurs most often in a set of data.'});
-PL.word({id:'range',ur:'سعت',w:'range',say:'RAYNJ',room:'4.5',
+PL.word({id:'range',w:'range',say:'RAYNJ',room:'4.5',
   mean:'How spread out the scores are: the biggest score take away the smallest score.',
   ex:'The best score was 12 and the lowest was 3, so the range was 12 − 3 = 9.',
   root:'From an old French word for a row or a line of things.',
   formal:'The range is the largest value minus the smallest value.'});
-PL.word({id:'mean',ur:'اوسط',w:'mean',say:'MEEN',room:'4.5',
+PL.word({id:'mean',w:'mean',say:'MEEN',room:'4.5',
   mean:'The average that shares the total equally. Add all the scores, then split the total into equal shares, one for each score.',
   ex:'42 cubes shared between 7 towers gave 6 each, so the mean was 6.',
   root:'From an old word for "middle".',

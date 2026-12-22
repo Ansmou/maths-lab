@@ -3,7 +3,7 @@
    Toy numbers: P1 bag + 5 vs 17 -> 5 off both, bag alone vs 12, bag holds 12. P2 bag + 3 vs 9 -> 3 off both, bag vs 6, bag holds 6.
    P3 two bags + 2 vs 14 -> 2 off both, two bags vs 12, 6 each. The toy treats every cherry as the same weight and the paper bag as weightless. */
 (function(){
-PL.word({id:'solve',ur:'حل کرنا',w:'solve',say:'SOLV',room:'6.5',
+PL.word({id:'solve',w:'solve',say:'SOLV',room:'6.5',
   mean:'To find the hidden number in a puzzle. On the tray, you take the same loose things off both sides until the bag is alone, and the other side shows what is in it.',
   ex:'We took 5 cherries off both sides, and the bag balanced 12 cherries. That solved the puzzle.',
   root:'From a Latin word meaning "to loosen" or "to untie", like undoing a knot.',

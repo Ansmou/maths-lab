@@ -3,17 +3,17 @@
    gap between old H (across 5) and new T (across 7) is 2. Quarter turns clockwise about H: one T (5,8) S (7,4); two T (9,4) S (5,2);
    three T (5,0) S (3,4); four back. One anticlockwise = three clockwise. */
 (function(){
-PL.word({id:'translation',ur:'شکل کو سرکانا',w:'translation',say:'trans-LAY-shun',room:'7.2',
+PL.word({id:'translation',w:'translation',say:'trans-LAY-shun',room:'7.2',
   mean:'A slide. Every corner of the shape moves the same number of squares across and the same number of squares up or down. The shape does not turn, flip or change size.',
   ex:'The Comet on the flagpole is a translation of the pattern: 6 squares right and 2 squares up.',
   root:'From a Latin word meaning carried across.',
   formal:'A translation moves every point of a shape the same distance in the same direction.'});
-PL.word({id:'rotation',ur:'شکل کو گھمانا',w:'rotation',say:'roh-TAY-shun',room:'7.2',
+PL.word({id:'rotation',w:'rotation',say:'roh-TAY-shun',room:'7.2',
   mean:'A turn of a shape about one fixed point, the centre. To describe it, say the centre, how far it turns and which way.',
   ex:'The Comet on the kids’ tent is the pattern turned a quarter turn clockwise about the pin at H.',
   root:'From the Latin word for a wheel.',
   formal:'A rotation turns a shape through a given angle about a fixed point called the centre of rotation.'});
-PL.word({id:'clockwise',ur:'گھڑی وار',w:'clockwise',say:'KLOK-wyze',room:'7.2',
+PL.word({id:'clockwise',w:'clockwise',say:'KLOK-wyze',room:'7.2',
   mean:'The way the hands of a clock go round. The other way is called anticlockwise.',
   ex:'A clock hand pointing at 9 turns a quarter turn clockwise to point at 12.',
   root:'Made from clock and wise, an old word for way: the way a clock goes.',

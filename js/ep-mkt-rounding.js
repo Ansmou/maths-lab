@@ -1,12 +1,12 @@
 /* Maths Lab, World 2 "Market Day", chapter 6 (the finale): The Wobbly Scales.
    Covers C1.9.1 rounding and C1.9.2 estimates (bounds as a Brain-buster). Toy: Plum's old weighing scales and a gram strip. */
 (function(){
-PL.word({id:'rounding',ur:'راؤنڈ کرنا',w:'rounding',say:'ROUND-ing',room:'2.6',
+PL.word({id:'rounding',w:'rounding',say:'ROUND-ing',room:'2.6',
   mean:'Changing a number to a nearby, tidier one, like the nearest 10. To round 496 to the nearest 10, find the tens either side (490 and 500) and pick the nearer one: 500.',
   ex:'Rounding 493 g to the nearest 10 g gives 490 g. A number exactly halfway, like 485, rounds up to 490.',
   root:'Something round has no sharp corners. Rounding takes the sharp, awkward corners off a number and leaves a tidy one.',
   formal:'Rounding to the nearest 10 means giving the multiple of 10 that is closest. A number exactly halfway between two tens is rounded up.'});
-PL.word({id:'estimate',ur:'اندازہ',w:'estimate',say:'ES-tih-mate',room:'2.6',
+PL.word({id:'estimate',w:'estimate',say:'ES-tih-mate',room:'2.6',
   mean:'A quick answer that is close but not exact. To estimate a sum, round each number first, then work it out.',
   ex:'496 + 504 + 493 is about 500 + 500 + 490 = 1490. The estimate is 1490 g.',
   root:'To estimate is to make a sensible guess about how much, using numbers that are easy to work with.',

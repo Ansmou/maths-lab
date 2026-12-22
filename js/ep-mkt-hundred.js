@@ -2,12 +2,12 @@
    Numbers the story quotes (all produced by the toy): 50 out of 100 = 50% = 1/2; 25 out of 100 = 25% = 1/4; 10 out of 100 = 10% = 1/10;
    1 shell = 1%; tray of 40: 50% = 20, 25% = 10, 10% = 4; Plum's 100 bags: 50% light + 40% heavy + 10% exact = 100%. */
 (function(){
-PL.word({id:'per-cent',ur:'فی صد',w:'per cent',say:'per SENT',room:'2.5',
+PL.word({id:'per-cent',w:'per cent',say:'per SENT',room:'2.5',
   mean:'Per cent means “out of 100”. We write it with the sign %.',
   ex:'50 per cent is 50 out of 100, which is one half.',
   root:'It comes from the Latin “per centum”, which means “by the hundred”. A century is 100 years.',
   formal:'Per cent means parts per hundred. The symbol % stands for “out of 100”.'});
-PL.word({id:'percentage',ur:'فی صد مقدار',w:'percentage',say:'per-SEN-tij',room:'2.5',
+PL.word({id:'percentage',w:'percentage',say:'per-SEN-tij',room:'2.5',
   mean:'A number written out of 100, with the % sign. It tells you how big a part is, whatever the size of the whole.',
   ex:'If 25 out of 100 shells are pink, the percentage of pink shells is 25%.',
   root:'Percentage is “per cent” plus “age”, like “mileage” for miles. It is a count of hundredths.',

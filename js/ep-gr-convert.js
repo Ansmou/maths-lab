@@ -4,12 +4,12 @@
    Shells -> crowns: 20 -> 5, 12 -> 3, 10 -> 2 and a half, 6 -> 1 and a half, 40 -> 10 (Shells stepper: 0, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40; the last stepper touched sets the direction).
    Pip: 20 shells - 12 shells = 8 left. Nibs's red line: 1 crown = 1 shell, so 3 crowns "= 3 shells". */
 (function(){
-PL.word({id:'conversion-graph',ur:'تبدیلی کا گراف',w:'conversion graph',say:'con-VER-zhun graf',room:'5.5',
+PL.word({id:'conversion-graph',w:'conversion graph',say:'con-VER-zhun graf',room:'5.5',
   mean:'A graph that changes one kind of amount into another. For the Swap Board, go up from the sea-crowns to the line, then across to read the shells. It works backwards too.',
   ex:'On the conversion graph, 3 sea-crowns reach the line at 12 shells.',
   root:'"Convert" comes from a Latin word meaning "to turn around" or "to change": you turn one amount into another.',
   formal:'A conversion graph is a straight-line graph used to change between two units or currencies.'});
-PL.word({id:'exchange-rate',ur:'شرح تبادلہ',w:'exchange rate',say:'ex-CHAYNJ rayt',room:'5.5',
+PL.word({id:'exchange-rate',w:'exchange rate',say:'ex-CHAYNJ rayt',room:'5.5',
   mean:'How many of one token you get for ONE of the other. On the Swap Board, 1 sea-crown = 4 shells, so the exchange rate is 4 shells for each sea-crown.',
   ex:'The exchange rate is 4 shells for 1 sea-crown, so 2 sea-crowns are 8 shells.',
   root:'"Exchange" comes from an old French word for swapping one thing for another. "Rate" comes from a Latin word for "worked out".',

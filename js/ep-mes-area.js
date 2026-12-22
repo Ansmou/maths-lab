@@ -1,12 +1,12 @@
 /* Maths Lab, World 3 "The Sandcastle Contest", chapter 3 (room 3.3): Towels on the Sand. Area by counting 1 m towels, then rows x towels.
    Toy numbers (12 m of rope): 1x5 -> 5, 2x4 -> 8, 3x3 -> 9, 4x2 -> 8, 5x1 -> 5. Others: 4x3 -> 12, 6x4 -> 24, 6x5 -> 30. */
 (function(){
-PL.word({id:'area',ur:'رقبہ',w:'area',say:'AIR-ee-uh',room:'3.3',
+PL.word({id:'area',w:'area',say:'AIR-ee-uh',room:'3.3',
   mean:'How much flat surface a shape covers. You count it in squares, like towels laid edge to edge with no gaps.',
   ex:'Nine towels cover Team Starfish’s plot, so its area is 9 square metres.',
   root:'From a Latin word meaning an open, flat space.',
   formal:'Area is the amount of surface inside a 2D shape, measured in square units.'});
-PL.word({id:'square-metre',ur:'مربع میٹر',w:'square metre',say:'SKWAIR MEE-ter',room:'3.3',
+PL.word({id:'square-metre',w:'square metre',say:'SKWAIR MEE-ter',room:'3.3',
   mean:'The area of a square that is 1 metre long and 1 metre wide. It is written m². One towel covers one square metre.',
   ex:'A plot covered by 9 towels has an area of 9 square metres, or 9 m².',
   root:'A metre is the unit of length. A square metre is a square with sides of one metre.',

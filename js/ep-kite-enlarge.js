@@ -3,17 +3,17 @@
    Factor 2: T (2,2), H (6,2), S (6,4) = 4 across, 2 up. Factor 3: T (3,3), H (9,3), S (9,6) = 6 across, 3 up.
    Map, 1 square = 10 m: judges' flag 4 squares = 40 m, tea tent 3 squares = 30 m, hill gate 5 squares = 50 m. */
 (function(){
-PL.word({id:'enlargement',ur:'بڑی کی ہوئی شکل',w:'enlargement',say:'en-LARJ-ment',room:'7.4',
+PL.word({id:'enlargement',w:'enlargement',say:'en-LARJ-ment',room:'7.4',
   mean:'A copy of a shape that is bigger but has exactly the same shape. Every length grows by the same number of times, and the corners stay the same.',
   ex:'The lamp shone the glass Comet onto the cloth. It came out 3 times bigger, but it was still the same Comet.',
   root:'From an old French word meaning to make large.',
   formal:'An enlargement is a transformation that multiplies every length of a shape by a scale factor from a fixed centre. Angles stay the same.'});
-PL.word({id:'scale-factor',ur:'اسکیل فیکٹر',w:'scale factor',say:'SKAYL FAK-ter',room:'7.4',
+PL.word({id:'scale-factor',w:'scale factor',say:'SKAYL FAK-ter',room:'7.4',
   mean:'The number of times every length is made bigger. With scale factor 3, a side of 2 squares becomes 6 squares.',
   ex:'The lamp was set to scale factor 3, so 2 across became 6 across and 1 up became 3 up.',
   root:'Scale is from a Latin word for a ladder: steps going up. A factor is a number you multiply by.',
   formal:'The scale factor of an enlargement is the number by which every length is multiplied.'});
-PL.word({id:'scale-drawing',ur:'پیمانے کے مطابق خاکہ',w:'scale drawing',say:'SKAYL DRAW-ing',room:'7.4',
+PL.word({id:'scale-drawing',w:'scale drawing',say:'SKAYL DRAW-ing',room:'7.4',
   mean:'A small copy of something big, like a map. Its scale says what one square stands for, so you count squares and then multiply.',
   ex:'On the festival map one square stood for 10 m, so 5 squares to the hill gate meant 5 × 10 = 50 m.',
   root:'Scale is from a Latin word for a ladder. A drawing is a picture made with lines.',

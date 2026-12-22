@@ -1,22 +1,22 @@
 /* Maths Lab, World 3 "The Sandcastle Contest", chapter 4 (room 3.4): The Turning Beam. Angles as amounts of turn.
    Toy numbers: Harbour to Sea 90, to Beach huts 180, to Dunes 270, back to Harbour 360 (four quarter turns). Small turn = 30. */
 (function(){
-PL.word({id:'angle',ur:'زاویہ',w:'angle',say:'ANG-gul',room:'3.4',
+PL.word({id:'angle',w:'angle',say:'ANG-gul',room:'3.4',
   mean:'An amount of turn. Two lines that meet at a point make an angle, and the angle tells how far you turn to go from one line to the other.',
   ex:'The lamp beam turned from the harbour to the sea: that turn is an angle.',
   root:'From a Latin word meaning a corner or a bend.',
   formal:'An angle is the amount of turn between two lines that meet at a point, measured in degrees.'});
-PL.word({id:'right-angle',ur:'قائمہ زاویہ',w:'right angle',say:'RITE ANG-gul',room:'3.4',
+PL.word({id:'right-angle',w:'right angle',say:'RITE ANG-gul',room:'3.4',
   mean:'A quarter turn: a square corner. It is 90 degrees. Degrees are small steps of turn, and 360 of them make a full turn.',
   ex:'The corner of a book is a right angle.',
   root:'The word right comes from a Latin word meaning upright, like a wall standing straight up.',
   formal:'A right angle is an angle of exactly 90 degrees, a quarter of a full turn.'});
-PL.word({id:'parallel',ur:'متوازی',w:'parallel',say:'PARE-uh-lel',room:'3.4',
+PL.word({id:'parallel',w:'parallel',say:'PARE-uh-lel',room:'3.4',
   mean:'Lines that stay the same distance apart and never meet, however far they go.',
   ex:'The two long walls of the fort are parallel.',
   root:'From Greek words meaning alongside one another.',
   formal:'Parallel lines are always the same distance apart, so they never meet.'});
-PL.word({id:'perpendicular',ur:'عمودی',w:'perpendicular',say:'per-pen-DIK-yoo-lar',room:'3.4',
+PL.word({id:'perpendicular',w:'perpendicular',say:'per-pen-DIK-yoo-lar',room:'3.4',
   mean:'Meeting at a right angle, a square corner. One line stands straight up from the other.',
   ex:'A wall of the fort is perpendicular to the wall beside it.',
   root:'From a Latin word for a plumb line, a string with a weight that hangs straight down.',

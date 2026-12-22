@@ -2,12 +2,12 @@
    Toy numbers: 18 -> + 7 -> 25 and backwards 25 -> - 7 -> 18; 5 -> 12; 10 -> 17; 9 -> double -> 18; 18 -> halve -> 9; 12 -> - 3 -> 9.
    Cards forwards: + 7, - 3, double, halve. Backwards the card shows the undo: - 7, + 3, halve, double. */
 (function(){
-PL.word({id:'function-machine',ur:'فنکشن مشین',w:'function machine',say:'FUNK-shun muh-SHEEN',room:'6.4',
+PL.word({id:'function-machine',w:'function machine',say:'FUNK-shun muh-SHEEN',room:'6.4',
   mean:'A machine that does the same step to every number that goes IN, and the new number comes OUT. A "+ 7" machine turns 18 into 25, and it turns 3 into 10.',
   ex:'The brass Recipe Machine added 7 to every tile: 5 came out 12, and 10 came out 17.',
   root:'A function is a job that something does. The machine is the picture we draw of that job.',
   formal:'A function machine applies the same rule to each input to give an output.'});
-PL.word({id:'inverse',ur:'الٹا عمل',w:'inverse',say:'IN-verse',room:'6.4',
+PL.word({id:'inverse',w:'inverse',say:'IN-verse',room:'6.4',
   mean:'The undo step. It puts a number back to where it was before the step. The undo of + 7 is − 7, and the undo of double is halve.',
   ex:'The machine added 7 to make 25, so the inverse took 7 away: 25 − 7 = 18.',
   root:'From a Latin word for "turned the other way".',

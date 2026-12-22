@@ -2,7 +2,7 @@
    Toy numbers: stars hide under ducks in the fixed order 2, 5, 9, 1, 7, 4, 10, 3, 6, 8 (first k of the list).
    k = 3: stars under 2, 5, 9 (duck 4 has none); 3 out of 10 star, 7 out of 10 not. k = 4: 2, 5, 9, 1. */
 (function(){
-PL.word({id:'outcome',ur:'ممکنہ نتیجہ',w:'outcome',say:'OWT-kum',room:'4.4',
+PL.word({id:'outcome',w:'outcome',say:'OWT-kum',room:'4.4',
   mean:'One thing that could happen. Picking a duck has two outcomes: a star, or no star.',
   ex:'The duck I lifted had no star, so "no star" was the outcome.',
   root:'From two old words that mean "come out": what comes out at the end.',

@@ -3,12 +3,12 @@
    Toy numbers: tower 3 x 3 x 4 = 9 per layer x 4 layers = 36; fort 6 x 3 x 2 = 18 per layer x 2 layers = 36.
    Other fills: 4x3x3 = 36, 2x2x5 = 20, 6x4x5 = 120. */
 (function(){
-PL.word({id:'volume',ur:'حجم',w:'volume',say:'VOL-yoom',room:'3.7',
+PL.word({id:'volume',w:'volume',say:'VOL-yoom',room:'3.7',
   mean:'The amount of space a solid fills. We measure it by counting how many cubes fit inside.',
   ex:'The tower and the fort both hold 36 blocks, so they have the same volume.',
   root:'From a Latin word for a rolled scroll, like an old book. A fat scroll took up a lot of room, so the word came to mean size.',
   formal:'The volume of a solid is the amount of three-dimensional space it occupies. The volume of a cuboid is length × width × height.'});
-PL.word({id:'cubic-centimetre',ur:'مکعب سینٹی میٹر',w:'cubic centimetre',say:'KYOO-bik SEN-tee-mee-ter',room:'3.7',
+PL.word({id:'cubic-centimetre',w:'cubic centimetre',say:'KYOO-bik SEN-tee-mee-ter',room:'3.7',
   mean:'The volume of a small cube that is 1 cm along every edge. We write it cm³.',
   ex:'A box that holds 60 little 1 cm cubes has a volume of 60 cm³.',
   root:'Cubic means measured with cubes. A centimetre is a small length: 100 of them make a metre.',

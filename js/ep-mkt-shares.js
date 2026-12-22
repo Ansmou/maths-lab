@@ -8,17 +8,17 @@ function pieSvg(n){
   return s+'</svg>';
 }
 
-PL.word({id:'fraction',ur:'کسر',w:'fraction',say:'FRAK-shun',room:'2.1',
+PL.word({id:'fraction',w:'fraction',say:'FRAK-shun',room:'2.1',
   mean:'A number that names some equal parts of one whole. 3/4 means 3 of the 4 equal parts the whole was cut into.',
   ex:'If a pie is cut into 4 equal slices and you eat 1, you ate the fraction 1/4.',
   root:'It comes from an old word for “broken”: a fraction is a piece broken off a whole.',
   formal:'A fraction is written as one whole number over another, such as 3/4. It describes part of a whole or part of a set.'});
-PL.word({id:'denominator',ur:'مخرج',w:'denominator',say:'dee-NOM-in-ay-ter',room:'2.1',
+PL.word({id:'denominator',w:'denominator',say:'dee-NOM-in-ay-ter',room:'2.1',
   mean:'The bottom number of a fraction. It says how many equal parts the whole is cut into.',
   ex:'In 3/8, the denominator is 8: the pie was cut into 8 equal parts.',
   root:'It comes from a word meaning “to name”: the bottom number names the kind of part, like quarters or eighths.',
   formal:'The denominator is the number below the line in a fraction. It shows into how many equal parts the whole is divided.'});
-PL.word({id:'numerator',ur:'شمار کنندہ',w:'numerator',say:'NEW-mer-ay-ter',room:'2.1',
+PL.word({id:'numerator',w:'numerator',say:'NEW-mer-ay-ter',room:'2.1',
   mean:'The top number of a fraction. It says how many of the equal parts we take.',
   ex:'In 3/8, the numerator is 3: we take 3 of the 8 parts.',
   root:'It comes from a word meaning “to count”: the top number counts the parts we have.',

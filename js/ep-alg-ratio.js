@@ -3,7 +3,7 @@
    Nibs's way (from 1 tray, each extra tray adds 1 scoop and 1 egg): trays 2, 3, 4 -> flour 4, 5, 6; sugar 2, 3, 4; eggs 3, 4, 5; too sweet.
    The toy treats every scoop as the same size, and keeps 6 buns a tray in both ways. */
 (function(){
-PL.word({id:'ratio',ur:'نسبت',w:'ratio',say:'RAY-shee-oh',room:'6.2',
+PL.word({id:'ratio',w:'ratio',say:'RAY-shee-oh',room:'6.2',
   mean:'A way to compare amounts in parts. 3 scoops of flour for every 1 scoop of sugar is the ratio 3 : 1, read "3 to 1". The order matters: flour first.',
   ex:'Pip’s dough has 6 scoops of flour and 2 of sugar. That is still the ratio 3 : 1.',
   root:'From a Latin word for "counting up" or "working out".',

@@ -1,17 +1,17 @@
 /* Maths Lab, World 6, chapter 7 (room 6.7): Buns for Everyone. Formulas, variables and substituting a number for a letter.
    Toy numbers: b = 6t. One tray holds 6 buns. t = 0 -> 0; 1 -> 6; 2 -> 12; 3 -> 18; 4 -> 24; 5 -> 30; 6 -> 36. 24 tasters need 4 trays. */
 (function(){
-PL.word({id:'formula',ur:'فارمولا',w:'formula',say:'FOR-myoo-la',room:'6.7',
+PL.word({id:'formula',w:'formula',say:'FOR-myoo-la',room:'6.7',
   mean:'A rule written in short with letters, that works for every number. b = 6t says: the buns are 6 times the trays, whether there is 1 tray or 100.',
   ex:'The formula b = 6t gave 24 buns for 4 trays and 36 buns for 6 trays.',
   root:'Latin for "a little rule".',
   formal:'A formula is a rule that links quantities, written using letters (variables).'});
-PL.word({id:'variable',ur:'متغیر',w:'variable',say:'VAIR-ee-uh-bul',room:'6.7',
+PL.word({id:'variable',w:'variable',say:'VAIR-ee-uh-bul',room:'6.7',
   mean:'A letter whose number can change. In b = 6t, the number of trays t can be 1, 2, 3 or more, and the buns b change with it.',
   ex:'In b = 6t, both b and t are variables: when t changes from 2 to 3, b changes from 12 to 18.',
   root:'From a word meaning "something that can vary", or change.',
   formal:'A variable is a letter that stands for a number that can take different values.'});
-PL.word({id:'substitute',ur:'حرف کی جگہ عدد رکھنا',w:'substitute',say:'SUB-sti-tyoot',room:'6.7',
+PL.word({id:'substitute',w:'substitute',say:'SUB-sti-tyoot',room:'6.7',
   mean:'To put a number in place of the letter, and then work it out. With t = 4, 6t becomes 6 × 4, which is 24.',
   ex:'Substituting t = 5 into b = 6t gives b = 6 × 5 = 30.',
   root:'From a Latin word for "to put in the place of another".',

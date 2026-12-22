@@ -2,12 +2,12 @@
    Toy numbers: P1 cup + 3 = 10 -> 7 (10 - 3 = 7); P2 cup + 8 = 12 -> 4; P3 10 = cup + 4 -> 6 (the total comes first);
    P4 cup - 2 = 6 -> 8 (2 tipped out, 6 left inside). The toy treats every pebble as the same size. */
 (function(){
-PL.word({id:'unknown',ur:'نامعلوم عدد',w:'unknown',say:'un-NOHN',room:'6.3',
+PL.word({id:'unknown',w:'unknown',say:'un-NOHN',room:'6.3',
   mean:'A number we do not know yet. In the toy, the cup hides it. We can still work it out from the other numbers in the puzzle.',
   ex:'In cup + 3 = 10, the number of pebbles under the cup is the unknown. It turned out to be 7.',
   root:'From old English: "un" means not, and "known" means we know it.',
   formal:'An unknown is a quantity whose value has not been found yet.'});
-PL.word({id:'equals-sign',ur:'برابر کا نشان',w:'equals sign',say:'EE-kwulz sine',room:'6.3',
+PL.word({id:'equals-sign',w:'equals sign',say:'EE-kwulz sine',room:'6.3',
   mean:'The sign = . It says that the two sides are the same amount. It does not mean "the answer comes next".',
   ex:'In 10 = cup + 4, the 10 comes first, and the puzzle still makes sense, because both sides are the same amount.',
   root:'First drawn in a book in 1557: two short lines of the same length, because nothing is more alike than two lines the same.',

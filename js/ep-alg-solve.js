@@ -2,7 +2,7 @@
    Toy numbers: E1 s + 9 = 14 -> 14 - 9 = 5; E2 4s = 20 -> 20 / 4 = 5; E3 s - 2 = 3 -> 3 + 2 = 5; bonus E4 6t = 24 -> 24 / 6 = 4.
    Check every clue: 5 + 9 = 14, 4 x 5 = 20, 5 - 2 = 3, all fit. The toy tray treats every cherry as the same weight and the bags as weighing almost nothing. */
 (function(){
-PL.word({id:'equation',ur:'مساوات',w:'equation',say:'ih-KWAY-zhun',room:'6.8',
+PL.word({id:'equation',w:'equation',say:'ih-KWAY-zhun',room:'6.8',
   mean:'A puzzle with an equals sign and a letter for the number we want to find, like s + 9 = 14. It says both sides are the same amount.',
   ex:'The clue s + 9 = 14 is an equation. Taking 9 from both sides gave s = 5.',
   root:'From a Latin word for "make equal".',

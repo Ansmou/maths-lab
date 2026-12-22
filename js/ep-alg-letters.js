@@ -2,12 +2,12 @@
    Toy numbers: P1 cup + 3 = 10 -> b = 7; P2 cup + 6 = 15 -> b = 9; P3 cup - 2 = 4 -> b = 6; P4 cup + cup = 12 -> b = 6 (6 + 6 = 12).
    Check drops the "Try b" number into every b: 7 + 3 = 10 ok, 5 + 3 = 8 not 10. Letter toggle swaps b for n; answers stay the same. */
 (function(){
-PL.word({id:'algebra',ur:'الجبرا',w:'algebra',say:'AL-jeh-bruh',room:'6.6',
+PL.word({id:'algebra',w:'algebra',say:'AL-jeh-bruh',room:'6.6',
   mean:'Maths where a letter stands for a number. The letter is a label for a number we do not know yet, so b + 3 = 10 is a cup puzzle written the short way.',
   ex:'Juno stuck the label b on the cup and wrote b + 3 = 10. That was algebra.',
   root:'From the Arabic al-jabr, "putting broken parts back together", in a book written about 1200 years ago.',
   formal:'Algebra is the branch of mathematics that uses letters and symbols to stand for numbers.'});
-PL.word({id:'expression',ur:'الجبری جملہ',w:'expression',say:'ik-SPRESH-un',room:'6.6',
+PL.word({id:'expression',w:'expression',say:'ik-SPRESH-un',room:'6.6',
   mean:'A short piece of maths made of numbers and letters, like b + 4. It means "the number b, and 4 more".',
   ex:'The cup and 4 more pebbles is the expression b + 4.',
   root:'From a Latin word for "pressing out", as if the idea is squeezed into a few signs.',

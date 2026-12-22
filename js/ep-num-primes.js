@@ -1,12 +1,12 @@
 /* World 1, chapter 2 (room 1.2): The Door That Only Likes Primes. Lock 2 of 6: the tile panel on the lighthouse door.
    Words: factor, prime-number. Concepts: pri-factor, pri-prime. Canvas toy: arrange tiles into rows. */
 (function(){
-PL.word({id:'factor',ur:'جزو ضربی',w:'factor',say:'FAK-ter',room:'1.2',
+PL.word({id:'factor',w:'factor',say:'FAK-ter',room:'1.2',
   mean:'A factor of a number is a number of rows that lays the tiles in a neat rectangle, with none left over. 3 is a factor of 12, because 3 rows of 4 use all 12 tiles.',
   ex:'Pip laid 12 tiles in 4 rows of 3, so 4 is a factor of 12.',
   root:'From a Latin word that means a maker: factors are the numbers you multiply to make a number.',
   formal:'A factor of a number is a whole number that divides it exactly, with nothing left over.'});
-PL.word({id:'prime-number',ur:'مفرد عدد',w:'prime number',say:'PRYME NUM-ber',room:'1.2',
+PL.word({id:'prime-number',w:'prime number',say:'PRYME NUM-ber',room:'1.2',
   mean:'A number with exactly two factors, 1 and itself. Its tiles make only one rectangle, a single line. 7 is prime. 12 is not. 1 is not prime, because it has only one factor.',
   ex:'Dot laid out 7 tiles. They only make one line, so 7 is a prime number.',
   root:'From a Latin word, primus, that means first. Every whole number bigger than 1 is a prime or can be made by multiplying primes.',

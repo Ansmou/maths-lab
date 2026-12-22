@@ -2,17 +2,17 @@
    Toy numbers: a gold star lamp on the gate (1 light) and 3 round lanterns on each lamp post. Lights up to post 1..8: 4, 7, 10, 13, 16, 19, 22, 25.
    Rule: add 3, first term 4. 6 posts = 19 = 1 + 3 + 3 + 3 + 3 + 3 + 3. 10 posts (Brain-buster) = 31. */
 (function(){
-PL.word({id:'sequence',ur:'عددی سلسلہ',w:'sequence',say:'SEE-kwunss',room:'6.1',
+PL.word({id:'sequence',w:'sequence',say:'SEE-kwunss',room:'6.1',
   mean:'A list of numbers that follows a pattern, one after another. The lights on the pier made the sequence 4, 7, 10, 13 and so on.',
   ex:'4, 7, 10, 13, 16, 19 is a sequence: each number is 3 more than the one before.',
   root:'From a Latin word for "follow": each number follows the one before it.',
   formal:'A sequence is an ordered list of numbers that follows a rule.'});
-PL.word({id:'term',ur:'سلسلے کی رقم',w:'term',say:'TURM',room:'6.1',
+PL.word({id:'term',w:'term',say:'TURM',room:'6.1',
   mean:'One number in a sequence. In 4, 7, 10, the first term is 4, the second term is 7 and the third term is 10.',
   ex:'The sixth term of 4, 7, 10, 13, 16, 19 is 19.',
   root:'From a Latin word for "an end or a limit": each number is one stop along the list.',
   formal:'A term is one of the numbers in a sequence.'});
-PL.word({id:'term-to-term-rule',ur:'اگلی رقم کا قاعدہ',w:'term-to-term rule',say:'turm too turm rool',room:'6.1',
+PL.word({id:'term-to-term-rule',w:'term-to-term rule',say:'turm too turm rool',room:'6.1',
   mean:'The rule that tells you how to get from one term to the next, like "add 3". You also need to know the first term to start.',
   ex:'The rule "add 3" with first term 4 gives 4, 7, 10, 13.',
   root:'It says how to go from one term to the next term, so the name says it twice.',

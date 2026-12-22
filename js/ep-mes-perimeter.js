@@ -2,7 +2,7 @@
    Concepts: per-around, per-rectangle. Word: perimeter. Canvas toy: a crab walks the rope round a fence on a 1 m grid.
    Toy numbers: perimeter = 2 × (length + width): 3×3 -> 12, 5×1 -> 12, 4×2 -> 12, 1×1 -> 4, 6×4 -> 20, 6×5 -> 22. */
 (function(){
-PL.word({id:'perimeter',ur:'احاطہ',w:'perimeter',say:'per-IM-uh-ter',room:'3.2',
+PL.word({id:'perimeter',w:'perimeter',say:'per-IM-uh-ter',room:'3.2',
   mean:'The distance all the way round the edge of a shape. Walk round it and add up every side.',
   ex:'The rope fence is 3 m by 3 m, so its perimeter is 3 + 3 + 3 + 3 = 12 m.',
   root:'From two Greek words: peri, which means around, and metron, which means measure. So it is the measure around.',

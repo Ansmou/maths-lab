@@ -3,17 +3,17 @@
    lopsided 6 -> 0,1,1,0,0,4 (throws 6 6 2 6 6 3); lopsided 60 -> 6,5,7,6,6,30; lopsided 600 -> 60,62,58,61,59,300.
    Expected: 1, 10, 100 for every set (throws / 6). */
 (function(){
-PL.word({id:'fair-dice',ur:'منصفانہ پانسہ',w:'fair dice',say:'fair DICE',room:'4.6',
+PL.word({id:'fair-dice',w:'fair dice',say:'fair DICE',room:'4.6',
   mean:'A dice where every number has the same chance, 1 out of 6. Over many throws, every number comes up about equally often.',
   ex:'The golden dice gave about 100 of each number in 600 throws, so it is a fair dice.',
   root:'"Fair" is a very old English word. One of its meanings is even-handed: a fair dice plays no favourites.',
   formal:'A fair dice is one where all outcomes are equally likely.'});
-PL.word({id:'bias',ur:'جانب داری',w:'bias',say:'BY-us',room:'4.6',
+PL.word({id:'bias',w:'bias',say:'BY-us',room:'4.6',
   mean:'When a dice or a game favours some outcomes more than others. A biased dice lands on one number more often than the rest.',
   ex:'The old wooden dice has a bias: it lands on 6 about half the time.',
   root:'From an old French word that meant slanting or sideways, like a ball that rolls to one side.',
   formal:'Bias is when the outcomes are not equally likely.'});
-PL.word({id:'expected-frequency',ur:'متوقع تعداد',w:'expected frequency',say:'ex-PEK-tid FREE-kwen-see',room:'4.6',
+PL.word({id:'expected-frequency',w:'expected frequency',say:'ex-PEK-tid FREE-kwen-see',room:'4.6',
   mean:'How many times you expect something to happen. For a fair dice, it is the number of throws shared by 6. Real counts land near it, not exactly on it.',
   ex:'In 600 throws of a fair dice, the expected frequency of each number is 600 ÷ 6 = 100.',
   root:'Expected means looked forward to. Frequency comes from a Latin word meaning crowded or often.',

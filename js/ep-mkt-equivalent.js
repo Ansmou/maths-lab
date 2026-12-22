@@ -1,12 +1,12 @@
 /* Maths Lab, World 2 "Market Day", chapter 2: Same Size, Different Names.
    Covers C1.4.2: equivalent fractions and the simplest form. Toy: a paper strip you can fold and unfold. */
 (function(){
-PL.word({id:'equivalent-fractions',ur:'معادل کسریں',w:'equivalent fractions',say:'ih-KWIV-uh-lent FRAK-shunz',room:'2.2',
+PL.word({id:'equivalent-fractions',w:'equivalent fractions',say:'ih-KWIV-uh-lent FRAK-shunz',room:'2.2',
   mean:'Fractions with different numbers that name exactly the same amount.',
   ex:'1/2, 2/4 and 4/8 are equivalent fractions: they are the same amount of paper.',
   root:'Equi- means equal, and valent comes from a word for worth. Equivalent means equal in worth.',
   formal:'Equivalent fractions have the same value. Multiplying or dividing the numerator and the denominator by the same number gives an equivalent fraction.'});
-PL.word({id:'simplest-form',ur:'مختصر ترین شکل',w:'simplest form',say:'SIM-plest form',room:'2.2',
+PL.word({id:'simplest-form',w:'simplest form',say:'SIM-plest form',room:'2.2',
   mean:'The same fraction written with the smallest whole numbers you can use. You unfold it as far as it will go.',
   ex:'4/8 unfolds to 2/4 and then to 1/2. So 1/2 is the simplest form of 4/8.',
   root:'Simplest means the easiest, with the least fuss. Form means the way something is written.',

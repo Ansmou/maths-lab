@@ -3,12 +3,12 @@
    Others: 1,1 -> 2; 2,1 -> 5; 2,2 -> 8; 3,1 -> 10; 3,2 -> 13; 3,3 -> 18; 4,1 -> 17; 4,2 -> 20; 4,4 -> 32 (only 4 and 3 give a whole side).
    The toy pulls the string perfectly straight; a real string sags a little. */
 (function(){
-PL.word({id:'hypotenuse',ur:'وتر',w:'hypotenuse',say:'hy-POT-en-yooz',room:'7.6',
+PL.word({id:'hypotenuse',w:'hypotenuse',say:'hy-POT-en-yooz',room:'7.6',
   mean:'The longest side of a right-angled triangle. It is the side opposite the right angle, so it stretches across from the corner that is square.',
   ex:'On the kite string triangle, the slanting string was the hypotenuse: 5 squares long.',
   root:'From a Greek word meaning "stretching under": it stretches across from the right angle.',
   formal:'The hypotenuse is the side of a right-angled triangle opposite the right angle. It is the longest side.'});
-PL.word({id:'pythagoras-theorem',ur:'مسئلہ فیثاغورث',w:'Pythagoras’ theorem',say:'py-THAG-or-us THEER-um',room:'7.6',
+PL.word({id:'pythagoras-theorem',w:'Pythagoras’ theorem',say:'py-THAG-or-us THEER-um',room:'7.6',
   mean:'In a right-angled triangle, the square on the hypotenuse holds as many small squares as the squares on the two other sides together. To find the hypotenuse, square the short sides, add, then find the side of that square.',
   ex:'The short sides were 4 and 3, so 16 + 9 = 25, and the hypotenuse was 5.',
   root:'Named after Pythagoras, a Greek thinker who lived about 2500 years ago. Clay tablets from Babylon show that people knew such triangles even earlier. A theorem is a maths fact that has been proved true.',

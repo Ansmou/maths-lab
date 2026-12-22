@@ -14,12 +14,12 @@ function packText(L){
   return p.join(', ');
 }
 
-PL.word({id:'digit',ur:'ہندسہ',w:'digit',say:'DIJ-it',room:'1.1',
+PL.word({id:'digit',w:'digit',say:'DIJ-it',room:'1.1',
   mean:'One of the ten number symbols: 0, 1, 2, 3, 4, 5, 6, 7, 8 and 9. The number 243 is written with three digits.',
   ex:'The number 1206 has four digits, and one of them is a zero.',
   root:'From the Latin word for a finger. People first counted on their ten fingers!',
   formal:'A digit is one of the symbols 0 to 9 used to write numbers.'});
-PL.word({id:'place-value',ur:'مقامی قیمت',w:'place value',say:'PLAYSS VAL-yoo',room:'1.1',
+PL.word({id:'place-value',w:'place value',say:'PLAYSS VAL-yoo',room:'1.1',
   mean:'How much a digit is worth depends on the place where it stands. A 2 in the crates place counts 2 crates, but a 2 in the loose place counts just 2 pebbles.',
   ex:'In 1206 the 2 stands in the hundreds place, but in 1026 the 2 stands in the tens place, so it is worth twenty.',
   root:'Place comes from an old word for a wide street. Value means how much something is worth.',

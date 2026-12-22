@@ -4,7 +4,7 @@
    Nibs drops every minus: (-3, 2) -> bakery (3, 2); (-3, -2) -> (3, 2) bakery; (-4, -3) -> (4, 3) park gates.
    The pin walks across first, then up, 0.25 s a step, at most 9 steps. Windmill to bakery across: 3 + 3 = 6 steps. */
 (function(){
-PL.word({id:'quadrant',ur:'ربع',w:'quadrant',say:'KWOD-rant',room:'5.2',
+PL.word({id:'quadrant',w:'quadrant',say:'KWOD-rant',room:'5.2',
   mean:'One of the four quarters of a map. The across line and the up line cross in the middle and cut the map into four quadrants: right and up, left and up, left and down, right and down.',
   ex:'The windmill is in the left-and-up quadrant of the town map.',
   root:'From a Latin word for "a quarter". Four quadrants make a whole map, like four quarters make a whole.',

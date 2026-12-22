@@ -3,12 +3,12 @@
    Toy numbers: fish 1 line, order 1; square 4 lines, order 4; rectangle 2 lines, order 2 (corner lines do not match);
    starfish 5 lines, order 5; windmill 0 lines, order 4. */
 (function(){
-PL.word({id:'line-of-symmetry',ur:'تشاکل کا خط',w:'line of symmetry',say:'LYNE of SIM-uh-tree',room:'3.5',
+PL.word({id:'line-of-symmetry',w:'line of symmetry',say:'LYNE of SIM-uh-tree',room:'3.5',
   mean:'A fold line that splits a shape into two halves that match exactly. A mirror stood on the line shows the whole shape again.',
   ex:'A square tower top has a line of symmetry straight down the middle.',
   root:'Symmetry comes from Greek words meaning measured together: both sides have the same measure.',
   formal:'A line of symmetry divides a shape into two parts that are mirror images of each other.'});
-PL.word({id:'rotational-symmetry',ur:'گردشی تشاکل',w:'rotational symmetry',say:'roh-TAY-shun-ul SIM-uh-tree',room:'3.5',
+PL.word({id:'rotational-symmetry',w:'rotational symmetry',say:'roh-TAY-shun-ul SIM-uh-tree',room:'3.5',
   mean:'A shape has it if it looks exactly the same at some places while you spin it. The number of times it looks the same in one full turn is its order.',
   ex:'A square looks the same 4 times in one full turn, so its order of rotational symmetry is 4.',
   root:'Rotational comes from the Latin word for a wheel. The shape spins like a wheel.',

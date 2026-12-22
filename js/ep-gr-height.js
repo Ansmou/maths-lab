@@ -2,12 +2,12 @@
    Toy numbers (scripted): minutes since 13:50 -> metres: 0:20, 10:60, 20:100, 30:120, 40:100, 50:60, 60:40.
    Highest 120 m at 30 minutes; last 40 m at 60 minutes. Read between: 15 -> 80, 45 -> 80, 5 -> 40, 25 -> 110, 35 -> 110, 55 -> 50 (the Read at minute stepper moves in 5s). */
 (function(){
-PL.word({id:'line-graph',ur:'لائن گراف',w:'line graph',say:'LINE graf',room:'5.4',
+PL.word({id:'line-graph',w:'line graph',say:'LINE graf',room:'5.4',
   mean:'A picture of numbers that change, made of dots joined by lines. Time goes across and the amount goes up, so you can see it rise, peak and sink.',
   ex:'The line graph of Nimbus went up to a peak at 30 minutes and then sank.',
   root:'Graph comes from a Greek word meaning "to write" or "to draw". A line graph is drawn with a line.',
   formal:'A line graph plots data against time and joins the points in order.'});
-PL.word({id:'plot',ur:'گراف پر نقطہ لگانا',w:'plot',say:'PLOT',room:'5.4',
+PL.word({id:'plot',w:'plot',say:'PLOT',room:'5.4',
   mean:'To mark a dot on a graph for one row of a table. You go across to the time, then up to the height, and put the dot where they meet.',
   ex:'Pip plotted 60 minutes and 40 m: across to 60, up to 40, and a dot.',
   root:'Plot is an old English word for a small patch of ground. A plot on a graph is a small marked spot.',

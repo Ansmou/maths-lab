@@ -1,12 +1,12 @@
 /* Chapter 1.4: Two Lamps, One Flash. Multiples, common multiples and the lowest common multiple (HCF only as a Brain-buster).
    Lamp A flashes every 4 s, lamp B (like Orla's beacon) every 6 s; together every 12 s. */
 (function(){
-PL.word({id:'multiple',ur:'اضعاف',w:'multiple',say:'MUL-tih-pul',room:'1.4',
+PL.word({id:'multiple',w:'multiple',say:'MUL-tih-pul',room:'1.4',
   mean:'What you land on when you count in jumps of a number. The multiples of 4 are 4, 8, 12, 16 and on and on. It is the times table of that number.',
   ex:'The lamp flashed at 4, 8 and 12 seconds, which are all multiples of 4.',
   root:'From a Latin word meaning "many folds": many copies of the same number.',
   formal:'A multiple of a number is the answer you get when you multiply that number by a whole number such as 1, 2 or 3.'});
-PL.word({id:'lowest-common-multiple',ur:'ذواضعاف اقل',w:'lowest common multiple',say:'LOW-est KOM-un MUL-tih-pul',room:'1.4',
+PL.word({id:'lowest-common-multiple',w:'lowest common multiple',say:'LOW-est KOM-un MUL-tih-pul',room:'1.4',
   mean:'The first number that is in the times tables of BOTH numbers. For 4 and 6 it is 12.',
   ex:'The two lamps first flash together at 12 seconds, the lowest common multiple of 4 and 6.',
   root:'Lowest means smallest, common means shared, and multiple is a number from a times table.',

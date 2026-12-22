@@ -1,12 +1,12 @@
 /* Maths Lab, World 1 "The Lighthouse Locks", chapter 6 (the finale): The Lamp's Last Lock.
    Covers C1.6: the order of operations and brackets. Toy: two calculating machines (Left-to-Right and Rule). */
 (function(){
-PL.word({id:'order-of-operations',ur:'عملوں کی ترتیب',w:'order of operations',say:'OR-der of op-er-AY-shunz',room:'1.6',
+PL.word({id:'order-of-operations',w:'order of operations',say:'OR-der of op-er-AY-shunz',room:'1.6',
   mean:'The agreed order for the jobs in a sum: brackets first, then × and ÷, then + and −. Jobs of the same rank go from left to right.',
   ex:'The order of operations says 3 × 4 goes before the + in 2 + 3 × 4.',
   root:'An operation is a job you do to numbers, like adding or multiplying. The order tells you which job goes first.',
   formal:'The order of operations: brackets first, then multiplication and division, then addition and subtraction, working from left to right.'});
-PL.word({id:'brackets',ur:'بریکٹ',w:'brackets',say:'BRACK-its',room:'1.6',
+PL.word({id:'brackets',w:'brackets',say:'BRACK-its',room:'1.6',
   mean:'Curved marks ( ) around part of a sum. They mean: do this part first.',
   ex:'In (2 + 3) × 4, the brackets say to add first.',
   root:'A bracket is also the small metal support that holds up a shelf. Brackets in a sum hold one part of it together.',

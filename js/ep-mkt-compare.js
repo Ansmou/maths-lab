@@ -1,12 +1,12 @@
 /* Maths Lab, World 2 "Market Day", chapter 4: Nibs and the Bigger Half.
    Covers C1.5 (order quantities, the signs < and >). Toy: a sort board (less than, exactly, more than a half). */
 (function(){
-PL.word({id:'greater-than',ur:'سے بڑا',w:'greater than',say:'GRAY-ter than',room:'2.4',
+PL.word({id:'greater-than',w:'greater than',say:'GRAY-ter than',room:'2.4',
   mean:'Bigger than. The sign > means "greater than": its open side faces the bigger number.',
   ex:'504 g > 500 g, so 504 g is greater than 500 g.',
   root:'"Great" is an old word for "big", so "greater" means "bigger". The sign > is a mouth that opens towards the bigger number.',
   formal:'7 > 3 means 7 is greater than 3. The wide, open end of the sign faces the larger quantity.'});
-PL.word({id:'less-than',ur:'سے چھوٹا',w:'less than',say:'LESS than',room:'2.4',
+PL.word({id:'less-than',w:'less than',say:'LESS than',room:'2.4',
   mean:'Smaller than. The sign < means "less than": its open side faces the bigger number.',
   ex:'496 g < 500 g, so 496 g is less than 500 g.',
   root:'"Less" means "not as much". In 496 g < 500 g, the mouth opens towards the 500 g, the bigger one.',

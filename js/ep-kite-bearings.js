@@ -2,12 +2,12 @@
    Toy numbers: pointer turns clockwise from north in steps of 45. 000 tea tent, 045 music tent, 090 judges' flag, 135 kite shed (the flash),
    180 harbour (off the map), 225 lemonade stall, 270 hill gate, 315 kids' tent; 360 shows as 000. South-east = 90 + 45 = 135. */
 (function(){
-PL.word({id:'bearing',ur:'سمت کا زاویہ',w:'bearing',say:'BAIR-ing',room:'7.5',
+PL.word({id:'bearing',w:'bearing',say:'BAIR-ing',room:'7.5',
   mean:'A way to say which direction a place is in. Face north, then turn clockwise until you face the place. The turn in degrees is the bearing, written with three figures.',
   ex:'From the kite post, the judges’ flag is a quarter turn clockwise from north, so its bearing is 090.',
   root:'A sailors’ word: the way a ship bears, or points.',
   formal:'A three-figure bearing is an angle measured clockwise from north, from 000 to 359 degrees.'});
-PL.word({id:'compass-point',ur:'سمت',w:'compass point',say:'KUM-pus POINT',room:'7.5',
+PL.word({id:'compass-point',w:'compass point',say:'KUM-pus POINT',room:'7.5',
   mean:'One of the named directions on a compass: north, east, south and west, and the four in between, like north-east and south-west.',
   ex:'South-east sits halfway between south and east, so it is a compass point with bearing 135.',
   root:'A compass is the tool sailors use to find north. The word comes from old words for "to measure by steps".',

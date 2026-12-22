@@ -4,17 +4,17 @@
    Pings in order: 5, 2 / 7, 1 / 4, 4 / OFF MAP. The pin walks across first, then up, 0.25 s a step, at most 14 steps.
    Nibs's pin goes to the swapped point: 5, 2 puts him at the lighthouse (2, 5). */
 (function(){
-PL.word({id:'coordinates',ur:'محددات',w:'coordinates',say:'koh-OR-din-its',room:'5.1',
+PL.word({id:'coordinates',w:'coordinates',say:'koh-OR-din-its',room:'5.1',
   mean:'The two numbers that tell you where a place is on a squared map. The first says how far across, the second how far up, counting from the corner.',
   ex:'The coordinates of the bandstand are (5, 2): 5 across, then 2 up.',
   root:'From Latin words for "ordered together": the two numbers work as a pair, in order.',
   formal:'The across number is called the x-coordinate and the up number the y-coordinate. They are written in brackets as (x, y).'});
-PL.word({id:'origin',ur:'مبدا',w:'origin',say:'OR-ih-jin',room:'5.1',
+PL.word({id:'origin',w:'origin',say:'OR-ih-jin',room:'5.1',
   mean:'The corner where you start counting, written (0, 0). Every place on the map is counted from the origin.',
   ex:'On Gale’s map the hut sits at the origin, the bottom-left corner.',
   root:'From a Latin word for "beginning" or "rising".',
   formal:'The origin is the point (0, 0), where the two axes meet.'});
-PL.word({id:'axis',ur:'محور',w:'axis',say:'AX-iss',room:'5.1',
+PL.word({id:'axis',w:'axis',say:'AX-iss',room:'5.1',
   mean:'One of the two lines you count along: the bottom line for across, the side line for up. Two of them are called axes.',
   ex:'The stile is at 3 across and 0 up, so it sits on the bottom axis.',
   root:'A Latin word for the pole a wheel turns on.',

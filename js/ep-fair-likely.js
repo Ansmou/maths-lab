@@ -2,12 +2,12 @@
    Toy numbers: wheel of 8 parts; 7 red -> "likely", scripted 8 spins RRRBRRBR = 6 red, 2 blue (blue on spins 4 and 7);
    4 red -> even chance; 0 red -> impossible; 8 red -> certain; 1 red -> unlikely. */
 (function(){
-PL.word({id:'probability',ur:'امکان',w:'probability',say:'prob-uh-BIL-ih-tee',room:'4.3',
+PL.word({id:'probability',w:'probability',say:'prob-uh-BIL-ih-tee',room:'4.3',
   mean:'How likely something is, written as a number on a line from 0 to 1. 0 means it cannot happen. 1 means it is certain to happen.',
   ex:'The wheel has 7 red parts out of 8, so the probability of red is close to 1.',
   root:'From the Latin word probare, which means to test or to prove.',
   formal:'Probability is a measure of the chance that an event happens, on a scale from 0 to 1.'});
-PL.word({id:'even-chance',ur:'برابر کا امکان',w:'even chance',say:'EE-ven chans',room:'4.3',
+PL.word({id:'even-chance',w:'even chance',say:'EE-ven chans',room:'4.3',
   mean:'A chance halfway between impossible and certain: one half. It is as likely to happen as not to happen.',
   ex:'A wheel with 4 red parts out of 8 gives red an even chance.',
   root:'"Even" here means level or equal: the two sides are level.',

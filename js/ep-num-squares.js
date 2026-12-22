@@ -1,17 +1,17 @@
 /* World 1 "The Lighthouse Locks", chapter 3 (room 1.3): Sixty-Four Steps. Lock three: the lamp-room hatch.
    Square numbers, square roots and cube numbers, built from tiles and blocks. 64 = 8 x 8 = 4 x 4 x 4. */
 (function(){
-PL.word({id:'square-number',ur:'مربع عدد',w:'square number',say:'SKWAIR NUM-ber',room:'1.3',
+PL.word({id:'square-number',w:'square number',say:'SKWAIR NUM-ber',room:'1.3',
   mean:'A number of tiles that can be laid out as a perfect square, with the same number of rows as tiles in each row. 9 tiles make a 3 by 3 square.',
   ex:'Pip lined up 16 tiles into 4 rows of 4, so 16 is a square number.',
   root:'It is called square because the tiles make a square shape.',
   formal:'A square number is a whole number multiplied by itself, for example 3 × 3 = 9. The first few are 1, 4, 9, 16, 25.'});
-PL.word({id:'square-root',ur:'جذر المربع',w:'square root',say:'SKWAIR ROOT',room:'1.3',
+PL.word({id:'square-root',w:'square root',say:'SKWAIR ROOT',room:'1.3',
   mean:'The length of one side of the square. A square of 9 tiles has sides of 3 tiles, so the square root of 9 is 3.',
   ex:'The square root of 64 is 8, because a square of 64 tiles has sides of 8.',
   root:'A root is what a plant grows from. A square grows from its side, so the side is its root.',
   formal:'The square root of a number is the positive number that gives that number when multiplied by itself. For example, the square root of 49 is 7 (√49 = 7).'});
-PL.word({id:'cube-number',ur:'مکعب عدد',w:'cube number',say:'KYOOB NUM-ber',room:'1.3',
+PL.word({id:'cube-number',w:'cube number',say:'KYOOB NUM-ber',room:'1.3',
   mean:'A number of blocks that can be stacked into a perfect cube, with the same length, width and height. 8 blocks make a cube 2 blocks long.',
   ex:'A cube with 4 blocks along each edge uses 64 blocks, so 64 is a cube number.',
   root:'A cube is a solid shape with six equal square faces, like a game die.',

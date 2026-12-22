@@ -2,12 +2,12 @@
    Toy numbers: triangle 1 (the Comet triangle) 40 + 110 + 30 = 180; triangle 2 90 + 60 + 30; triangle 3 70 + 50 + 60; triangle 4 20 + 20 + 140;
    every triangle 180. Kite shape 80 + 110 + 60 + 110 = 360, cut top to bottom into two triangles 180 + 180 = 360. */
 (function(){
-PL.word({id:'degree',ur:'ڈگری',w:'degree',say:'dih-GREE',room:'7.3',
+PL.word({id:'degree',w:'degree',say:'dih-GREE',room:'7.3',
   mean:'A small step of turn, written with a little circle: °. There are 360 degrees in a full turn, 180° in a half turn and 90° in a quarter turn.',
   ex:'The three torn corners made 40° + 110° + 30° = 180°, a half turn.',
   root:'From a Latin word meaning "a step".',
   formal:'A degree is a unit for measuring angles. A full turn is 360 degrees. (Temperature has degrees too, but that is a different use.)'});
-PL.word({id:'quadrilateral',ur:'چار ضلعی شکل',w:'quadrilateral',say:'kwod-rih-LAT-er-ul',room:'7.3',
+PL.word({id:'quadrilateral',w:'quadrilateral',say:'kwod-rih-LAT-er-ul',room:'7.3',
   mean:'A flat shape with four straight sides. Squares, rectangles and Ottoline’s kite shape are all quadrilaterals. Its four corners make 360°.',
   ex:'Ottoline’s kite shape is a quadrilateral: cut corner to corner it makes two triangles, so its corners make 180° + 180° = 360°.',
   root:'From Latin words for "four sides".',
