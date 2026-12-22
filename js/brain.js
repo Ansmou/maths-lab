@@ -193,10 +193,7 @@ B.record=function(q,res){
   if(res.kind==='predict'){cc.pre[1]++;if(ok)cc.pre[0]++;if(res.m)B.noteMisc(res.m,c);PL.save();return;}
   var mult=conf==='s'?.5:(conf==='g'?1.6:1),g=clamp(chance(q)*mult,.03,.6),s=conf==='s'?.04:(conf==='g'?.2:.1),p=cc.p;
   var p0=p;
-  var p0=p;
   p=ok?p*(1-s)/(p*(1-s)+(1-p)*g):p*s/(p*s+(1-p)*(1-g));
-  /* a Brain-buster (q.hard) is an optional stretch question: a miss counts only half as much against the idea */
-  if(q.hard&&!ok)p=(p0+p)/2;
   /* a Brain-buster (q.hard) is an optional stretch question: a miss counts only half as much against the idea */
   if(q.hard&&!ok)p=(p0+p)/2;
   p=clamp(p+(1-p)*.12,.02,.98);

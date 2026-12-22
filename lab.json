@@ -1,0 +1,12 @@
+{
+  "id": "maths-lab",
+  "repo": "maths-lab",
+  "name": "Maths Lab",
+  "shortName": "Maths Lab",
+  "title": "Maths Lab: story lessons for ages 8 to 12 | Learn with Famza",
+  "description": "Maths told as a story for ages 8 to 12: numbers, shapes, data and first algebra. It builds the ideas children meet later at IGCSE and O Level.",
+  "about": "Maths Lab is a set of story lessons for children aged 8 to 12. In the harbour village of Pebblewick, children solve cases with numbers, fractions, measuring, shapes, data, graphs and first algebra. It starts from the basics and builds the ideas children meet later at IGCSE and O Level.",
+  "icon": "🔦",
+  "themeColour": "#3f87c9",
+  "offline": true
+}

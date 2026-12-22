@@ -24,6 +24,7 @@ function pickT(k,d){var v=TXT[k];return Array.isArray(v)&&v.length?v[Math.floor(
   if(css){var st=document.createElement('style');st.textContent=css;(document.head||document.documentElement).appendChild(st);}})();
 var sim={on:false,raf:0,api:null,last:0};
 var typer=null,homeTimer=null;
+var SB=PL.RM?'auto':'smooth';   /* scrolling: no glide for people who asked for less motion */
 
 /* ---------- small helpers ---------- */
 function stopSim(){sim.on=false;if(sim.raf)cancelAnimationFrame(sim.raf);sim.raf=0;if(sim.api&&sim.api.cleanup)safe(function(){sim.api.cleanup();});sim.api=null;}
@@ -62,25 +63,73 @@ function rightText(q){
   if(t==='fill')return q.a;if(t==='num')return q.a+' '+(q.unit||'');if(t==='order')return q.items.join(' → ');return '';
 }
 
+/* ---------- sound on/off: one button at the top right of every screen (left out where the shared kit already shows one) ---------- */
+function sndHTML(){
+  if(window.LM&&LM.isMuted)return '';
+  var m=PL.muted();return '<button type="button" class="snd" aria-label="'+(m?'Sound is off. Turn it on':'Sound is on. Turn it off')+'">'+(m?'🔇':'🔊')+'</button>';
+}
+/* ---------- "Read to me": 🔊 buttons on bubbles, questions and answers, and a switch (P.readMe, additive) that reads each new one by itself ----------
+   core.js finds a voice that lives on the device; without one, CSS keeps every .rd button hidden and nothing is read. */
+var sayNow='';   /* the line now in the speech bubble */
+function rdHTML(kind,label){return '<button type="button" class="btn sm rd" data-rd="'+kind+'"><span class="r0">🔊 '+label+'</span><span class="r1">⏹ Stop</span></button>';}
+function autoRead(){return !!(PL.P&&PL.P.readMe===true&&!PL.muted()&&PL.storyVoice());}
+/* the words on a piece of the page, block by block, without the read button itself; escaped, because PL.spoken expects HTML */
+function domText(el){
+  if(!el)return '';var c=el.cloneNode(true);
+  Array.prototype.forEach.call(c.querySelectorAll('.rd'),function(x){x.parentNode.removeChild(x);});
+  Array.prototype.forEach.call(c.querySelectorAll('.blank'),function(x){if(!x.textContent.trim()||x.textContent==='\u00a0')x.textContent=' blank ';});
+  var out=[];
+  Array.prototype.forEach.call(c.childNodes,function(n){var t=String(n.textContent||'').trim();if(!t)return;if(n.nodeType===1&&/^(DIV|P|LI|B)$/.test(n.tagName)){out.push(/[.!?:]["'\u201D\u2019)]*$/.test(t)?t:t+'.');}else out.push(t);});
+  return esc(out.join(' '));
+}
+function qReadText(card){
+  var out=[domText(card.querySelector('.qtext'))];
+  Array.prototype.forEach.call(card.querySelectorAll('.opt:not([disabled]),.bk:not([disabled])'),function(b){out.push(esc(b.textContent.trim().replace(/[.]$/,''))+'.');});
+  return out.join(' ');
+}
+function rdText(b){
+  var k=b.getAttribute('data-rd');
+  if(k==='dlg')return sayNow;
+  if(k==='q')return qReadText(b.closest('.qc'));
+  if(k==='fb')return domText(b.closest('.fb'));
+  return domText(b.closest('.msg'));
+}
+PL.onReadEnd=function(){Array.prototype.forEach.call(document.querySelectorAll('.rd.on'),function(x){x.classList.remove('on');});};
+document.addEventListener('click',function(e){   /* capture: runs before the button's own click, so moving on always stops the voice first */
+  var t=e.target;if(!t||!t.closest)return;
+  var r=t.closest('.rd'),s=t.closest('.snd');
+  if(r){
+    e.stopPropagation();e.preventDefault();
+    var was=r.classList.contains('on');PL.stopSpeak();
+    if(!was&&PL.readAloud(rdText(r)))r.classList.add('on');
+    return;
+  }
+  if(s){e.stopPropagation();PL.setMuted(!PL.muted());s.outerHTML=sndHTML();s=document.querySelector('.snd');if(s)s.focus();SFX.pop();return;}
+  if(!PL.reading)return;
+  if((typer&&t.closest('#dlg'))||t.closest('#toy'))return;   /* only finishing the line, or playing while the tip is read */
+  if(t.closest('button,a,#dlg,.sheetOv'))PL.stopSpeak();
+},true);
+
 /* typewriter with a little voice per character (tap to finish a line at once) */
 function typeText(el,html,who,cb){
   stopTyper();el.innerHTML=html;
+  if(el.id==='say'){sayNow=html;if(autoRead())PL.readAloud(html,{auto:true});}
   var stg0=$('stg');if(stg0&&ST.on)stg0.classList.add('typing');
   var nodes=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;
   while((n=w.nextNode())){nodes.push({n:n,t:n.nodeValue});n.nodeValue='';}
   var ni=0,ci=0,tick=0,fin=false;
   function finish(){if(fin)return;fin=true;stopTyper();nodes.forEach(function(o){o.n.nodeValue=o.t;});if(cb)cb();}
+  if(PL.RM||!nodes.length){finish();return;}
   var timer=setInterval(function(){
     var added=0;
     while(added<3&&ni<nodes.length){
       var o=nodes[ni];ci++;o.n.nodeValue=o.t.slice(0,ci);added++;
-      if(/\S/.test(o.t.charAt(ci-1))&&(tick++%2===0))SFX.blip(who);
+      if(/\S/.test(o.t.charAt(ci-1))&&(tick++%2===0)&&!PL.reading)SFX.blip(who);
       if(ci>=o.t.length){ni++;ci=0;}
     }
     if(ni>=nodes.length)finish();
   },30);
   typer={timer:timer,finish:finish};
-  if(!nodes.length)finish();
 }
 
 /* ---------- the stage: the cast in front of the current scene ---------- */
@@ -181,14 +230,15 @@ function teacherSay(html,speaking){
   var st=$('hstage');if(st)st.innerHTML=stageSVG(speaking===false?'':TEACHER,f,{});
   typeText(b,html,TEACHER);
 }
+function rmLabel(){return '🔊 Read to me: '+(PL.P.readMe===true?'on':'off');}
 function home(){
   stopSim();stopTyper();closeSheet();document.onkeydown=null;
   var P=PL.P,n=PL.collected().length,gadgets=P.gadgets||[];
-  var h='<div class="bar" style="justify-content:center">'+signHTML()+'</div>'
+  var h='<div class="bar" style="justify-content:center">'+signHTML()+sndHTML()+'</div>'
    +'<div class="stageBox" id="hstage">'+stageSVG('',{})+'</div><div class="bubble" id="bub" style="position:absolute"></div>'
    +'<div class="shelf" id="shelf"></div><div class="shelfBoard"></div>'
-   +'<div class="bench"><div class="crates" id="crates"></div>'
-   +'<div class="foot"><button class="btn sm" id="whoBtn" type="button">👤 '+esc(P.name||'Explorer')+' ▾</button><button class="btn sm" id="guBtn" type="button">📊 For grown-ups</button>'+(PACK.homeLink?'<button class="btn sm" id="hlBtn" type="button">'+esc(PACK.homeLink.text)+'</button>':'')+'</div></div>';
+   +'<div class="bench">'+(PL.streakNow()>=2?'<div class="streak">🌟 '+PL.streakNow()+' days in a row</div>':'')+'<div class="crates" id="crates"></div>'
+   +'<div class="foot"><button class="btn sm" id="whoBtn" type="button">👤 '+esc(P.name||'Explorer')+' ▾</button><button class="btn sm" id="guBtn" type="button">📊 For grown-ups</button><button class="btn sm rdSw" id="rmBtn" type="button" aria-pressed="'+(P.readMe===true)+'">'+rmLabel()+'</button>'+(PACK.homeLink?'<button class="btn sm" id="hlBtn" type="button">'+esc(PACK.homeLink.text)+'</button>':'')+'</div></div>';
   scr().innerHTML=h;
   var stg=$('hstage'),bub=$('bub');stg.appendChild(bub);bub.style.position='absolute';
   var sh='',ns=Math.max(6,gadgets.length+1);for(var i=0;i<ns;i++)sh+=gadgets[i]?'<div class="slot has" title="'+esc(gadgets[i])+'">'+ART.gadget(gadgets[i])+'</div>':'<div class="slot">?</div>';
@@ -214,6 +264,7 @@ function home(){
     else{castSfx(RIDDLER);teacherSay(pickOne(SOON));}
   };});
   bind('whoBtn',function(){go('who');});bind('guBtn',function(){go('gu',{});});
+  bind('rmBtn',function(){P.readMe=P.readMe!==true;PL.save();var b=$('rmBtn');b.innerHTML=rmLabel();b.setAttribute('aria-pressed',String(P.readMe));if(P.readMe)PL.readAloud('I will read the stories to you.');});
   if(PACK.homeLink)bind('hlBtn',function(){SFX.tap();location.href=PACK.homeLink.href;});
   bub.onclick=function(){SFX.tap();teacherSay(pickOne(greets()));};
   typeText(bub,pickOne(greets()),TEACHER);
@@ -233,11 +284,11 @@ function who(){
     cards+='<button class="whoCard" type="button" data-p="'+id+'">'+headSVG(avatarOf(id,i))+'<b>'+esc(nameOf(id))+'</b><small>'+(n||e?e+(e===1?' story':' stories')+' · '+n+' words':'ready to start')+'</small></button>';
   });
   if(ids.length&&ids.length<PL.MAXP)cards+='<button class="whoCard add" type="button" id="addBtn"><span class="plus">＋</span><b>New explorer</b></button>';
-  var oh='';
-  scr().innerHTML='<div class="bar" style="justify-content:center">'+signHTML()+'</div><div class="panel" style="text-align:center"><h2 style="font-size:1.4rem;margin:18px 0 10px">'+(ids.length?'Who is exploring today?':'Welcome! Who is exploring?')+'</h2><div class="whoRow">'+cards+'</div><div id="addBox"></div>'+oh+'</div>';
+  var oh=PACK.homeLink?'<div style="margin-top:18px"><a class="btn sm" style="text-decoration:none" href="'+esc(PACK.homeLink.href)+'">← '+esc(PACK.homeLink.text)+'</a></div>':'';
+  scr().innerHTML='<div class="bar" style="justify-content:center">'+signHTML()+sndHTML()+'</div><div class="panel" style="text-align:center"><h2 style="font-size:1.4rem;margin:18px 0 10px">'+(ids.length?'Who is exploring today?':'Welcome! Who is exploring?')+'</h2><div class="whoRow">'+cards+'</div><div id="addBox"></div>'+oh+'</div>';
   function showAdd(){
     var first=!ids.length,av=AVATARS[ids.length%AVATARS.length];
-    $('addBox').innerHTML='<div class="card addCard"><p style="margin:0 0 8px;font-weight:700">'+(first?'Type a name, and pick a buddy.':'What should '+esc(NAMES[TEACHER]||'we')+' call you?')+'</p><input id="nm" class="nmIn" maxlength="14" autocomplete="off" autocapitalize="words" placeholder="Name"><div class="avRow" id="avRow">'+AVATARS.map(function(a){return '<button type="button" class="av'+(a===av?' on':'')+'" data-a="'+a+'" aria-label="'+a+'">'+headSVG(a)+'</button>';}).join('')+'</div><div style="margin-top:10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn go" id="nmOk" type="button">Let’s go! ➤</button>'+(first?'':'<button class="btn sm" id="nmNo" type="button">Cancel</button>')+'</div></div>';
+    $('addBox').innerHTML='<div class="card addCard"><p style="margin:0 0 8px;font-weight:700">'+(first?'Type a name, and pick a buddy.':'What should '+esc(NAMES[TEACHER]||'we')+' call you?')+'</p><input id="nm" class="nmIn" maxlength="14" autocomplete="off" autocapitalize="words" placeholder="Name" aria-label="Name"><div class="avRow" id="avRow">'+AVATARS.map(function(a){return '<button type="button" class="av'+(a===av?' on':'')+'" data-a="'+a+'" aria-label="'+esc(NAMES[a]||a)+'">'+headSVG(a)+'</button>';}).join('')+'</div><div style="margin-top:10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn go" id="nmOk" type="button">Let’s go! ➤</button>'+(first?'':'<button class="btn sm" id="nmNo" type="button">Cancel</button>')+'</div></div>';
     var inp=$('nm');inp.focus();
     Array.prototype.forEach.call(document.querySelectorAll('#avRow .av'),function(b){b.onclick=function(){SFX.pop();av=b.getAttribute('data-a');Array.prototype.forEach.call(document.querySelectorAll('#avRow .av'),function(x){x.classList.toggle('on',x===b);});};});
     function fin(){
@@ -248,7 +299,7 @@ function who(){
     }
     bind('nmOk',fin);bind('nmNo',function(){$('addBox').innerHTML='';});
     inp.onkeydown=function(e){if(e.key==='Enter')fin();};
-    $('addBox').scrollIntoView({behavior:'smooth',block:'nearest'});
+    $('addBox').scrollIntoView({behavior:SB,block:'nearest'});
   }
   if(!ids.length)showAdd();
   var ab=$('addBtn');if(ab)ab.onclick=function(){SFX.tap();showAdd();};
@@ -259,13 +310,23 @@ function who(){
 
 /* ---------- navigation ---------- */
 var cur={s:'home',p:{}};
-function go(s,p){clearInterval(homeTimer);stopSim();stopTyper();closeSheet();stageOff();cur={s:s,p:p||{}};try{history.pushState({s:s,p:p||{}},'');}catch(e){}render();}
-window.addEventListener('popstate',function(e){clearInterval(homeTimer);stopSim();stopTyper();closeSheet();stageOff();cur=(e.state&&e.state.s)?{s:e.state.s,p:e.state.p||{}}:{s:'home',p:{}};render();});
+function go(s,p){PL.stopSpeak();clearInterval(homeTimer);stopSim();stopTyper();closeSheet();stageOff();cur={s:s,p:p||{}};try{history.pushState({s:s,p:p||{}},'');}catch(e){}render();}
+window.addEventListener('popstate',function(e){PL.stopSpeak();clearInterval(homeTimer);stopSim();stopTyper();closeSheet();stageOff();cur=(e.state&&e.state.s)?{s:e.state.s,p:e.state.p||{}}:{s:'home',p:{}};render();});
 function render(){
   var fn={home:home,ep:episode,words:wordBook,world:worldMap,riddles:riddles,gu:grownups,who:who,later:laterScreen}[cur.s]||home;
+  PL.chapter=cur.s==='ep'?String(cur.p.id||''):'';
   if(cur.s!=='who'&&!PL.P){who();return;}
+  if(cur.s!=='who'&&PL.tooNew){newerScreen();return;}
   fn(cur.p);scr().scrollTop=0;
 }
+
+/* this progress was saved by a newer version of the app than the one on screen (an old copy from the cache): never play on, never save over it */
+function newerScreen(){
+  clearInterval(homeTimer);stopSim();stopTyper();closeSheet();stageOff();document.onkeydown=null;
+  scr().innerHTML='<div class="bar" style="justify-content:center">'+signHTML()+sndHTML()+'</div><div class="panel" style="text-align:center"><div class="card"><h2>Please ask a grown-up</h2><p>This page is a little out of date. All the progress is safe.</p><p>Grown-ups: this progress was saved by a newer version of the app. Please reload the page to get it.</p><div class="btnRow mid"><button class="btn go" id="nwR" type="button">↻ Reload the page</button><button class="btn" id="nwW" type="button">Choose another explorer</button></div></div></div>';
+  bind('nwR',function(){location.reload();});bind('nwW',function(){go('who');});
+}
+PL.onTooNew=function(){if(cur.s!=='who')newerScreen();};
 
 /* ---------- word card ---------- */
 function closeSheet(){var o=$('sheetOv');if(o){o.hidden=true;o.innerHTML='';}}
@@ -275,7 +336,7 @@ function openWord(id){
   var fresh=PL.collect(id);var o=$('sheetOv');o.hidden=false;
   var ex=w.ex?esc(w.ex).replace(new RegExp('\\b'+re(esc(w.w))+'\\w*','i'),function(m){return '<b>'+m+'</b>';}):'';
   o.innerHTML='<div class="sheet" role="dialog" aria-modal="true" aria-label="'+esc(w.w)+'"><div class="wtop"><div class="wbig">'+esc(w.w)+'</div>'
-   +(PL.canSpeak?'<button class="btn sm" id="wsay" type="button">🔊 Say it</button>':'')+'<button class="btn sm" id="wx" type="button" aria-label="Close">✕</button></div>'
+   +(PL.voice()?'<button class="btn sm" id="wsay" type="button">🔊 Say it</button>':'')+'<button class="btn sm" id="wx" type="button" aria-label="Close">✕</button></div>'
    +(w.say?'<div class="muted" style="font-weight:700;margin:2px 0 6px">Say: '+esc(w.say)+'</div>':'')
    +'<div class="blk"><b class="l">What it means</b>'+PL.fmt(esc(PL.plain(w.mean)))+'</div>'+(ex?'<div class="blk"><b class="l">Example</b>'+ex+'</div>':'')
    +(w.root?'<div class="blk"><b class="l">Where the word comes from</b>'+esc(w.root)+'</div>':'')
@@ -287,7 +348,7 @@ function openWord(id){
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.wd,[data-w]');if(b&&b.getAttribute('data-w')){e.preventDefault();openWord(b.getAttribute('data-w'));}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet();});
 function wordBook(){
-  var ws=PL.collected(),h='<div class="bar"><button class="btn sm" id="back" type="button">◀ Workshop</button><h1>My Word Book</h1></div><div class="panel">';
+  var ws=PL.collected(),h='<div class="bar"><button class="btn sm" id="back" type="button">◀ Workshop</button><h1>My Word Book</h1>'+sndHTML()+'</div><div class="panel">';
   h+=ws.length?'<div class="chips">'+ws.map(function(w){return '<button type="button" class="chip" data-w="'+w.id+'">'+esc(w.w)+'</button>';}).join('')+'</div>':'<div class="card">Nothing here yet. Words jump into this book when you discover them in a story!</div>';
   scr().innerHTML=h+'</div>';bind('back',function(){go('home');});
 }
@@ -297,7 +358,7 @@ function worldMap(p){
   stopSim();stopTyper();document.onkeydown=null;
   var w=NEXT.WORLDS.filter(function(x){return x.id===p.id;})[0],eps=worldEps(p.id);
   if(!w||!eps.length){go('home');return;}
-  var h='<div class="bar"><button class="btn sm" id="back" type="button">◀ Workshop</button><h1>'+esc(w.name)+'</h1></div><div class="panel"><div class="series"><small>THE STORY SO FAR</small><b>'+esc(SERIES[p.id]||w.name)+'</b></div><div class="chapters">';
+  var h='<div class="bar"><button class="btn sm" id="back" type="button">◀ Workshop</button><h1>'+esc(w.name)+'</h1>'+sndHTML()+'</div><div class="panel"><div class="series"><small>THE STORY SO FAR</small><b>'+esc(SERIES[p.id]||w.name)+'</b></div><div class="chapters">';
 
   eps.forEach(function(e,i){
     var dn=done(e.id),open=dn||isOpen(e),isNext=!dn&&open&&(!i||done(eps[i-1].id)||PACK.openWorlds===false),prev=i?eps[i-1]:leadsFrom(e);
@@ -336,6 +397,7 @@ function makeApi(canvas,ctrl,E){
   };
   return api;
 }
+function toyErr(E,e){PL.errs.push('toy '+E.d.id+': '+e.message);PL.logErr('toy: '+e.message,'',0);}
 function startSim(E){
   var canvas=$('toyCv'),ctrl=$('ctrl'),dom=$('toyDom');
   /* a toy type from js/toykit.js: the type draws into #toyDom and calls api.ran() itself */
@@ -343,15 +405,16 @@ function startSim(E){
     canvas.hidden=true;dom.hidden=false;
     var T=NEXT.TOYS&&NEXT.TOYS[E.d.toy.type],api0=makeApi(canvas,ctrl,E);api0.dom=dom;sim.api=api0;sim.on=false;
     if(!T){PL.errs.push('toy type '+E.d.toy.type+' is not built');return api0;}
-    try{T.mount(dom,E.d.toy,api0);}catch(e){PL.errs.push('toy '+E.d.id+': '+e.message);}
+    try{T.mount(dom,E.d.toy,api0);}catch(e){toyErr(E,e);}
     return api0;
   }
   canvas.hidden=false;dom.hidden=true;
+  canvas.setAttribute('role','img');canvas.setAttribute('aria-label',PL.spoken(E.d.toyTip)||(E.d.title+' toy'));
   var dpr=Math.min(2,window.devicePixelRatio||1);
   canvas.width=Math.round(PL.W*dpr);canvas.height=Math.round(PL.H*dpr);
   PL.cvEl=canvas;PL.ctx=canvas.getContext('2d');PL.ctx.setTransform(dpr,0,0,dpr,0,0);
   var api=makeApi(canvas,ctrl,E);sim.api=api;
-  try{E.d.toy(api);}catch(e){PL.errs.push('toy '+E.d.id+': '+e.message);}
+  try{E.d.toy(api);}catch(e){toyErr(E,e);}
   function pt(e){var r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*PL.W/r.width,y:(e.clientY-r.top)*PL.H/r.height};}
   canvas.onpointerdown=function(e){if(api.ptr&&api.ptr.down){e.preventDefault();var q=pt(e);api.ptr.down(q.x,q.y);try{canvas.setPointerCapture(e.pointerId);}catch(x){}}};
   canvas.onpointermove=function(e){if(api.ptr&&api.ptr.move){var q=pt(e);api.ptr.move(q.x,q.y);}};
@@ -363,7 +426,7 @@ function startSim(E){
     var n=Math.max(1,Math.ceil(real/(1/30))),dt=real/n,c=PL.ctx;
     c.setTransform(dpr,0,0,dpr,0,0);c.lineWidth=1;c.setLineDash([]);c.globalAlpha=1;c.textAlign='left';
     try{if(api.tickFn){for(var s=0;s<n;s++)api.tickFn(dt);}if(api.drawFn)api.drawFn();}
-    catch(e){PL.errs.push('toy '+E.d.id+': '+e.message);stopSim();}
+    catch(e){toyErr(E,e);stopSim();}
   }
   sim.raf=requestAnimationFrame(loop);
   return api;
@@ -412,7 +475,7 @@ function askQ(host,q,cx){
   if(q.transfer)h=h.replace('<div class="muted qlab">','<div class="newTag">🌍 New situation! <small>the same idea, somewhere new</small></div><div class="muted qlab">');
   if(cx.practice)h=h.replace('<div class="muted qlab">','<div class="pracTag">🔁 '+esc(cx.tag||'Practice: your first answer is already saved')+'</div><div class="muted qlab">');
   var canLater=t!=='think'&&cx.qid&&cx.kind!=='later'&&!quiet;
-  h+='<div class="qbody" id="qbody"></div><div class="conf" id="cf" hidden></div><div class="fb" id="fb"></div><div id="nx"></div>'
+  h+=rdHTML('q','Read it to me')+'<div class="qbody" id="qbody"></div><div class="conf" id="cf" hidden></div><div class="fb" id="fb"></div><div id="nx"></div>'
    +((canLater||(q.hard&&!cx.free))?'<div class="qfoot" id="qfoot">'+(q.hard&&!cx.free?'<button class="btn sm" id="bbSkip" type="button">Skip this one ▸</button>':'')+(canLater?'<button class="btn sm later" id="later" type="button">🙋 Save it for later: ask '+esc(askWho())+'</button>':'')+'</div>':'')+'</div>';
   host.innerHTML=h;
   var body=$('qbody'),cf=$('cf'),fb=$('fb');
@@ -426,7 +489,7 @@ function askQ(host,q,cx){
   function nextBtn(){
     $('nx').innerHTML='<button class="btn go" id="nxb" type="button">'+(cx.last?'Finish ➤':'Next ➤')+'</button>';
     bind('nxb',function(){cx.next();});
-    $('nx').scrollIntoView({behavior:'smooth',block:'nearest'});
+    $('nx').scrollIntoView({behavior:SB,block:'nearest'});
   }
   /* the first answer is the one that counts: record it (unless practice/free) and tell the caller */
   function logFirst(ok,conf,m){
@@ -438,14 +501,16 @@ function askQ(host,q,cx){
     S.second=true;S.conf=conf;cf.hidden=true;var qf=$('qfoot');if(qf)qf.hidden=true;
     logFirst(false,conf,m);
     SFX.almost();if(cx.react)cx.react(false,null);
-    fb.innerHTML='<div class="fbHead no">'+esc(conf==='s'?'Hmm, a surprise! Not quite.':'Not quite yet.')+'</div><div class="hint">💡 <b>Hint:</b> '+PL.fmt(hintFor(q,t,m,S.v))+'</div><div class="tryAgain">Have one more try!</div>';
-    fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+    fb.innerHTML='<div class="fbHead no">'+esc(conf==='s'?'Hmm, a surprise! Not quite.':'Not quite yet.')+'</div><div class="hint">💡 <b>Hint:</b> '+PL.fmt(hintFor(q,t,m,S.v))+'</div><div class="tryAgain">Have one more try!</div>'+rdHTML('fb','Read');
+    if(autoRead())PL.readAloud(domText(fb),{auto:true});
+    fb.scrollIntoView({behavior:SB,block:'nearest'});
   }
   /* judge the answer and show what it means */
   function resolve(ok,conf,m,extra){
     if(S.done)return;S.done=true;cf.hidden=true;var qf=$('qfoot');if(qf)qf.hidden=true;
     var fbk=S.second?(ok?'Got it on the second try! 🎉':'Not this time. Here is the answer.'):feedback(q,ok,conf,m);
-    fb.innerHTML='<div class="fbHead '+(ok?'ok':(conf==='s'&&!S.second?'wow':'no'))+'">'+esc(fbk)+'</div>'+(extra?'<div class="fbAns">'+extra+'</div>':'')+(q.why?'<div class="why">💡 '+PL.fmt(q.why)+'</div>':'');
+    fb.innerHTML='<div class="fbHead '+(ok?'ok':(conf==='s'&&!S.second?'wow':'no'))+'">'+esc(fbk)+'</div>'+(extra?'<div class="fbAns">'+extra+'</div>':'')+(q.why?'<div class="why">💡 '+PL.fmt(q.why)+'</div>':'')+rdHTML('fb','Read');
+    if(autoRead())PL.readAloud(domText(fb),{auto:true});
     if(ok){SFX.ok();if(conf==='s')SFX.sparkle();}else{SFX.almost();}
     if(cx.react)cx.react(ok,S.second?null:conf);
     if(!S.second)logFirst(ok,conf,m);
@@ -458,11 +523,12 @@ function askQ(host,q,cx){
     cf.hidden=false;
     cf.innerHTML='<div class="cfq">How sure are you? <small>'+esc(T('confHint','Clever people always say.'))+'</small></div><div class="cfrow"><button type="button" data-c="g">'+CONF_TXT.g+'</button><button type="button" data-c="t">'+CONF_TXT.t+'</button><button type="button" data-c="s">'+CONF_TXT.s+'</button></div><button type="button" class="cfskip" data-c="">Just check my answer ▸</button>';
     Array.prototype.forEach.call(cf.querySelectorAll('button'),function(b){b.onclick=function(){SFX.pop();go(b.getAttribute('data-c')||null);};});
-    cf.scrollIntoView({behavior:'smooth',block:'nearest'});
+    cf.scrollIntoView({behavior:SB,block:'nearest'});
   }
   if(t==='think'){
     body.innerHTML='<button class="btn" id="peek" type="button">Peek at the answer 👀</button>';
-    bind('peek',function(){fb.innerHTML='<div class="why">💡 '+PL.fmt(q.peek)+'</div>';SFX.ok();$('peek').disabled=true;if(cx.onEnd)cx.onEnd(true);nextBtn();});
+    qAuto(host);
+    bind('peek',function(){fb.innerHTML='<div class="why">💡 '+PL.fmt(q.peek)+'</div>'+rdHTML('fb','Read');if(autoRead())PL.readAloud(domText(fb),{auto:true});SFX.ok();$('peek').disabled=true;if(cx.onEnd)cx.onEnd(true);nextBtn();});
     return;
   }
   if(t==='mc'||t==='teach'){
@@ -525,7 +591,10 @@ function askQ(host,q,cx){
       }
     };});
   }
+  qAuto(host);
 }
+
+function qAuto(host){if(autoRead()){var c=host.querySelector('.qc');if(c)PL.readAloud(qReadText(c),{auto:true,queue:true});}}   /* queue: after the line in the bubble */
 
 /* ---------- riddles (the RIDDLER role): older ideas come back, dressed as a different little puzzle ---------- */
 function rf(face){var f={};f[RIDDLER]=face;return f;}
@@ -571,11 +640,11 @@ function riddles(){
 
 /* ---------- the episode player ---------- */
 function shell(title,back,E){
-  scr().innerHTML='<div class="ep land" id="ep"><div class="bar"><button class="btn sm" id="back" type="button">◀ Back</button><h1>'+esc(title)+' '+ageTag(E&&E.d)+'</h1><span class="pill" id="wc">📚 '+PL.collected().length+'</span></div>'
+  scr().innerHTML='<div class="ep land" id="ep"><div class="bar"><button class="btn sm" id="back" type="button">◀ Back</button><h1>'+esc(title)+' '+ageTag(E&&E.d)+'</h1><span class="pill" id="wc">📚 '+PL.collected().length+'</span>'+sndHTML()+'</div>'
    +'<div class="stageBox" id="stg"></div><div class="right"><div class="toyWrap" id="toy" hidden><canvas id="toyCv" aria-label="'+esc(title)+' toy"></canvas><div class="toyDom" id="toyDom" hidden></div><div class="ctrl" id="ctrl"></div></div>'
-   +'<div class="dlg" id="dlg"><div class="who" id="who"></div><div class="say" id="say"></div><div class="more" id="more" hidden>▶</div></div><div class="panel" id="panel"></div></div></div>';
+   +'<div class="dlg" id="dlg"><div class="who" id="who"></div><div class="say" id="say"></div><div class="dlgFoot">'+rdHTML('dlg','Read')+'<div class="more" id="more" hidden>▶</div></div></div><div class="panel" id="panel"></div></div></div>';
   bind('back',back);
-  $('dlg').onclick=function(){advance(E);};
+  $('dlg').onclick=function(e){if(e.target.closest&&e.target.closest('.wd'))return;advance(E);};   /* a tap on a word opens its card and does not move the story on */
   document.onkeydown=function(e){if((e.key==='Enter'||e.key===' ')&&$('dlg')&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')&&!(e.target&&e.target.closest&&e.target.closest('button'))){e.preventDefault();advance(E);}};
 }
 function episode(p){
@@ -596,6 +665,7 @@ function beat(E){
   $('stg').innerHTML=stageSVG(who,faces,b.holds,b.sky||E.d.sky,b.radio);
   var w=$('who');w.textContent=NAMES[who]||who;w.className='who '+who;
   var s=$('say');s.className='say'+(who==='narrator'?' narr':'');
+  $('dlg').classList.add('beats');   /* keeps a row free for the tap cue, so it never covers the words */
   var more=$('more');more.hidden=true;E.typing=true;
   if(b.fx&&SFX[b.fx])SFX[b.fx]();
   castSfx(who);
@@ -604,17 +674,17 @@ function beat(E){
   more.innerHTML='Tap to go on ▶'+(E.beats&&E.beats.length>1?' <small>'+Math.min(E.i+1,E.beats.length)+' of '+E.beats.length+'</small>':'');
   typeText(s,PL.fmt(txt),who,function(){E.typing=false;more.hidden=false;});
   $('panel').innerHTML='<button class="btn sm skip" id="skip" type="button">Skip the story ▸▸</button>';
-  bind('skip',function(){stopTyper();E.typing=false;E.i=E.beats.length;endBeats(E);});
+  bind('skip',function(){if(typer)typer.finish();E.typing=false;E.i=E.beats.length;endBeats(E);});
 }
 function advance(E){
   if(typer){typer.finish();return;}
   if(E.typing)return;
   if(E.phase!=='hook'&&E.phase!=='reveal'&&E.phase!=='cliff')return;
-  SFX.tap();E.i++;beat(E);
+  PL.stopSpeak();SFX.tap();E.i++;beat(E);
 }
 function endBeats(E){
   ST.scene=E.d.scene||null;
-  $('more').hidden=true;
+  $('more').hidden=true;$('dlg').classList.remove('beats');
   if(E.phase==='hook')predictPhase(E);
   else if(E.phase==='reveal')afterReveal(E);
   else if(E.phase==='cliff')tbc(E);
@@ -664,8 +734,8 @@ function afterReveal(E){
 function whyNext(E){
   var d=E.d,w=d.why[E.whyI];if(!w)return;E.whyI++;
   var chat=$('chat');B.met(wordsIn(w.q+' '+w.a));
-  chat.insertAdjacentHTML('beforeend','<div class="msg q"><b>'+esc(NAMES[ASKER]||'')+'</b>'+PL.fmt(w.q)+'</div>');SFX.pop();chat.lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'});
-  setTimeout(function(){chat.insertAdjacentHTML('beforeend','<div class="msg a"><b>'+esc(NAMES[TEACHER]||'')+'</b>'+PL.fmt(w.a)+'</div>');SFX.ok();chat.lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'});var b=$('why');if(b){if(E.whyI>=d.why.length){b.disabled=true;b.textContent='That is all the whys!';}else b.textContent='🤔 But WHY again?';}},600);
+  chat.insertAdjacentHTML('beforeend','<div class="msg q"><b>'+esc(NAMES[ASKER]||'')+'</b>'+PL.fmt(w.q)+'</div>');if(autoRead())PL.readAloud(PL.fmt(w.q),{auto:true});SFX.pop();chat.lastElementChild.scrollIntoView({behavior:SB,block:'nearest'});
+  setTimeout(function(){if(!chat.parentNode||$('chat')!==chat)return;chat.insertAdjacentHTML('beforeend','<div class="msg a"><b>'+esc(NAMES[TEACHER]||'')+'</b>'+PL.fmt(w.a)+rdHTML('msg','Read')+'</div>');if(autoRead())PL.readAloud(PL.fmt(w.a),{auto:true,queue:true});SFX.ok();chat.lastElementChild.scrollIntoView({behavior:SB,block:'nearest'});var b=$('why');if(b){if(E.whyI>=d.why.length){b.disabled=true;b.textContent='That is all the whys!';}else b.textContent='🤔 But WHY again?';}},600);
 }
 function yourTurn(E){
   E.phase='turn';E.turnI=0;E.qs=[];E.miss=[];E.agDone=false;$('ep').classList.add('asking');
@@ -803,13 +873,68 @@ function copyText(text){
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){PL.toast('Copied!');},function(){PL.toast(fallback()?'Copied!':'Could not copy');});}
   else PL.toast(fallback()?'Copied!':'Could not copy');
 }
+function errText(l){return l.slice().reverse().map(function(x){var d=new Date(+x.t||0);return d.toLocaleString('en-GB')+' · '+x.m+(x.f?' · '+x.f+':'+x.l:'')+(x.ch?' · chapter '+x.ch:'')+(x.n>1?' · '+x.n+' times':'');}).join('\n');}
+
+/* ---------- backup and restore (the work is done in core.js: backupData, checkBackup, restoreBackup, undoRestore) ---------- */
+function dayText(t){var d=new Date(t);return isNaN(d.getTime())?'an unknown date':d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});}
+function chN(n){return n+' chapter'+(n===1?'':'s')+' finished';}
+function safeHTML(){
+  var u=PL.undoInfo();
+  return '<h3 class="gh">Keep the progress safe</h3><div class="card" id="bkuCard"><p>Progress is kept in this browser only. A backup file protects it, and can move it to another device.</p>'
+   +'<div class="btnRow"><button class="btn sm" id="bkuSave" type="button">💾 Save a backup file</button><button class="btn sm" id="bkuLoad" type="button">📂 Load a backup file</button></div><input type="file" id="bkuFile" hidden aria-label="Choose a backup file"><div id="bkuBox" role="status"></div>'
+   +(u?'<div class="btnRow"><button class="btn sm" id="bkuUndo" type="button">↩ Undo the last restore</button></div><p class="sm2">The last restore was on '+esc(dayText(u.t))+'.</p>':'')+'</div>';
+}
+function bindSafe(){
+  var box=$('bkuBox'),inp=$('bkuFile');
+  function msg(t){box.innerHTML='<p class="bkuMsg">'+esc(t)+'</p>';}
+  function ask(html,yes,run){
+    box.innerHTML='<div class="bkuAsk">'+html+'<div class="btnRow"><button class="btn sm go" id="bkuYes" type="button">'+yes+'</button><button class="btn sm" id="bkuNo" type="button">Cancel</button></div></div>';
+    bind('bkuNo',function(){box.innerHTML='';});
+    bind('bkuYes',function(){if(run())location.reload();else msg('There was not enough room in this browser to do that. Nothing was changed.');});
+    box.scrollIntoView({behavior:SB,block:'nearest'});
+  }
+  /* what putting `data` back would do, one line for each explorer */
+  function changes(data){
+    var now=PL.whoIn(PL.backupData().data),inn=PL.whoIn(data),h='';
+    inn.forEach(function(f){
+      var c=now.filter(function(x){return x.id===f.id;})[0];
+      h+='<li>'+(c?'<b>'+esc(c.name)+'</b> ('+chN(c.done)+') will be <b>replaced</b> by <b>'+esc(f.name)+'</b> ('+chN(f.done)+').'+(f.done<c.done?' That is fewer chapters than now.':''):'<b>'+esc(f.name)+'</b> ('+chN(f.done)+') will be added.')+'</li>';
+    });
+    now.forEach(function(c){if(!(PL.KEY+c.id in data))h+='<li><b>'+esc(c.name)+'</b> is not in it and stays as now.</li>';else if(data[PL.KEY+c.id]===null)h+='<li><b>'+esc(c.name)+'</b> ('+chN(c.done)+') will be taken off this device again.</li>';});
+    return '<ul>'+h+'</ul>';
+  }
+  bind('bkuSave',function(){
+    try{
+      var f=PL.backupData(),url=URL.createObjectURL(new Blob([JSON.stringify(f,null,1)],{type:'application/json'})),a=document.createElement('a');
+      a.href=url;a.download=String(PACK.title||'story-lab').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-backup-'+PL.today()+'.json';
+      document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(url);},60000);
+      msg('Your browser is saving “'+a.download+'”. Look in your downloads, and keep the file somewhere safe.');
+    }catch(e){msg('This browser could not save the file.');}
+  });
+  bind('bkuLoad',function(){inp.value='';inp.click();});
+  inp.onchange=function(){
+    var f=inp.files&&inp.files[0];if(!f)return;
+    if(f.size>12e6){msg('This file is too big to be a backup file. Nothing was changed.');return;}
+    var rd=new FileReader();
+    rd.onerror=function(){msg('This file could not be read. Nothing was changed.');};
+    rd.onload=function(){
+      var r=PL.checkBackup(String(rd.result||''));
+      if(!r.ok){msg(r.why);return;}
+      ask('<p><b>In this file</b> (saved on '+esc(dayText(r.file.date))+'):</p><ul>'+PL.whoIn(r.file.data).map(function(x){return '<li><b>'+esc(x.name)+'</b>: '+chN(x.done)+'</li>';}).join('')+'</ul><p><b>What will change on this device:</b></p>'+changes(r.file.data)+'<p>You can undo this afterwards.</p>','Yes, load it',function(){return PL.restoreBackup(r.file);});
+    };
+    rd.readAsText(f);
+  };
+  bind('bkuUndo',function(){var u=PL.undoInfo();if(!u)return;ask('<p><b>This puts back what was here before the last restore:</b></p>'+changes(u.keys)+'<p>If you change your mind, press the undo button again.</p>','Yes, undo it',function(){return PL.undoRestore();});});
+}
 function grownups(p){
   stopSim();stopTyper();closeSheet();document.onkeydown=null;clearInterval(homeTimer);
   if(p&&p.p&&p.p!==PL.pid)PL.load(p.p);
+  if(PL.tooNew){newerScreen();return;}
   var r=B.report(),lines=B.summaryLines(r),nm=r.name||nameOf(PL.pid);
-  var h='<div class="bar"><button class="btn sm" id="back" type="button">◀ Workshop</button><h1>For grown-ups</h1></div><div class="panel gu">';
+  var h='<div class="bar"><button class="btn sm" id="back" type="button">◀ Workshop</button><h1>For grown-ups</h1>'+sndHTML()+'</div><div class="panel gu">';
   h+='<div class="tabs">'+PL.profiles().map(function(x){return '<button type="button" class="tab'+(x===PL.pid?' on':'')+'" data-p="'+x+'">'+esc(nameOf(x))+'</button>';}).join('')+'</div>';
-  h+='<div class="card sumc"><h3>'+esc(nm)+' at a glance <button class="btn sm" id="rn" type="button" style="margin-left:8px;min-height:36px;padding:2px 12px">✏ Rename</button></h3><div id="rnBox"></div>'+lines.map(function(l){return '<p>'+esc(l)+'</p>';}).join('')+'<button class="btn sm" id="cp" type="button">📋 Copy this summary</button></div>';
+  h+='<div class="card sumc"><h3>'+esc(nm)+' at a glance <button class="btn sm" id="rn" type="button" style="margin-left:8px;padding:2px 12px">✏ Rename</button></h3><div id="rnBox"></div>'+lines.map(function(l){return '<p>'+esc(l)+'</p>';}).join('')+'<button class="btn sm" id="cp" type="button">📋 Copy this summary</button></div>';
+  h+=safeHTML();
   if(!r.worlds.length)h+='<div class="card">Nothing to show yet. After a story and a few questions, each idea will appear here with how it is going.</div>';
   r.worlds.forEach(function(w){
     h+='<h3 class="gh">'+esc(w.name)+'</h3>';
@@ -837,6 +962,8 @@ function grownups(p){
     h+='</div>';
   }
   h+='<h3 class="gh">Words</h3><div class="card"><p>'+r.words.collected+' collected. '+r.words.often+' met several times already.'+(r.words.dueN?' <b>Ready to practise:</b> '+esc(r.words.due.join(', '))+'.':'')+(r.words.once.length?' <b>Met only once so far:</b> '+esc(r.words.once.join(', '))+'.':'')+'</p></div>';
+  var el=PL.errList();
+  if(el.length)h+='<h3 class="gh">Something went wrong?</h3><div class="card"><p>The app noted '+(el.length===1?'a problem':'these problems')+' on this device. Nothing was sent to anyone. If a screen looked broken, copy this list so you can pass it on.</p><pre class="errs">'+esc(errText(el))+'</pre><div class="btnRow"><button class="btn sm" id="erCp" type="button">📋 Copy</button><button class="btn sm" id="erCl" type="button">Clear the list</button></div></div>';
   var G=PACK.grownups||{};
   h+='<div class="card note"><b>How to read this.</b> Each idea is checked with a few different kinds of questions over several days, so the picture gets clearer with time. “Too early to tell” means fewer than three answers. It is a gentle guide, not a test score. Chapters carry an age tag (8+, 10+, 12+); ⭐ Brain-buster questions are optional stretch questions and a miss counts only half.'
    +(PACK.helper&&PACK.helper.note?' '+esc(PACK.helper.note):'')+(G.note?'<br><br>'+esc(G.note):'')
@@ -844,8 +971,10 @@ function grownups(p){
   scr().innerHTML=h+'</div>';
   bind('back',function(){go('home');});
   bind('cp',function(){copyText(lines.join('\n'));});
+  bind('erCp',function(){copyText((PACK.title||'App')+' problem list\n'+errText(PL.errList()));});bind('erCl',function(){PL.clearErrs();grownups({});});
+  bindSafe();
   bind('rn',function(){
-    $('rnBox').innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><input id="rnIn" class="nmIn" style="max-width:220px" maxlength="14" autocomplete="off" value="'+esc(PL.P.name||'')+'"><button class="btn sm" id="rnOk" type="button">Save name</button></div>';
+    $('rnBox').innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><input id="rnIn" class="nmIn" style="max-width:220px" maxlength="14" autocomplete="off" aria-label="Name" value="'+esc(PL.P.name||'')+'"><button class="btn sm" id="rnOk" type="button">Save name</button></div>';
     $('rnIn').focus();
     function fin(){var v=cleanName($('rnIn').value);if(!v){PL.toast('Type a name first.');return;}if(PL.profiles().some(function(id){return id!==PL.pid&&nameOf(id).toLowerCase()===v.toLowerCase();})){PL.toast('Someone here already has that name.');return;}PL.P.name=v;PL.save();grownups({});}
     bind('rnOk',fin);$('rnIn').onkeydown=function(e){if(e.key==='Enter')fin();};
@@ -856,7 +985,7 @@ function grownups(p){
 
 /* ---------- the child's own list of questions saved for later ---------- */
 function laterScreen(){
-  var L=laterOpen(),h='<div class="bar"><button class="btn sm" id="back" type="button">◀ Back</button><h1>My questions for later</h1></div><div class="panel">';
+  var L=laterOpen(),h='<div class="bar"><button class="btn sm" id="back" type="button">◀ Back</button><h1>My questions for later</h1>'+sndHTML()+'</div><div class="panel">';
   if(!L.length)h+='<div class="card">Nothing saved. When a question puzzles you, tap “Save it for later” and it waits here.</div>';
   else{
     h+='<div class="card"><p>Ask '+esc(askWho())+' about these. You can also try one again now.</p></div>';
@@ -868,7 +997,7 @@ function laterScreen(){
   Array.prototype.forEach.call(document.querySelectorAll('[data-try]'),function(b){b.onclick=function(){
     var x=L[+b.getAttribute('data-try')];SFX.tap();
     askQ($('qhost'),qById(x.qid),{label:'A question you saved',ep:x.ep,qid:x.qid,kind:'later',last:true,done:function(r){if(r.ok){x.done=Date.now();PL.save();}},next:function(){laterScreen();}});
-    $('qhost').scrollIntoView({behavior:'smooth',block:'start'});
+    $('qhost').scrollIntoView({behavior:SB,block:'start'});
   };});
 }
 NEXT.boot=function(){
@@ -876,6 +1005,7 @@ NEXT.boot=function(){
   if(last){PL.load(last);history.replaceState({s:'home',p:{}},'');cur={s:'home',p:{}};}
   else{history.replaceState({s:'who',p:{}},'');cur={s:'who',p:{}};}
   render();
+  var u=PL.undoInfo();if(u&&Date.now()-u.t<20000)PL.toast('✔ The saved progress is loaded.');
 };
 window.__next={go:go,sim:sim,PL:PL,B:B,cur:function(){return cur;},askQ:askQ,react:react,laterAdd:laterAdd,qById:qById};
 })();
