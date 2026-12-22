@@ -243,9 +243,9 @@ NEXT.episode({
       ask:{c:'tri-line',q:'How big is the other angle?',opts:['50°: 180 take away 130',{t:'230°: 360 take away 130',m:'tri-linepoint'},{t:'310°: add 180 on to 130',m:'tri-addon'}],a:0,hint:'A straight line is a half turn.',why:'A straight line is 180°. From 130 to 180 is 50.'}}
   ],
   turn:[
-    {type:'teach',c:'tri-sum',q:'Nibs points at a HUGE triangle. He says: "Its corners must make more than 180°! Squawk." What do you tell him?',
-      opts:['No: big or small, the corners still make 180°',{t:'Yes, a bigger triangle has more degrees',m:'tri-bigger'},{t:'No: every triangle makes 360° in all',m:'tri-360'}],a:0,
-      why:'Corners measure turn, not size. Tear the corners off a huge triangle or a tiny one and they still fit a straight line: 180°.'},
+    {type:'teach',c:'tri-sum',q:'Nibs says: "This HUGE triangle still has 180° in its corners! Squawk." Pip says a bigger one must have more. Who is right?',
+      opts:['Nibs: size does not change the 180°',{t:'Pip: a bigger one has more degrees',m:'tri-bigger'},{t:'Neither: every triangle makes 360°',m:'tri-360'}],a:0,
+      why:'Nibs is right. Corners measure turn, not size. Tear the corners off a huge triangle or a tiny one and they still fit a straight line: 180°.'},
     {type:'num',c:'tri-line',q:'Three angles fit round a point. Two are 150° and 120°. How big is the third?',a:90,unit:'°',min:0,max:180,step:10,hint:'All the way round is 360°. Count on from 270.',
       why:'150 + 120 = 270. From 270 to 360 is 90.'},
     {c:'tri-sum',q:'A kite shape has corners of 70°, 120°, 50° and 120°. What do they add up to?',

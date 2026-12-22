@@ -198,9 +198,9 @@ NEXT.episode({
   ],
   turn:[
     {c:'mul-multiple',q:'Which number is a multiple of 4?',uses:['multiple'],opts:['10',{t:'2',m:'mul-factor'},'8','14'],a:2,why:'4 × 2 = 8, so 8 is in the 4 times table. 2 goes into 4, so 2 is a {{factor}} of 4, not a multiple. 10 and 14 are not in the 4 times table.'},
-    {type:'teach',c:'mul-common',q:'Nibs says: "Lamps every 4 and every 6 seconds meet at 24, because 4 × 6 = 24. Just multiply! Squawk." What do you tell him?',
-      opts:[{t:'Yes. Multiply them to find the first meeting.',m:'mul-times'},{t:'No. Add them: 4 + 6 = 10, so they meet at 10',m:'mul-add'},'No. They meet sooner, at 12: 4 and 6 both fit into it'],a:2,
-      why:'They do meet at 24, but also earlier, at 12. 4 and 6 both fit into 12, so multiplying gave a later meeting than the first one.'},
+    {type:'teach',c:'mul-common',q:'Nibs says: “Lamps every 4 and 6 seconds first meet at 12. Squawk.” Pip says 24, as 4 × 6 = 24. Who is right?',
+      opts:[{t:'Pip: multiply them to find the first meeting',m:'mul-times'},{t:'Neither: add them, so they meet at 10',m:'mul-add'},'Nibs: 4 and 6 both fit into 12, before 24'],a:2,
+      why:'Nibs is right. The lamps do meet at 24, but also earlier, at 12. 4 and 6 both fit into 12, so multiplying gave a later meeting than the first one.'},
     {type:'num',c:'mul-common',q:'Two lamps flash every 3 seconds and every 5 seconds. When do they first flash together?',uses:['lowest-common-multiple'],a:15,unit:'seconds',min:0,max:30,step:1,wrong:{'8':'mul-add','3':'mul-smaller'},
       why:'Every 3: 3, 6, 9, 12, 15. Every 5: 5, 10, 15. The first number in both lists is 15.'},
     {type:'fill',c:'mul-common',q:'Lamps flash every 2 and every 6 seconds. They first flash together at ___ seconds.',bank:['6',{t:'12',m:'mul-times'},{t:'8',m:'mul-add'},{t:'2',m:'mul-smaller'}],a:'6',

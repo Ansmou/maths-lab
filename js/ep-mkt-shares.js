@@ -38,7 +38,7 @@ NEXT.misc({id:'shr-unequal',c:'shr-equal',
   parent:'Your child thinks any 4 pieces are quarters, even when the pieces are different sizes.',
   talk:'Cut a sandwich into 4 uneven pieces. Ask: are these quarters? Could you swap one for another and still be fair?'});
 NEXT.misc({id:'shr-bigger',c:'shr-more',
-  kid:'The bottom number says how many pieces. More pieces from the same pie means each piece is smaller, so 1/8 is smaller than 1/4.',
+  kid:'Share one pie between more people and each slice shrinks. More pieces means smaller pieces, so 1/8 is smaller than 1/4.',
   parent:'Your child thinks 1/8 is bigger than 1/4 because 8 is a bigger number than 4.',
   talk:'Ask: would you rather share a cake with 2 people or with 8? Who gets the bigger slice?'});
 NEXT.misc({id:'shr-topbottom',c:'shr-equal',
@@ -50,7 +50,7 @@ NEXT.misc({id:'shr-shadedleft',c:'shr-equal',
   parent:'Your child names the part that was left over instead of the part that was asked about (3 eaten of 8 becomes 5/8).',
   talk:'Ask: a pizza has 8 slices and you eat 3. What fraction did you eat? What fraction is left?'});
 NEXT.misc({id:'shr-outof',c:'shr-equal',
-  kid:'The bottom number is ALL the equal parts in the whole, not just the parts left. 3 eaten and 5 left is 3/8, because the whole is 8 parts.',
+  kid:'3 eaten and 5 left is 3/8, because the whole is 8 parts. The bottom number counts ALL the equal parts, not just those left.',
   parent:'Your child writes one part over the other part (3 eaten, 5 left becomes 3/5) instead of over the whole.',
   talk:'Ask: how many pieces were there at the start? That is the bottom number.'});
 NEXT.misc({id:'shr-halfbig',c:'shr-equal',
@@ -275,9 +275,9 @@ NEXT.episode({
 
   turn:[
     {type:'teach',c:'shr-equal',uses:['fraction'],
-      q:'Nibs says: “I cut the pie into 4 pieces, so mine is a quarter. Even the big one! Squawk.” What do we teach him?',
-      opts:['Quarters must be 4 parts that are all EQUAL',{t:'He is right: any 4 pieces are quarters',m:'shr-unequal'},'No: the big one is a half, not a quarter'],a:0,
-      why:'A quarter is one of 4 EQUAL parts. If the pieces are different sizes, none of them is a quarter.'},
+      q:'Nibs asks: “I cut a pie into 4 pieces, big and small. Is each one a quarter? Squawk.” What do you tell him?',
+      opts:['No: quarters must all be EQUAL',{t:'Yes: any 4 pieces of a pie are quarters',m:'shr-unequal'},'No: the biggest piece is always a half'],a:0,
+      why:'A quarter is one of 4 EQUAL parts. If the pieces are different sizes, they cannot all be quarters.'},
     {c:'shr-more',q:'Which slice of the same pie is bigger: 1/4 or 1/8?',
       opts:['1/4: fewer slices, so bigger ones',{t:'1/8, because 8 is bigger',m:'shr-bigger'},'They are the same size'],a:0,
       why:'Cutting a pie for 8 makes smaller slices than cutting it for 4. So a quarter is bigger than an eighth.'},

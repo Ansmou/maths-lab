@@ -316,8 +316,8 @@ NEXT.episode({
         why:'The left tip went from 1 to 6: 5 squares right. The gap is only space.'}}
   ],
   turn:[
-    {type:'teach',c:'mov-slide',uses:['translation'],q:'There is a gap of 2 squares between the two Comets. Nibs says: "So it slid 2 squares! Squawk." What do you tell him?',
-      opts:['Follow T: 1 to 7 is 6 squares',{t:'Yes: the gap between them is the slide',m:'mov-gap'},{t:'It slid 6 up and 2 right',m:'mov-acrossup'}],a:0,
+    {type:'teach',c:'mov-slide',uses:['translation'],q:'Nibs read on a kite tag: "The gap tells you the slide." There is a gap of 2 squares between the two Comets. Is the tag right?',
+      opts:['No: follow T, 1 to 7 is 6 squares',{t:'Yes: the gap of 2 is the slide',m:'mov-gap'},{t:'No: it slid 6 up and 2 right',m:'mov-acrossup'}],a:0,
       why:'Follow one corner. T went from across 1 to across 7: 6 squares right, then 2 up. The gap is only empty space, and across comes first.'},
     {type:'num',c:'mov-slide',uses:['translation'],q:'A flag covers across 1 to 3. After a slide, it covers across 6 to 8. How many squares right did it slide?',a:5,unit:'squares',min:0,max:10,step:1,wrong:{'3':'mov-gap'},hint:'Follow the left edge: from 1 to 6.',
       why:'The left edge went from 1 to 6: 5 squares right. The gap, from 3 to 6, is only 3 squares of space.'},

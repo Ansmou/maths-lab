@@ -209,10 +209,10 @@ NEXT.episode({
       ask:{type:'num',q:'How many sea-crowns?',a:8,unit:'sea-crowns',min:0,max:40,step:1,wrong:{'32':'cnv-same','28':'cnv-addfour'},hint:'Start on the shells line, go across to the line, then down.',why:'32 shells make 8 lots of 4, so 8 sea-crowns.'}}
   ],
   turn:[
-    {type:'teach',c:'cnv-line',uses:['exchange-rate'],q:'Nibs says: "3 sea-crowns is 3 shells. Same number, same worth! Squawk." What do you tell him?',
-      opts:['Each sea-crown is 4 shells, so 3 is 12',{t:'Yes: same number, so the same worth: 3 crowns, 3 shells',m:'cnv-same'},{t:'Take the 3 and add the 4 shells: 3 + 4 = 7 shells',m:'cnv-addfour'}],a:0,
+    {type:'teach',c:'cnv-line',uses:['exchange-rate'],q:'Nibs says: "3 sea-crowns are worth more than 3 shells. Squawk!" Pip says 3 and 3 must be worth the same. Who is right?',
+      opts:['Nibs: 3 crowns make 4 + 4 + 4 = 12',{t:'Pip: 3 and 3 are worth just the same',m:'cnv-same'},{t:'Nibs: 3 crowns make 3 + 4 = 7',m:'cnv-addfour'}],a:0,
       hint:'How many shells does ONE sea-crown swap for?',
-      why:'Each sea-crown is worth 4 shells. So 3 sea-crowns are 4 + 4 + 4 = 12 shells. The 4 is added for each sea-crown, not once.'},
+      why:'Nibs is right. Each sea-crown is worth 4 shells, so 3 sea-crowns are 4 + 4 + 4 = 12 shells. The 4 is added for each sea-crown, not once.'},
     {type:'num',c:'cnv-line',q:'The Swap Board’s shells lines go up in 4s. 5 sea-crowns meet the line at the 5th shells line. How many shells?',a:20,unit:'shells',min:0,max:40,step:1,wrong:{'5':'cnv-scale','9':'cnv-addfour'},
       hint:'Count the shells lines in 4s: 4, 8, ...',
       why:'The shells lines go 4, 8, 12, 16, 20. The 5th line is 20 shells.'},

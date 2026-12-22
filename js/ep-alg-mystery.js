@@ -213,7 +213,7 @@ NEXT.episode({
       ask:{type:'num',q:'How many in the bag?',a:8,min:0,max:20,step:1,wrong:{'20':'mys-addall','14':'mys-total'},hint:'The total is on the left this time.',why:'14 − 6 = 8. Check: 8 + 6 = 14.'}}
   ],
   turn:[
-    {type:'teach',c:'mys-cup',uses:['unknown'],q:'Nibs says: "cup + 3 = 10. Add them: 13 in the cup! Squawk." What do you tell him?',
+    {type:'teach',c:'mys-cup',uses:['unknown'],q:'Nibs asks: "I see cup + 3 = 10. How many pebbles are hiding in the cup? Squawk." What do you tell him?',
       opts:['7: undo the + 3, so 10 − 3',{t:'13: add the numbers',m:'mys-addall'},{t:'10: the cup is the total',m:'mys-total'},{t:'4: a cup is just 1',m:'mys-cupone'}],a:0,
       why:'The 3 loose pebbles are part of the 10. Take them away: 10 − 3 = 7. Check: 7 + 3 = 10.'},
     {type:'num',c:'mys-cup',uses:['unknown'],q:'cup + 9 = 15. How many in the cup?',a:6,min:0,max:25,step:1,wrong:{'24':'mys-addall','15':'mys-total'},hint:'What do you add to 9 to make 15?',

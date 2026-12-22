@@ -32,7 +32,7 @@ NEXT.misc({id:'tly-gate4',c:'tly-tally',
   parent:'Children count the four upright sticks and treat the line across as a decoration.',
   talk:'Ask: why does the fifth stick lie across the other four? Count a gate and a half together.'});
 NEXT.misc({id:'tly-gate6',c:'tly-tally',
-  kid:'The line across is the fifth stick, not an extra one. Four sticks and the line make 5 in all, not 6.',
+  kid:'It is easy to count that line as an extra. It is the fifth stick: four sticks and the line make 5 in all, not 6.',
   parent:'Children think a gate is 5 upright sticks plus a line across, so they count 6 for a gate.',
   talk:'Ask: how many sticks did you draw to make one gate? Draw it and count them.'});
 NEXT.misc({id:'tly-width',c:'tly-bars',

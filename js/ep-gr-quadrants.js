@@ -236,8 +236,8 @@ NEXT.episode({
         hint:'Read each number: which way does each minus point?',why:'-3 across is left and -1 up is down: left and down.'}}
   ],
   turn:[
-    {type:'teach',c:'qud-read',uses:['negative-number'],q:'Nibs says: "-3 is just 3 with a little line. So (-3, 2) is the bakery. Buns! Squawk." What do you tell him?',
-      opts:['Minus means left: the windmill',{t:'Yes: the minus is only decoration',m:'qud-nosign'},{t:'The minus means go down 3',m:'qud-minusdown'}],a:0,
+    {type:'teach',c:'qud-read',uses:['negative-number'],q:'Nibs cannot decide. Is (-3, 2) the same place as (3, 2), the bakery? Or does the little line change it? Help him.',
+      opts:['Minus means left: the windmill',{t:'Same place: the minus is decoration',m:'qud-nosign'},{t:'Go down instead: minus means down 3',m:'qud-minusdown'}],a:0,
       hint:'Which way does a minus on the across number point?',
       why:'The minus on the across number means LEFT. So (-3, 2) is 3 left and 2 up: the windmill. The bakery is (3, 2).'},
     {type:'num',c:'qud-read',q:'How many steps across from the windmill (-3, 2) to the bakery (3, 2)?',a:6,unit:'steps',min:0,max:10,step:1,wrong:{'0':'qud-acrosszero'},

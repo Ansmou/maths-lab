@@ -191,8 +191,8 @@ NEXT.episode({
       ask:{type:'num',q:'About how many 3s?',a:10,min:0,max:30,step:1,wrong:{'5':'frq-faces'},hint:'Share 50 throws between 5 parts.',why:'50 ÷ 5 = 10.'}}
   ],
   turn:[
-    {type:'teach',c:'frq-expect',uses:['expected-frequency'],q:'Nibs says: "60 throws and 6 numbers: 60 × 6 = 360 fours! Squawk." What do you tell him?',
-      opts:['Only about 10 fours, as 60 ÷ 6 = 10',{t:'Nibs is right: 60 × 6 = 360 fours',m:'frq-expecttimes'},{t:'6 fours, one for each face of the dice',m:'frq-faces'}],a:0,
+    {type:'teach',c:'frq-expect',uses:['expected-frequency'],q:'Nibs shows his working for 60 throws: “There are 6 numbers. 60 × 6 = 360 fours. Squawk.” Where is the slip?',
+      opts:['He should share: 60 ÷ 6, about 10 fours',{t:'No slip: 60 × 6 = 360 fours is right',m:'frq-expecttimes'},{t:'He needs just 6 fours, one per face',m:'frq-faces'}],a:0,
       why:'Share the 60 throws between the 6 numbers: 60 ÷ 6 = 10. You cannot get 360 fours from only 60 throws.'},
     {type:'num',c:'frq-expect',q:'A fair dice is thrown 30 times. About how many 6s do you expect?',a:5,unit:'sixes',min:0,max:30,step:1,wrong:{'6':'frq-faces'},hint:'How many 6s fit in 30?',
       why:'Share 30 throws between 6 numbers: 30 ÷ 6 = 5. The 6 is the number of faces, not the answer.'},

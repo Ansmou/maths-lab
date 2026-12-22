@@ -124,9 +124,9 @@ NEXT.episode({
 
   turn:[
     {type:'teach',c:'unt-convert',uses:['measure-unit'],
-      q:'Nibs says: “1 metre is 10 cm! Squawk.” What do we teach him?',
-      opts:['No, it takes 100 cm to make 1 m',{t:'Yes, there are 10 cm in 1 m',m:'unt-m-cm'},{t:'Hand-spans are better anyway',m:'unt-bodyunit'}],a:0,
-      why:'There are 100 cm in 1 m. It is 10 mm in 1 cm that Nibs is thinking of. And hand-spans change from person to person, but a centimetre stays the same.'},
+      q:'Nibs read on a crate: “1 metre is 10 cm.” Squawk! Is the crate right?',
+      opts:['No, it takes 100 cm to make 1 m',{t:'Yes, there are 10 cm in 1 m',m:'unt-m-cm'},{t:'Skip cm: hand-spans are better',m:'unt-bodyunit'}],a:0,
+      why:'There are 100 cm in 1 m. The 10 belongs to millimetres: there are 10 mm in 1 cm. And hand-spans change from person to person, but a centimetre stays the same.'},
     {type:'num',c:'unt-convert',q:'How many mm in 3 cm?',a:30,unit:'mm',min:0,max:300,step:10,wrong:{'300':'unt-cm-mm'},
       hint:'Count the tiny marks: 10 in every centimetre.',
       why:'Each cm has 10 mm, so 3 cm is 3 × 10 = 30 mm. Not 300: that would be 100 mm in each cm.'},

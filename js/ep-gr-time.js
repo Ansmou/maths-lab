@@ -226,10 +226,10 @@ NEXT.episode({
       ask:{type:'num',q:'How many minutes does Pip wait?',a:20,unit:'minutes',min:0,max:60,step:5,wrong:{'60':'tim-hundred'},hint:'Count on to 14:00, then on to 14:10.',why:'10 minutes to 14:00, then 10 more: 20 minutes.'}}
   ],
   turn:[
-    {type:'teach',c:'tim-24',uses:['twenty-four-hour-clock'],q:'Nibs says: "15:00 is 5 o’clock. You just drop the 1! Squawk." What do you tell him?',
-      opts:['No: take away 12, so 15:00 is 3 pm',{t:'Yes: drop the 1, so it is 5 pm',m:'tim-take10'},{t:'15:00 is 3 in the morning',m:'tim-am'}],a:0,
-      hint:'Take away 12, not 10. Then ask: is it before or after midday?',
-      why:'15 − 12 = 3, and 15:00 is after midday, so it is 3 pm. Dropping the 1 takes away 10, which is wrong.'},
+    {type:'teach',c:'tim-24',uses:['twenty-four-hour-clock'],q:'Nibs shows his working: "15:00 is after midday. 15 − 10 = 5. So it is 5 pm." Where is the slip?',
+      opts:['Take away 12, not 10: it is 3 pm',{t:'No slip at all: it is 5 pm, Nibs',m:'tim-take10'},{t:'15:00 is in the morning: it is 3 am',m:'tim-am'}],a:0,
+      hint:'How many hours go by from midnight to midday? Take that many away.',
+      why:'The slip is taking away 10. 15 − 12 = 3, and 15:00 is after midday, so it is 3 pm.'},
     {type:'num',c:'tim-durations',q:'A ferry leaves at 11:40 and lands at 12:15. How many minutes is the crossing?',a:35,unit:'minutes',min:0,max:80,step:5,wrong:{'75':'tim-hundred'},
       hint:'Count on to 12:00, then on to 12:15.',
       why:'11:40 to 12:00 is 20 minutes, then 15 more: 20 + 15 = 35 minutes. An hour is 60 minutes, so 12:15 take away 11:40 as plain numbers does not work.'},

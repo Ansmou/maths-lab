@@ -227,9 +227,9 @@ NEXT.episode({
 
   turn:[
     {type:'teach',c:'pct-hundred',uses:['per-cent'],
-      q:'Nibs says: “25% is a half! Squawk.” What do we teach him?',
-      opts:['25 out of 100 is a quarter',{t:'He is right: 25% is half',m:'pct-25half'},{t:'It is always 25 shells, any tray',m:'pct-number'}],a:0,
-      why:'Four groups of 25 make 100, so 25 out of 100 is a quarter. A half would be 50 out of 100. And 25% of a tray of 40 is 10 shells, not 25.'},
+      q:'Nibs says: “25% is a quarter, not a half! Squawk.” Pip thinks 25% is half. Who is right?',
+      opts:['Nibs: 25 out of 100 is a quarter',{t:'Pip: 25% of something is half of it',m:'pct-25half'},{t:'Neither: 25% is always 25 shells',m:'pct-number'}],a:0,
+      why:'Nibs is right. Four groups of 25 make 100, so 25 out of 100 is a quarter. A half would be 50 out of 100. And 25% of a tray of 40 is 10 shells, not 25.'},
     {type:'num',c:'pct-hundred',q:'In a box of 100 apples, 25% are red and 10% are green. The rest are yellow. What per cent are yellow?',unit:'%',a:65,min:0,max:100,step:5,wrong:{'75':'pct-rest'},
       hint:'All the apples make 100%. Take away BOTH the red and the green.',
       why:'Red and green together are 25% + 10% = 35%. All apples are 100%, so yellow is 100% − 35% = 65%.'},

@@ -38,7 +38,7 @@ NEXT.misc({id:'neg-minus',c:'neg-below',
   parent:'Children know the dash from subtracting, so a negative sign can look like an instruction to take something away.',
   talk:'Ask: what could -1 mean on a lift button? (A floor below the ground floor.)'});
 NEXT.misc({id:'neg-fall4',c:'neg-steps',
-  kid:'Taking the small number from the big one forgets that the temperature passes through zero. Count down to 0, then count on below it.',
+  kid:'The temperature passes through zero on the way. Count down to 0, then count on below it. Do not just take the small number from the big one.',
   parent:'Children often subtract the two temperatures without the sign, so a fall through zero comes out far too small.',
   talk:'Ask: if it is 6 °C and falls to -2 °C, how far down is zero, and how much further is -2?'});
 NEXT.misc({id:'neg-marks',c:'neg-steps',

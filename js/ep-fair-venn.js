@@ -102,9 +102,9 @@ NEXT.episode({
 
   turn:[
     {type:'teach',c:'ven-hoops',uses:['venn-diagram'],
-      q:'Nibs says: “Pip likes boats and kites, so I put Pip in the boats hoop AND the kites hoop. Two Pips! Squawk.” What do we teach him?',
-      opts:['One card for Pip, and it goes in the overlap',{t:'Two Pips is fine: one in each hoop',m:'ven-bothtwice'},{t:'Put Pip in boats only, he likes boats',m:'ven-onlymeans'}],a:0,
-      why:'Pip is one person, so there is one card. The overlap is inside both hoops, so one card there shows both likes.'},
+      q:'Nibs says: “Pip likes boats and kites, so his one card goes in the overlap. Squawk.” Juno wants two cards. Who is right?',
+      opts:['Nibs: one Pip, one card, inside both hoops',{t:'Juno: two cards, one in each hoop',m:'ven-bothtwice'},{t:'Neither: put Pip in boats only',m:'ven-onlymeans'}],a:0,
+      why:'Nibs is right. Pip is one person, so there is one card. The overlap is inside both hoops, so one card there shows both likes.'},
     {type:'num',c:'ven-count',q:'Shell hoops: pink only 5, both pink and spotty 2, spotty only 3. How many shells are pink?',a:7,unit:'shells',min:0,max:12,step:1,wrong:{'5':'ven-noboth'},
       hint:'Pink shells are in the pink-only part AND in the overlap.',
       why:'The pink hoop holds its own part and the overlap: 5 + 2 = 7. Counting only the pink-only part gives 5 and leaves out 2 pink shells.'},

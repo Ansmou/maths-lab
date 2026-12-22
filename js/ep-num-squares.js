@@ -31,7 +31,7 @@ NEXT.misc({id:'sqc-double',c:'sqc-square',
   parent:'Your child may read "squared" as "doubled", so 3 squared becomes 6.',
   talk:'Ask: if you build a square with sides of 3 tiles, how many rows is that, and how many tiles are in each row?'});
 NEXT.misc({id:'sqc-triple',c:'sqc-cube',
-  kid:'Lots of people think 2 cubed means 2 × 3. It means 2 × 2 × 2: two layers of 4 blocks, which makes 8.',
+  kid:'It is easy to read 2 cubed as 2 × 3. It means 2 × 2 × 2: two layers of 4 blocks, which makes 8.',
   parent:'Your child may read "cubed" as "times three" instead of multiplying three 2s together.',
   talk:'Ask: how many blocks are in the bottom layer of a cube that is 2 blocks long on every edge? How many layers are there?'});
 NEXT.misc({id:'sqc-roothalf',c:'sqc-square',

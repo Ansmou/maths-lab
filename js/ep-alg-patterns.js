@@ -222,8 +222,8 @@ NEXT.episode({
         why:'The numbers go down by 3 each time: 11 − 3 = 8.'}}
   ],
   turn:[
-    {type:'teach',c:'seq-continue',q:'Nibs says: "1 lamp post has 4 lights, so 6 posts have 6 × 4 = 24! Squawk." What do you tell him?',
-      opts:['No: each post adds 3',{t:'Yes: 6 lots of 4 is 24',m:'seq-scalefirst'},{t:'6 posts, so 6 more lights',m:'seq-counton1'}],a:0,
+    {type:'teach',c:'seq-continue',q:'Nibs shows his working: "1 lamp post has 4 lights. So 6 posts have 6 × 4 = 24." Where is the slip?',
+      opts:['New posts add 3, not 4: it is 19',{t:'No slip: 6 lots of 4 is 24',m:'seq-scalefirst'},{t:'6 posts, 6 more lights: it is 10',m:'seq-counton1'}],a:0,
       why:'The gate star counts once. The first post has 4 lights and each new post adds 3: 4, 7, 10, 13, 16, 19.'},
     {type:'num',c:'seq-continue',q:'Bun trays in a pattern: 5, 9, 13, 17. What is the next term?',a:21,min:0,max:40,step:1,wrong:{'18':'seq-counton1','34':'seq-double'},hint:'What is added each time?',
       why:'The numbers jump by 4 each time: 17 + 4 = 21.'},

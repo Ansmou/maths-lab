@@ -216,9 +216,9 @@ NEXT.episode({
     {q:'But WHY can the windmill spin-match but not fold?',a:'Its blades all lean the same way. A mirror flips the lean, so a fold does not match. A spin keeps the lean the same, so the windmill matches 4 times.'}
   ],
   turn:[
-    {type:'teach',c:'sym-line',uses:['line-of-symmetry'],q:'Nibs says: "A rectangle folds corner to corner too, so it has 4 lines! Squawk." What do you tell him?',
-      opts:['2 lines: folded corner to corner, it does not match',{t:'Yes, 4 lines: fold the corners and they match too',m:'sym-diagonal'},{t:'No lines at all, because it is not a square'}],a:0,
-      why:'A rectangle matches on the up-down and across folds. Folded from corner to corner, the corners stick out. So it has 2 lines.'},
+    {type:'teach',c:'sym-line',uses:['line-of-symmetry'],q:'Nibs says: “A long, thin rectangle has only 2 lines of symmetry. Squawk.” Pip says 4. Who is right?',
+      opts:['Nibs: folded corner to corner, it does not match',{t:'Pip: the corner folds match too, so it has 4',m:'sym-diagonal'},{t:'Neither: it is not a square, so it has no lines'}],a:0,
+      why:'Nibs is right. A rectangle matches on the up-down and across folds. Folded from corner to corner, the corners stick out. So it has 2 lines.'},
     {type:'num',c:'sym-turn',uses:['rotational-symmetry'],q:'Nibs’s sand starfish has 5 equal arms all the way round. What is its order of rotational symmetry?',a:5,min:0,max:10,step:1,wrong:{'6':'sym-countstart'},
       hint:'Count the arms that could point up, one by one.',
       why:'In one full turn, each of the 5 arms takes a turn at pointing up. The last match is the return to the start, which counts only once. So the order is 5.'},

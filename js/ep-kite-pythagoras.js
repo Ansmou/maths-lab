@@ -264,8 +264,8 @@ NEXT.episode({
       ask:{c:'pyt-side',q:'How long is that side?',opts:['5, as 5 × 5 = 25',{t:'25, as 25 tiles',m:'pyt-noroot'},{t:'12 and a half',m:'pyt-halfroot'}],a:0,hint:'Which number times itself makes 25?',why:'5 × 5 = 25, so the side is 5. The 25 is the tiles, not the length.'}}
   ],
   turn:[
-    {type:'teach',c:'pyt-squares',q:'Nibs looks at a triangle 3 squares up and 4 across. He says: "The string is 3 + 4 = 7 squares long! Squawk." What do you tell him?',
-      opts:['No: 9 + 16 = 25, so it is 5 squares long',{t:'Yes: 3 + 4 = 7, the sides add up',m:'pyt-addsides'},{t:'It is 25 squares long: 9 + 16',m:'pyt-noroot'}],a:0,
+    {type:'teach',c:'pyt-squares',q:'A triangle is 3 squares up and 4 across. Nibs shows his working: "string = 3 + 4 = 7 squares." Where is the slip?',
+      opts:['Square first: 9 + 16 = 25, so it is 5',{t:'No slip: the two sides add up to 7',m:'pyt-addsides'},{t:'Square them, 9 + 16: it is 25 long',m:'pyt-noroot'}],a:0,
       why:'The squares fit: 9 + 16 = 25, and 5 × 5 = 25, so the string is 5 squares. Adding the sides gives the long way round, and 25 is the tiles, not the length.'},
     {type:'num',c:'pyt-squares',q:'A right-angled triangle has short sides of 4 and 2 squares. How many tiles fill the square on the longest side?',a:20,unit:'tiles',min:0,max:30,step:1,wrong:{'6':'pyt-addsides','12':'pyt-double'},hint:'Square each short side: 4 × 4 and 2 × 2.',
       why:'4 × 4 = 16 and 2 × 2 = 4. 16 + 4 = 20 tiles.'},

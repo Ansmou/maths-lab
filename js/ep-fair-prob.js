@@ -172,8 +172,8 @@ NEXT.episode({
       ask:{q:'What is the chance of NOT lemon?',opts:['4 out of 5',{t:'1 out of 5 (1/5)',m:'prb-notsame'},{t:'4 out of 1 (4/1)',m:'prb-outofother'}],a:0,why:'All 5 sweets, take away the 1 lemon: 4 are not lemon, so 4 out of 5.',hint:'Not lemon means all the rest. How many are left?'}}
   ],
   turn:[
-    {type:'teach',c:'prb-outof',uses:['outcome'],q:'Nibs says: "Star or no star: two choices, so it is half and half! Squawk." What do you tell him?',
-      opts:['Only 3 ducks have stars, so it is not half',{t:'Two choices means even chance, so Nibs is right',m:'prb-twochoices'},{t:'Star and no star have the same chance',m:'prb-notsame'}],a:0,
+    {type:'teach',c:'prb-outof',uses:['outcome'],q:'Nibs asks: “3 of the 10 ducks have stars. Star or no star is two choices, so is it half and half? Squawk.” What do you say?',
+      opts:['No: 3 out of 10 is not the same as 5 out of 10',{t:'Yes: two choices always means an even chance',m:'prb-twochoices'},{t:'Yes: star and no star have the same chance',m:'prb-notsame'}],a:0,
       why:'3 ducks have stars and 7 do not. Two outcomes are not always half and half. The sizes matter: 3 out of 10 is not 5 out of 10.'},
     {type:'num',c:'prb-not',q:'A pond of 10 ducks has 4 stars. How many ducks have no star?',a:6,unit:'ducks',min:0,max:15,step:1,wrong:{'4':'prb-notsame','14':'prb-notadd'},hint:'Take the star ducks away from all 10.',
       why:'No star means all the rest: 10 − 4 = 6 ducks.'},

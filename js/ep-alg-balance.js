@@ -205,9 +205,9 @@ NEXT.episode({
         why:'Take 2 off both sides: 11 − 2 = 9.'}}
   ],
   turn:[
-    {type:'teach',c:'bal-same',q:'Nibs says: "I took 5 cherries off the left side only. Still level! Squawk." What do you tell him?',
-      opts:['No: it tips. Take 5 off both sides',{t:'Yes: it stays level, as a bag is so light',m:'bal-oneside'},{t:'Fix it by adding 5 to the right',m:'bal-addside'}],a:0,
-      why:'The left lost 5 cherries of weight and the right lost none, so the left goes up. To stay level, take 5 off both sides.'},
+    {type:'teach',c:'bal-same',q:'Nibs says: "Take 5 cherries off the left side only, and a level tray tips. Squawk!" Pip says it stays level. Who is right?',
+      opts:['Nibs: only one side lost weight',{t:'Pip: 5 cherries are too few to matter',m:'bal-oneside'},{t:'Nibs: so add 5 to the right to fix it',m:'bal-addside'}],a:0,
+      why:'Nibs is right. The left lost 5 cherries of weight and the right lost none, so the left goes up. To stay level, take 5 off both sides.'},
     {type:'num',c:'bal-solve',q:'A bag and 6 sugar cubes balance 13 sugar cubes. How many cubes are in the bag?',a:7,unit:'cubes',min:0,max:25,step:1,wrong:{'19':'bal-addall','13':'bal-bagall'},hint:'Take 6 off both sides.',
       why:'Take 6 off both sides. The bag is alone, and 13 − 6 = 7.'},
     {c:'bal-same',q:'Left: a bag and 2 buns (3 things). Right: 9 buns. The tray is level. What does that tell you?',

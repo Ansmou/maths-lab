@@ -200,7 +200,7 @@ NEXT.episode({
 
   turn:[
     {type:'teach',c:'vol-fill',uses:['volume'],
-      q:'Nibs says: “A tower 2 by 2 and 5 high beats a wall 4 by 5 and 1 high. It is taller! Squawk.” What do we teach him?',
+      q:'Nibs cannot decide. Squawk! A tower is 2 by 2 and 5 high. A wall is 4 by 5 and 1 high. Which has more blocks?',
       opts:['They tie: each one has 20 blocks',{t:'The tower wins: it is taller',m:'vol-tallest'},{t:'The wall wins: it is longer',m:'vol-longest'}],a:0,
       why:'The tower has 2 × 2 = 4 blocks in a layer and 5 layers: 4 × 5 = 20. The wall has 4 × 5 = 20 blocks in its one layer: 20 × 1 = 20. Same volume.'},
     {type:'num',c:'vol-layers',q:'A sand wall has 5 blocks in each layer and 3 layers. How many blocks?',a:15,unit:'blocks',min:0,max:30,step:1,wrong:{'8':'vol-addsides','5':'vol-onelayer'},

@@ -213,8 +213,8 @@ NEXT.episode({
 
   turn:[
     {type:'teach',c:'dec-tenths',uses:['decimal'],
-      q:'Nibs says: “£1.5 is one pound and five pence! Squawk.” What do we teach him?',
-      opts:['The 5 means 5 tenths of a pound: £1.50',{t:'He is right: it is £1 and five pence',m:'dec-pennyplace'},{t:'It is £15, as 1 and 5 make 15',m:'dec-nopoint'}],a:0,
+      q:'Nibs heard at a stall: “£1.5 is one pound and five pence.” Squawk! Is that right?',
+      opts:['No: the 5 is 5 tenths, so it is £1.50',{t:'Yes: it is £1 and five single pennies',m:'dec-pennyplace'},{t:'No: it is £15, as 1 and 5 make 15',m:'dec-nopoint'}],a:0,
       why:'The first place after the point counts tenths, which are 10p coins. Five 10p coins make 50p, so £1.5 is £1.50.'},
     {type:'num',c:'dec-hundredths',q:'How many pence is £1.08?',a:108,unit:'p',min:100,max:200,step:1,wrong:{'180':'dec-zeroplace'},
       hint:'1 pound, 0 ten-pences, 8 pennies.',

@@ -248,8 +248,8 @@ NEXT.episode({
 
   turn:[
     {type:'teach',c:'ops-order',uses:['order-of-operations'],
-      q:'Nibs says: “Always go left to right, like reading! Squawk.” What do we teach him about 2 + 3 × 4?',
-      opts:['3 × 4 goes first, as the × sign ranks above the +',{t:'He is right: 2 + 3 goes first, then × 4',m:'ops-ltr'},{t:'3 × 4 goes first: it has the bigger numbers',m:'ops-bigfirst'}],a:0,
+      q:'Nibs shows his working: “2 + 3 × 4. First 2 + 3 = 5. Then 5 × 4 = 20. Squawk.” Where is the slip?',
+      opts:['He added first, but the × sign ranks above +',{t:'No slip: left to right, so 2 + 3 goes first',m:'ops-ltr'},{t:'Do 3 × 4 first, as its numbers are bigger',m:'ops-bigfirst'}],a:0,
       why:'The sign decides, not the reading order or the size of the numbers. × ranks above +, so 3 × 4 = 12 goes first, and then 2 + 12 = 14.'},
     {type:'num',c:'ops-order',q:'Work out 10 − 2 × 3.',a:4,min:0,max:30,step:1,wrong:{'24':'ops-ltr'},
       why:'× goes first: 2 × 3 = 6. Then 10 − 6 = 4. Going left to right gives 24, the Left-to-Right machine’s answer.'},

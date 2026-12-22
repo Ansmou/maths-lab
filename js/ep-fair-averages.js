@@ -37,7 +37,7 @@ NEXT.misc({id:'avg-modebig',c:'avg-middle',
   parent:'Children treat the mode as the largest value instead of the most common one.',
   talk:'Ask: in 2, 7, 7, 9, which number is there twice? Is it the biggest?'});
 NEXT.misc({id:'avg-modecount',c:'avg-middle',
-  kid:'The mode is the score itself, not the number of times it appeared. If 5 shows up twice, the mode is 5, not 2.',
+  kid:'Give the score itself as the mode, not how many times it came up. If 5 shows up twice, the mode is 5, not 2.',
   parent:'Children give the frequency (how many times) instead of the value that is the mode.',
   talk:'Ask: if three players score 4, is the mode 3 or 4?'});
 NEXT.misc({id:'avg-nosort',c:'avg-middle',
@@ -49,7 +49,7 @@ NEXT.misc({id:'avg-rangebig',c:'avg-middle',
   parent:'Children name the largest value as the range, instead of subtracting the smallest from it.',
   talk:'Ask: if the tallest tower is 11 and the shortest is 3, how far apart are they?'});
 NEXT.misc({id:'avg-rangeadd',c:'avg-middle',
-  kid:'The range is a gap, so we take away. Adding the biggest and the smallest does not measure how far apart they are.',
+  kid:'Picture the range as a gap, so we take away. Adding the biggest and the smallest does not measure how far apart they are.',
   parent:'Children add the largest and smallest values instead of finding their difference.',
   talk:'Ask: how far is it from 3 up to 11? Do we add or take away to find that?'});
 NEXT.misc({id:'avg-meantotal',c:'avg-level',

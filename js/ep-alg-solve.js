@@ -205,8 +205,8 @@ NEXT.episode({
       ask:{type:'num',q:'What is p?',a:10,min:0,max:20,step:1,wrong:{'2':'sol-subadd'},hint:'Undo the − 4: add 4 to both sides.',why:'Add 4 to both sides: 6 + 4 = 10. Check: 10 − 4 = 6.'}}
   ],
   turn:[
-    {type:'teach',c:'sol-undo',q:'Nibs says: "k + 8 = 15. Do the same thing: add 8! k is 23. Squawk." What do you tell him?',
-      opts:['k is 7: take 8 away from both sides',{t:'k is 23: add 8 once more, same step',m:'sol-sameop'},{t:'k is 15: take 8 from the left only',m:'sol-oneside'}],a:0,
+    {type:'teach',c:'sol-undo',q:'Nibs shows his working: "k + 8 = 15, so k = 15 + 8 = 23." Where is the slip?',
+      opts:['Take 8 from both sides: k is 7',{t:'No slip: same step, so k is 23',m:'sol-sameop'},{t:'Take 8 from the left only: k is 15',m:'sol-oneside'}],a:0,
       why:'The step is + 8, so the undo is − 8, done on BOTH sides: 15 − 8 = 7. Check: 7 + 8 = 15.'},
     {c:'sol-undo',q:'5n = 30. What is n?',
       opts:['6',{t:'25',m:'sol-timessub'},{t:'150',m:'sol-timesmult'}],a:0,

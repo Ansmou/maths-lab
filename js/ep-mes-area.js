@@ -208,8 +208,8 @@ NEXT.episode({
   ],
 
   turn:[
-    {type:'teach',c:'are-cover',uses:['area'],q:'Nibs says: "A 4 by 2 plot: 4 + 2 + 4 + 2 = 12 towels! Squawk." What do you tell him?',
-      opts:['2 rows of 4: 8 towels',{t:'You are right: 4 + 2 + 4 + 2 = 12 towels',m:'are-perimeter'},{t:'4 + 2 = 6 towels',m:'are-addsides'}],a:0,
+    {type:'teach',c:'are-cover',uses:['area'],q:'Nibs shows his working for a 4 by 2 plot: “4 + 2 + 4 + 2 = 12, so 12 towels. Squawk.” Where is the slip?',
+      opts:['He added sides: 2 rows of 4 is 8 towels',{t:'No slip: adding all four sides gives 12',m:'are-perimeter'},{t:'He added too many sides: 4 + 2 = 6 towels',m:'are-addsides'}],a:0,
       why:'Adding the sides gives the rope, 12 m. Towels sit in rows: 2 rows of 4 make 2 × 4 = 8 towels.'},
     {type:'num',c:'are-rows',q:'A picnic area is 5 m by 3 m. How many 1 m towels cover it?',a:15,unit:'towels',min:0,max:30,step:1,wrong:{'16':'are-perimeter','8':'are-addsides'},
       hint:'Count the rows, then the towels in each row.',
