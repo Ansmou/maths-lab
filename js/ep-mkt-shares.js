@@ -276,10 +276,10 @@ NEXT.episode({
   turn:[
     {type:'teach',c:'shr-equal',uses:['fraction'],
       q:'Nibs says: “I cut the pie into 4 pieces, so mine is a quarter. Even the big one! Squawk.” What do we teach him?',
-      opts:['Quarters must be 4 EQUAL parts',{t:'He is right: any 4 pieces are quarters',m:'shr-unequal'},'No: the big one is a half, not a quarter'],a:0,
+      opts:['Quarters must be 4 parts that are all EQUAL',{t:'He is right: any 4 pieces are quarters',m:'shr-unequal'},'No: the big one is a half, not a quarter'],a:0,
       why:'A quarter is one of 4 EQUAL parts. If the pieces are different sizes, none of them is a quarter.'},
     {c:'shr-more',q:'Which slice of the same pie is bigger: 1/4 or 1/8?',
-      opts:['1/4',{t:'1/8, because 8 is bigger',m:'shr-bigger'},'They are the same size'],a:0,
+      opts:['1/4: fewer slices, so bigger ones',{t:'1/8, because 8 is bigger',m:'shr-bigger'},'They are the same size'],a:0,
       why:'Cutting a pie for 8 makes smaller slices than cutting it for 4. So a quarter is bigger than an eighth.'},
     {c:'shr-equal',q:'Pip wants “the bigger half” of a pie. What do we tell him?',
       opts:['Halves are equal: no bigger half',{t:'The bigger half, if you cut it well',m:'shr-halfbig'},{t:'Any 2 pieces are halves, even a tiny one',m:'shr-unequal'}],a:0,
@@ -295,16 +295,16 @@ NEXT.episode({
       why:'1/4 of 12 is 3. Three shares: 3 + 3 + 3 = 9.'},
     /* transfer: the same idea in a new, everyday place ("New situation!") */
     {c:'shr-equal',transfer:true,q:'A pizza is cut into 8 equal slices. You eat 3. What fraction did you eat?',
-      opts:['3/8',{t:'3/5, 3 eaten and 5 left',m:'shr-outof'},{t:'5/8, the part I did not eat',m:'shr-shadedleft'}],a:0,
+      opts:['3/8, 3 of the 8 slices',{t:'3/5, 3 eaten and 5 left',m:'shr-outof'},{t:'5/8, the part I did not eat',m:'shr-shadedleft'}],a:0,
       why:'The pizza is 8 equal slices, so the bottom number is 8. You ate 3 of them, so the top number is 3: 3/8.'}
   ],
 
   recall:[
     {c:'plv-zero',q:'A crate holds 10 cups and a cup holds 10 shells. Pip has 3 crates, 0 cups and 4 loose shells. How many shells is that?',
-      opts:['304',{t:'34, the zero is not needed',m:'plv-dropzero'},{t:'3004, written as I hear it',m:'plv-chunks'}],a:0,
+      opts:['304, with zero for no tens',{t:'34, the zero is not needed',m:'plv-dropzero'},{t:'3004, written as I hear it',m:'plv-chunks'}],a:0,
       why:'3 crates are 300 shells, 0 cups are 0, and 4 loose shells are 4. The zero holds the empty tens place: 304.'},
     {c:'pri-factor',q:'Which of these is a factor of 12? (A factor is a number that makes neat equal rows.)',
-      opts:['4',{t:'24, it is in the 12 times table',m:'pri-factormultiple'},'5, it is smaller than 12'],a:0,
+      opts:['4, as 3 rows of 4 make 12',{t:'24, it is in the 12 times table',m:'pri-factormultiple'},'5, it is smaller than 12'],a:0,
       why:'12 makes 3 neat rows of 4, so 4 is a factor. 24 is a multiple of 12, not a factor, and 12 cannot make equal rows of 5.'},
     {type:'num',c:'ops-order',q:'Work out 3 + 2 × 5.',a:13,min:0,max:30,step:1,wrong:{'25':'ops-ltr'},
       hint:'Which job ranks higher, + or ×?',

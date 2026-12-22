@@ -103,7 +103,7 @@ NEXT.episode({
   turn:[
     {type:'teach',c:'ven-hoops',uses:['venn-diagram'],
       q:'Nibs says: “Pip likes boats and kites, so I put Pip in the boats hoop AND the kites hoop. Two Pips! Squawk.” What do we teach him?',
-      opts:['Pip goes once, in the overlap',{t:'Two Pips is fine: one in each hoop',m:'ven-bothtwice'},{t:'Put Pip in boats only, he likes boats',m:'ven-onlymeans'}],a:0,
+      opts:['One card for Pip, and it goes in the overlap',{t:'Two Pips is fine: one in each hoop',m:'ven-bothtwice'},{t:'Put Pip in boats only, he likes boats',m:'ven-onlymeans'}],a:0,
       why:'Pip is one person, so there is one card. The overlap is inside both hoops, so one card there shows both likes.'},
     {type:'num',c:'ven-count',q:'Shell hoops: pink only 5, both pink and spotty 2, spotty only 3. How many shells are pink?',a:7,unit:'shells',min:0,max:12,step:1,wrong:{'5':'ven-noboth'},
       hint:'Pink shells are in the pink-only part AND in the overlap.',
@@ -112,16 +112,16 @@ NEXT.episode({
       hint:'Count each part once: 5, 2 and 3.',
       why:'Count each place once: 5 + 2 + 3 = 10. Adding the whole pink hoop (7) and the whole spotty hoop (5) gives 12 and counts the 2 in the overlap twice.'},
     {c:'ven-hoops',q:'A visitor likes neither boats nor kites. Where does the card go?',
-      opts:['Outside both hoops',{t:'Leave the card out of the picture',m:'ven-outside'},{t:'In the overlap, with the others',m:'ven-overlapneither'}],a:0,
+      opts:['Outside both of the hoops',{t:'Leave the card out of the picture',m:'ven-outside'},{t:'In the overlap, with the others',m:'ven-overlapneither'}],a:0,
       why:'Everyone who was asked is in the picture, inside the box. Neither means outside both hoops. The overlap is for people who like both.'},
     {c:'ven-hoops',q:'Hector likes boats and kites. Is Hector’s card in “boats only”?',
-      opts:['No, in the overlap',{t:'Yes, he likes boats',m:'ven-onlymeans'},{t:'Yes, and kites only too',m:'ven-bothtwice'}],a:0,
+      opts:['No, it goes in the overlap',{t:'Yes, he likes boats',m:'ven-onlymeans'},{t:'Yes, and kites only too',m:'ven-bothtwice'}],a:0,
       why:'“Boats only” means boats and nothing else. Hector also likes kites, so his one card goes in the overlap.'},
     {c:'ven-hoops',transfer:true,q:'Hoops for a fruit bowl: “red” and “round”. Where does a red apple go?',
       opts:['In the overlap',{t:'In “red” only',m:'ven-onlymeans'},{t:'In both hoops, two apples',m:'ven-bothtwice'}],a:0,
       why:'A red apple is red and round, so it is inside both hoops. One apple means one place: the overlap.'},
     {c:'ven-count',hard:true,q:'Brain-buster: at the fair, 5 like boats and 6 like kites, and 1 likes neither. Why are there 10 visitors, not 12?',
-      opts:['Overlap people are counted twice',{t:'Five and six make 11, plus 1 is 12 people',m:'ven-addhoops'},'Two visitors went home early'],a:0,
+      opts:['Overlap people are counted twice',{t:'Five and six make 11, plus 1 is 12 people',m:'ven-addhoops'},'Two of the visitors went home early'],a:0,
       why:'The 2 in the overlap are in both counts, so 5 + 6 counts them twice. 11 − 2 = 9 people like boats or kites, and 9 + 1 = 10.'}
   ],
 
@@ -132,7 +132,7 @@ NEXT.episode({
       opts:['15',{t:'14',m:'tly-gap'},{t:'7 and a half',m:'tly-scale'}],a:0,
       why:'Halfway between 14 and 16 is 15. The bar is not on the 14 line, and the numbers are the scale, not a count of lines.'},
     {c:'pri-prime',q:'Which of these is prime: 13, 9 or 1?',
-      opts:['13',{t:'9, because it is odd',m:'pri-oddprime'},{t:'1, because it is small',m:'pri-oneprime'}],a:0,
+      opts:['13, just two factors',{t:'9, because it is odd',m:'pri-oddprime'},{t:'1, because it is small',m:'pri-oneprime'}],a:0,
       why:'13 has exactly two factors, 1 and 13. 9 is 3 × 3, so it has three factors. 1 has only one factor.'}
   ],
 

@@ -207,44 +207,44 @@ NEXT.episode({
         hint:'The 4 is in the tenths place: it counts ten-pence coins.',why:'200p + 40p = 240p. Reading the 4 as pennies would give 204p.'}},
     {q:'Write 307p in pounds.',
       steps:['307p is 3 pounds (300p) and 7 pennies.','There are no 10p coins, so the tenths place holds a 0.','So 307p = £3.07.'],
-      ask:{type:'mc',c:'dec-hundredths',q:'Write 307p in pounds.',opts:['£3.07',{t:'£3.7, the 0 is not needed',m:'dec-zeroplace'},{t:'£307, the same digits',m:'dec-nopoint'}],a:0,
+      ask:{type:'mc',c:'dec-hundredths',q:'Write 307p in pounds.',opts:['£3.07, with 0 tenths',{t:'£3.7, the 0 is not needed',m:'dec-zeroplace'},{t:'£307, the same digits',m:'dec-nopoint'}],a:0,
         hint:'307p is 3 pounds and 7 pennies, with no ten-pences.',why:'3 pounds, no tenths, 7 hundredths: £3.07. The 0 holds the empty tenths place.'}}
   ],
 
   turn:[
     {type:'teach',c:'dec-tenths',uses:['decimal'],
       q:'Nibs says: “£1.5 is one pound and five pence! Squawk.” What do we teach him?',
-      opts:['The 5 is 5 tenths: £1.50',{t:'He is right: it is £1 and five pence',m:'dec-pennyplace'},{t:'It is fifteen pounds, as 1 and 5 make 15',m:'dec-nopoint'}],a:0,
+      opts:['The 5 means 5 tenths of a pound: £1.50',{t:'He is right: it is £1 and five pence',m:'dec-pennyplace'},{t:'It is £15, as 1 and 5 make 15',m:'dec-nopoint'}],a:0,
       why:'The first place after the point counts tenths, which are 10p coins. Five 10p coins make 50p, so £1.5 is £1.50.'},
     {type:'num',c:'dec-hundredths',q:'How many pence is £1.08?',a:108,unit:'p',min:100,max:200,step:1,wrong:{'180':'dec-zeroplace'},
       hint:'1 pound, 0 ten-pences, 8 pennies.',
       why:'1 pound is 100p, there are no 10p coins, and 8 pennies add 8p: 108p. Moving the 0 would give 180p.'},
     {c:'dec-tenths',q:'Mr Plum stacks 20 ten-pence coins. How much is that in pounds?',
-      opts:['£2.00',{t:'£0.20: twenty tenths',m:'dec-tencoins'},{t:'£20: the number of coins',m:'dec-nopoint'}],a:0,
+      opts:['£2.00: ten coins are £1',{t:'£0.20: only 20 pence',m:'dec-tencoins'},{t:'£20: the number of coins',m:'dec-nopoint'}],a:0,
       why:'Ten 10p coins make £1, so 20 of them make £2. That is £2.00.'},
     {type:'fill',c:'dec-tenths',uses:['tenth'],q:'A 10p coin is one ___ of a pound.',bank:['tenth',{t:'hundredth',m:'dec-tenp1p'},'half'],a:'tenth',
       why:'Ten 10p coins make a pound, so one coin is a tenth. A penny is a hundredth.'},
     {c:'dec-hundredths',uses:['hundredth'],q:'Which is worth more: a tenth of £1 or a hundredth of £1?',
-      opts:['A tenth: it is 10p',{t:'A hundredth: 100 is more',m:'dec-hundredbig'},'They are worth the same'],a:0,
+      opts:['A tenth: it is 10p, not 1p',{t:'A hundredth: 100 is more',m:'dec-hundredbig'},'They are worth the same'],a:0,
       why:'A tenth of £1 is 10p. A hundredth is 1p. Cutting into 100 pieces makes smaller pieces.'},
     {type:'num',c:'dec-hundredths',hard:true,q:'Brain-buster: you pay £2 for plums costing £1.25. How much change, in pence?',a:75,unit:'p',min:0,max:100,step:5,
       hint:'Count up from £1.25: 5p to £1.30, then 70p to £2.',
       why:'From £1.25, 5p makes £1.30, and 70p more makes £2.00. 5 + 70 = 75p.'},
     /* transfer: the same idea in a new, everyday place ("New situation!") */
     {c:'dec-hundredths',transfer:true,q:'A bus ticket costs £1.05. Which coins pay it exactly?',
-      opts:['A £1 coin and a 5p coin',{t:'A £1 coin and five 10p coins',m:'dec-zeroplace'},'Two 10p coins and a 5p coin'],a:0,
+      opts:['A £1 coin and a 5p coin',{t:'A £1 coin and five 10p coins',m:'dec-zeroplace'},'Two 10p and a 5p coin'],a:0,
       why:'£1.05 is 1 pound, no tenths and 5 hundredths: a £1 coin and a 5p coin. Five 10p coins would make £1.50.'}
   ],
 
   recall:[
     {c:'eqv-same',q:'Is 2/4 of a cake the same as 1/2 of the cake?',
-      opts:['Yes, the same amount',{t:'No: 2 pieces are less than 1',m:'eqv-fewer'},{t:'No: 2/4 is more, as 4 is bigger',m:'eqv-bignumbers'}],a:0,
+      opts:['Yes, both are the same amount',{t:'No: 2 pieces are less than 1',m:'eqv-fewer'},{t:'No: 2/4 is more, as 4 is bigger',m:'eqv-bignumbers'}],a:0,
       why:'2 quarters are the same amount of cake as 1 half. Folding makes more, smaller pieces.'},
     {c:'shr-more',q:'Which is the biggest share of a pizza: 1/2, 1/4 or 1/8?',
-      opts:['1/2',{t:'1/8, because 8 is bigger',m:'shr-bigger'},'1/4'],a:0,
+      opts:['1/2: the fewest shares',{t:'1/8, because 8 is bigger',m:'shr-bigger'},'1/4, as 4 is in the middle'],a:0,
       why:'Fewer equal shares mean bigger shares. A pizza cut into 2 has the biggest slices.'},
     {c:'plv-zero',q:'A cup holds 10 shells and a crate holds 10 cups. A shelf has 4 crates, 0 cups and 7 loose shells. How many shells?',
-      opts:['407',{t:'47, the 0 is not needed',m:'plv-dropzero'},{t:'4007, said in chunks',m:'plv-chunks'}],a:0,
+      opts:['407, 0 for no cups',{t:'47, the 0 is not needed',m:'plv-dropzero'},{t:'4007, said in chunks',m:'plv-chunks'}],a:0,
       why:'The 0 holds the empty cups place, so the 4 stays in the hundreds place: 407.'}
   ],
 

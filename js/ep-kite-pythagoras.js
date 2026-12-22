@@ -261,28 +261,28 @@ NEXT.episode({
       ask:{type:'num',q:'How many small squares fill the big square?',a:100,unit:'squares',min:80,max:120,step:10,hint:'Add the two squares: 64 and 36.',why:'8 × 8 = 64 and 6 × 6 = 36. 64 + 36 = 100.'}},
     {q:'The square on the longest side of a right-angled triangle holds 25 tiles. How long is that side?',
       steps:['Which number times itself makes 25?','5 × 5 = 25.','The side is 5.'],
-      ask:{c:'pyt-side',q:'How long is that side?',opts:['5',{t:'25',m:'pyt-noroot'},{t:'12 and a half',m:'pyt-halfroot'}],a:0,hint:'Which number times itself makes 25?',why:'5 × 5 = 25, so the side is 5. The 25 is the tiles, not the length.'}}
+      ask:{c:'pyt-side',q:'How long is that side?',opts:['5, as 5 × 5 = 25',{t:'25, as 25 tiles',m:'pyt-noroot'},{t:'12 and a half',m:'pyt-halfroot'}],a:0,hint:'Which number times itself makes 25?',why:'5 × 5 = 25, so the side is 5. The 25 is the tiles, not the length.'}}
   ],
   turn:[
     {type:'teach',c:'pyt-squares',q:'Nibs looks at a triangle 3 squares up and 4 across. He says: "The string is 3 + 4 = 7 squares long! Squawk." What do you tell him?',
-      opts:['No: 9 + 16 = 25, so it is 5',{t:'Yes: 3 + 4 = 7, the sides add up',m:'pyt-addsides'},{t:'It is 25 squares long: 9 + 16',m:'pyt-noroot'}],a:0,
+      opts:['No: 9 + 16 = 25, so it is 5 squares long',{t:'Yes: 3 + 4 = 7, the sides add up',m:'pyt-addsides'},{t:'It is 25 squares long: 9 + 16',m:'pyt-noroot'}],a:0,
       why:'The squares fit: 9 + 16 = 25, and 5 × 5 = 25, so the string is 5 squares. Adding the sides gives the long way round, and 25 is the tiles, not the length.'},
     {type:'num',c:'pyt-squares',q:'A right-angled triangle has short sides of 4 and 2 squares. How many tiles fill the square on the longest side?',a:20,unit:'tiles',min:0,max:30,step:1,wrong:{'6':'pyt-addsides','12':'pyt-double'},hint:'Square each short side: 4 × 4 and 2 × 2.',
       why:'4 × 4 = 16 and 2 × 2 = 4. 16 + 4 = 20 tiles.'},
     {c:'pyt-side',q:'The square on the longest side holds 49 tiles. How long is that side?',
-      opts:['7 squares',{t:'49 squares',m:'pyt-noroot'},{t:'24 and a half squares',m:'pyt-halfroot'}],a:0,
+      opts:['7 squares, as 7 × 7 = 49',{t:'49 squares, one per tile',m:'pyt-noroot'},{t:'24 and a half squares',m:'pyt-halfroot'}],a:0,
       why:'7 × 7 = 49, so the side is 7. The 49 is the tiles, and halving 49 does not give a side.'},
     {c:'pyt-squares',uses:['hypotenuse'],q:'Which side of a right-angled triangle is the hypotenuse?',
-      opts:['Opposite the right angle',{t:'The side along the bottom',m:'pyt-hyp'},{t:'The shortest side'}],a:0,
+      opts:['Opposite the right angle',{t:'The side along the bottom',m:'pyt-hyp'},{t:'The shortest of the sides'}],a:0,
       why:'The hypotenuse sits across from the right angle, and it is the longest side. It does not matter which way up the triangle stands.'},
     {c:'pyt-squares',uses:['pythagoras-theorem'],q:'Does "two small squares make the big square" work for every triangle?',
-      opts:['Only with a right angle',{t:'Yes, it works for every triangle',m:'pyt-anytri'},{t:'Only for big triangles'}],a:0,
+      opts:['No: only with a right angle',{t:'Yes, it works for every triangle',m:'pyt-anytri'},{t:'No: only for big triangles'}],a:0,
       why:'Only a right angle makes the tiles fit exactly. Open the corner wider and the big square holds more tiles. Size does not matter.'},
     {c:'pyt-squares',transfer:true,q:'A ladder’s foot stands 6 m from a wall, and its top reaches 8 m up the wall. How long is the ladder? (Nobody climbs it.)',
       opts:['10 m',{t:'14 m',m:'pyt-addsides'},{t:'100 m',m:'pyt-noroot'}],a:0,
       why:'The wall and the ground make a right angle. 6 × 6 = 36 and 8 × 8 = 64. 36 + 64 = 100, and 10 × 10 = 100, so the ladder is 10 m.'},
     {c:'pyt-side',hard:true,q:'Short sides of 1 square and 1 square. The big square holds 2 tiles. How long is its side?',
-      opts:['Between 1 and 2',{t:'Exactly 2, as 2 tiles fill it',m:'pyt-noroot'},{t:'Exactly 1, as each side is 1'}],a:0,
+      opts:['Between 1 and 2, about 1.4',{t:'Exactly 2, as 2 tiles fill it',m:'pyt-noroot'},{t:'Exactly 1, as each side is 1'}],a:0,
       why:'1 × 1 = 1 is too small. 2 × 2 = 4 is too big. So the side is between 1 and 2 (about 1.4).'}
   ],
   recall:[
@@ -292,7 +292,7 @@ NEXT.episode({
     {type:'num',c:'enl-factor',q:'A side 3 squares long is enlarged by scale factor 2. How long is it now?',a:6,unit:'squares',min:0,max:10,step:1,wrong:{'5':'enl-add'},hint:'Times 2.',
       why:'Scale factor 2 means times 2. 3 × 2 = 6 squares.'},
     {c:'sqc-square',q:'What is the square root of 36?',
-      opts:['6',{t:'18',m:'sqc-roothalf'},{t:'72'}],a:0,
+      opts:['6, as 6 × 6 = 36',{t:'18, as half of 36',m:'sqc-roothalf'},{t:'72, as 36 × 2'}],a:0,
       why:'6 × 6 = 36, so the square root is 6. Half of 36 is 18, but 18 × 18 is far too big.'}
   ],
   gadget:{id:'string-square',name:'String Square',line:'Nine and sixteen make twenty-five. Nibs has promised to stay off the light table.'},

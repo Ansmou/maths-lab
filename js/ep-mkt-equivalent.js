@@ -191,10 +191,10 @@ NEXT.episode({
   turn:[
     {type:'teach',c:'eqv-same',uses:['equivalent-fractions'],
       q:'Nibs says: “4/8 has bigger numbers, so it is more than 1/2. Squawk.” What do we tell him?',
-      opts:['Same paper shaded: 4/8 = 1/2',{t:'He is right: bigger numbers, more melon',m:'eqv-bignumbers'},{t:'4/8 is less: the pieces are tiny',m:'eqv-fewer'}],a:0,
+      opts:['The same paper is shaded: 4/8 = 1/2',{t:'He is right: bigger numbers, more melon',m:'eqv-bignumbers'},{t:'4/8 is less: the pieces are tiny',m:'eqv-fewer'}],a:0,
       why:'4/8 is 1/2 folded twice. There are more pieces, but each is smaller, so the shaded paper is the same size.'},
     {c:'eqv-double',q:'Which fraction is equivalent to 1/2?',
-      opts:['4/8',{t:'2/3: add 1 to the top and bottom',m:'eqv-addsame'},{t:'1/4: only the bottom changes',m:'eqv-onlyone'}],a:0,
+      opts:['4/8: the top and bottom are both × 4',{t:'2/3: add 1 to the top and bottom',m:'eqv-addsame'},{t:'1/4: only the bottom changes',m:'eqv-onlyone'}],a:0,
       why:'Folding twice makes 1/2 into 2/4 and then 4/8. Adding 1 to the top and bottom gives 2/3, which is a different amount.'},
     {type:'num',c:'eqv-double',q:'Juno has 6/8 of a strip shaded. She unfolds once. How many quarters are shaded?',a:3,min:0,max:8,step:1,wrong:{'6':'eqv-onlyone'},
       hint:'Unfolding halves the parts AND the shaded parts.',
@@ -212,10 +212,10 @@ NEXT.episode({
 
   recall:[
     {c:'shr-more',q:'Which is the bigger share of a loaf: 1/3 or 1/6?',
-      opts:['1/3',{t:'1/6, because 6 is bigger',m:'shr-bigger'},'They are the same'],a:0,
+      opts:['1/3, as it has fewer shares',{t:'1/6, because 6 is bigger',m:'shr-bigger'},'They are the same'],a:0,
       why:'Cut a loaf in 3 and each piece is bigger than if you cut it in 6. More shares means smaller shares.'},
     {c:'shr-equal',q:'A bar of chocolate has 6 equal squares and 1 is eaten. What fraction was eaten?',
-      opts:['1/6',{t:'1/5: 1 eaten, 5 left',m:'shr-outof'},{t:'5/6: the squares left',m:'shr-shadedleft'}],a:0,
+      opts:['1/6: 1 of 6 squares',{t:'1/5: 1 eaten, 5 left',m:'shr-outof'},{t:'5/6: the squares left',m:'shr-shadedleft'}],a:0,
       why:'The bottom number says how many equal parts in all: 6. The top says how many were eaten: 1. So 1/6.'},
     {c:'mul-common',q:'Two bells ring together at the start. Then one rings every 3 minutes, the other every 4 minutes. When do they next ring together?',
       opts:['After 12 minutes',{t:'After 7 minutes, 3 + 4',m:'mul-add'},{t:'After 3 minutes',m:'mul-smaller'}],a:0,

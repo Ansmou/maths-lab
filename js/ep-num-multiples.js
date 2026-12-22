@@ -199,7 +199,7 @@ NEXT.episode({
   turn:[
     {c:'mul-multiple',q:'Which number is a multiple of 4?',uses:['multiple'],opts:['10',{t:'2',m:'mul-factor'},'8','14'],a:2,why:'4 × 2 = 8, so 8 is in the 4 times table. 2 goes into 4, so 2 is a {{factor}} of 4, not a multiple. 10 and 14 are not in the 4 times table.'},
     {type:'teach',c:'mul-common',q:'Nibs says: "Lamps every 4 and every 6 seconds meet at 24, because 4 × 6 = 24. Just multiply! Squawk." What do you tell him?',
-      opts:[{t:'Yes. Multiply the two numbers to find the first meeting.',m:'mul-times'},{t:'No. Add them: 4 + 6 = 10, so they meet at 10',m:'mul-add'},'They also meet at 12, which is first'],a:2,
+      opts:[{t:'Yes. Multiply them to find the first meeting.',m:'mul-times'},{t:'No. Add them: 4 + 6 = 10, so they meet at 10',m:'mul-add'},'No. They meet sooner, at 12: 4 and 6 both fit into it'],a:2,
       why:'They do meet at 24, but also earlier, at 12. 4 and 6 both fit into 12, so multiplying gave a later meeting than the first one.'},
     {type:'num',c:'mul-common',q:'Two lamps flash every 3 seconds and every 5 seconds. When do they first flash together?',uses:['lowest-common-multiple'],a:15,unit:'seconds',min:0,max:30,step:1,wrong:{'8':'mul-add','3':'mul-smaller'},
       why:'Every 3: 3, 6, 9, 12, 15. Every 5: 5, 10, 15. The first number in both lists is 15.'},
@@ -211,9 +211,9 @@ NEXT.episode({
       why:'Crate sizes that pack 12 exactly: 1, 2, 3, 4, 6, 12. For 18: 1, 2, 3, 6, 9, 18. The biggest size in both lists is 6. This is called the highest common factor. 36 is a meeting time, not a crate size.'}
   ],
   recall:[
-    {c:'pri-prime',q:'Is the number 2 a prime number?',opts:['Yes, its factors are 1 and 2',{t:'No, a prime number cannot be even',m:'pri-twonot'},{t:'No, it has only one factor, the number 2',m:'pri-forgetone'}],a:0,
+    {c:'pri-prime',q:'Is the number 2 a prime number?',opts:['Yes, it has just two factors, 1 and 2',{t:'No, a prime number cannot be even',m:'pri-twonot'},{t:'No, it has only one factor, the number 2',m:'pri-forgetone'}],a:0,
       why:'A prime number has exactly two factors. 2 has two: 1 and 2. It is the only even prime number.'},
-    {c:'sqc-square',q:'Juno sticks stamps on a card in a square, with 4 stamps along each side. How many stamps are on the card?',opts:['16 stamps',{t:'8 stamps, because 4 × 2 = 8',m:'sqc-double'},{t:'12 stamps, the ones round the edge',m:'sqc-edge'}],a:0,
+    {c:'sqc-square',q:'Juno sticks stamps on a card in a square, with 4 stamps along each side. How many stamps are on the card?',opts:['16 stamps, 4 rows of 4',{t:'8 stamps, because 4 × 2 = 8',m:'sqc-double'},{t:'12 stamps, the ones round the edge',m:'sqc-edge'}],a:0,
       why:'There are 4 rows of 4 stamps: 4 × 4 = 16. 8 is 4 + 4, and 12 only counts the edge.'},
     {type:'fill',c:'sqc-cube',q:'3 × 3 × 3 = 27, so 27 is a ___ number.',bank:['cube','square','prime'],a:'cube',
       why:'3 × 3 × 3 uses the 3 three times, like a cube with sides of 3. A square number uses it only twice.'}

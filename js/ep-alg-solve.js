@@ -206,7 +206,7 @@ NEXT.episode({
   ],
   turn:[
     {type:'teach',c:'sol-undo',q:'Nibs says: "k + 8 = 15. Do the same thing: add 8! k is 23. Squawk." What do you tell him?',
-      opts:['k is 7: take 8 from both sides',{t:'k is 23: add 8 again, the same step',m:'sol-sameop'},{t:'k is 15: take 8 from the left only',m:'sol-oneside'}],a:0,
+      opts:['k is 7: take 8 away from both sides',{t:'k is 23: add 8 once more, same step',m:'sol-sameop'},{t:'k is 15: take 8 from the left only',m:'sol-oneside'}],a:0,
       why:'The step is + 8, so the undo is − 8, done on BOTH sides: 15 − 8 = 7. Check: 7 + 8 = 15.'},
     {c:'sol-undo',q:'5n = 30. What is n?',
       opts:['6',{t:'25',m:'sol-timessub'},{t:'150',m:'sol-timesmult'}],a:0,
@@ -214,7 +214,7 @@ NEXT.episode({
     {type:'num',c:'sol-undo',q:'g − 7 = 8. What is g?',a:15,min:0,max:30,step:1,wrong:{'1':'sol-subadd'},hint:'Undo the − 7: add 7.',
       why:'Add 7 to both sides: g = 8 + 7 = 15. Check: 15 − 7 = 8.'},
     {c:'sol-check',q:'Juno writes 18 = 3w. Can you solve it with the letter on the right?',
-      opts:['Yes: w = 6',{t:'No: the letter must be on the left',m:'sol-equationanswer'},{t:'Yes: w = 15',m:'sol-timessub'}],a:0,
+      opts:['Yes: either side is fine, w = 6',{t:'No: the letter must be on the left',m:'sol-equationanswer'},{t:'Yes: take 3 from 18, w = 15',m:'sol-timessub'}],a:0,
       why:'Both sides are the same amount, so either side can come first. 18 ÷ 3 = 6. Check: 3 × 6 = 18.'},
     {type:'num',c:'sol-undo',transfer:true,q:'A plant grew 4 cm this week. Now it is 19 cm tall: h + 4 = 19. How tall was it before?',a:15,unit:'cm',min:0,max:30,step:1,wrong:{'23':'sol-sameop'},hint:'Undo the growing.',
       why:'Take 4 from both sides: h = 19 − 4 = 15 cm. Check: 15 + 4 = 19.'},
@@ -225,10 +225,10 @@ NEXT.episode({
   ],
   recall:[
     {c:'fml-sub',q:'c = 4d. If d = 3, what is c?',
-      opts:['12',{t:'43: side by side',m:'fml-joindigit'},{t:'7: 4 + 3',m:'fml-add'}],a:0,
+      opts:['12: 4 × 3',{t:'43: side by side',m:'fml-joindigit'},{t:'7: 4 + 3',m:'fml-add'}],a:0,
       why:'4d means 4 × d. Put 3 in place of d: c = 4 × 3 = 12.'},
     {c:'fml-write',q:'Which formula says "legs are 4 times the dogs"?',
-      opts:['l = 4d',{t:'d = 4l: swapped round',m:'fml-swap'},{t:'l = 4 + d',m:'fml-add'}],a:0,
+      opts:['l = 4d: 4 for each dog',{t:'d = 4l: swapped round',m:'fml-swap'},{t:'l = 4 + d: add 4 on',m:'fml-add'}],a:0,
       why:'Legs are 4 times the dogs, so legs l = 4 × d, written l = 4d.'},
     {type:'num',c:'bal-solve',q:'A bag and 8 cherries balance 15 cherries. How many cherries are in the bag?',a:7,unit:'cherries',min:0,max:25,step:1,wrong:{'23':'bal-addall','15':'bal-bagall'},hint:'Take 8 off both sides.',
       why:'Take 8 off both sides: the bag is level with 15 − 8 = 7 cherries.'}

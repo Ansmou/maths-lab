@@ -234,7 +234,7 @@ NEXT.episode({
   ],
   turn:[
     {type:'teach',c:'avg-middle',uses:['mode'],q:'Nibs counts fish in buckets: 3, 5, 5 and 9. He says: "The mode is the biggest: 9! Squawk." What do you tell him?',
-      opts:['The mode is 5: it comes up most',{t:'Yes, 9 is the mode, the biggest one',m:'avg-modebig'},{t:'The mode is 2: 5 comes up 2 times',m:'avg-modecount'}],a:0,
+      opts:['No, the mode is 5: it comes up most',{t:'Yes, 9 is the mode: it is biggest',m:'avg-modebig'},{t:'The mode is 2: 5 comes up 2 times',m:'avg-modecount'}],a:0,
       why:'The mode is the score that comes up most often. 5 shows up twice and the others once. The answer is 5 itself, not the 2 times.'},
     {type:'num',c:'avg-middle',uses:['median'],q:'Five sandcastles in queue order: 7, 2, 9, 4 and 5 buckets tall. What is the median?',a:5,unit:'buckets',min:0,max:12,step:1,wrong:{'9':'avg-nosort'},hint:'Line them up first, shortest to tallest.',
       why:'Lined up: 2, 4, 5, 7, 9. The middle one is 5. The middle of the queue was 9, but that is only the order they stood in.'},
@@ -244,7 +244,7 @@ NEXT.episode({
       opts:['4 cubes',{t:'12 cubes',m:'avg-meantotal'},{t:'2 cubes',m:'avg-meanmid'}],a:0,
       why:'1 + 2 + 9 = 12 cubes. Shared between 3 towers: 12 ÷ 3 = 4. The 12 is the total and the 2 is the middle tower.'},
     {c:'avg-level',uses:['mean'],q:'Those towers of 1, 2 and 9 level out at 4. Did one tower have to start at 4?',
-      opts:['No: none was 4',{t:'Yes, one of them must be 4',m:'avg-meanmust'},{t:'Only if they are lined up first'}],a:0,
+      opts:['No: none of them started at 4',{t:'Yes, one of them must be 4',m:'avg-meanmust'},{t:'Only if they are lined up first'}],a:0,
       why:'The towers start at 1, 2 and 9. The level of 4 is made by sharing the cubes, so nobody has to start there.'},
     {type:'num',c:'avg-middle',transfer:true,q:'The warmest part of each day for 5 days: 14 °C, 18 °C, 15 °C, 18 °C and 20 °C. What is the range?',a:6,unit:'°C',min:0,max:40,step:1,wrong:{'20':'avg-rangebig','34':'avg-rangeadd'},hint:'Warmest take away coolest.',
       why:'The warmest is 20 °C and the coolest is 14 °C. 20 − 14 = 6 °C.'},
@@ -253,12 +253,12 @@ NEXT.episode({
   ],
   recall:[
     {c:'prb-outof',q:'A box has 10 shells and 4 of them are pink. You pick one without looking. What is the chance of pink?',
-      opts:['4 out of 10',{t:'10 out of 4, biggest number first',m:'prb-flip'},{t:'4 out of 6, the other shells only',m:'prb-outofother'}],a:0,
+      opts:['4 out of 10, pink out of all',{t:'10 out of 4, biggest number first',m:'prb-flip'},{t:'4 out of 6, the other shells only',m:'prb-outofother'}],a:0,
       why:'The chance is the pink shells out of ALL the shells: 4 out of 10. The top number counts pink and the bottom counts every shell.'},
     {type:'num',c:'prb-not',q:'A bag has 8 sweets and 3 are lemon. How many sweets are NOT lemon?',a:5,unit:'sweets',min:0,max:12,step:1,wrong:{'3':'prb-notsame','11':'prb-notadd'},hint:'Take the lemon sweets away from all 8.',
       why:'Not lemon means all the rest: 8 − 3 = 5 sweets.'},
     {c:'lik-words',q:'A spinner has 1 yellow part out of 10. Can it land on yellow?',
-      opts:['Yes, but unlikely',{t:'No, it is impossible',m:'lik-unlikelyimpossible'},{t:'Yes, it is certain'}],a:0,
+      opts:['Yes, but it is unlikely',{t:'No, it is impossible',m:'lik-unlikelyimpossible'},{t:'Yes, it is certain'}],a:0,
       why:'One part of ten is small, so yellow is unlikely. But it is not impossible, because the part is really there.'}
   ],
   gadget:{id:'levelling-towers',name:'Levelling Towers',line:'Tall ones give, short ones get. Nibs tried to eat a cube.'},

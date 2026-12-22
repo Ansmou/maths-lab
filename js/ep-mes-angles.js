@@ -231,7 +231,7 @@ NEXT.episode({
   ],
   turn:[
     {type:'teach',c:'ang-turn',uses:['angle'],q:'Nibs says: "My angle has longer lines, so it is bigger! Squawk." What do you tell him?',
-      opts:['The turn decides, not the line length',{t:'Yes, the longer the lines, the bigger the angle',m:'ang-longarms'},{t:'A slanted corner can never be a right angle',m:'ang-tilted'}],a:0,
+      opts:['No, an angle is the turn, not the line length',{t:'Yes, the longer the lines, the bigger the angle',m:'ang-longarms'},{t:'A slanted corner can never be a right angle',m:'ang-tilted'}],a:0,
       why:'An angle is an amount of turn. Long lines or short lines, the turn between them is the same.'},
     {type:'num',c:'ang-turn',q:'The beam starts at Sea and makes 3 quarter turns clockwise. How many degrees does it turn?',a:270,unit:'degrees',min:0,max:360,step:30,wrong:{'300':'ang-hundred'},
       hint:'Each quarter turn is 90°.',
@@ -248,7 +248,7 @@ NEXT.episode({
       hint:'A straight line is a half turn: 180°.',
       why:'A straight line is 180°, so the angles share it: 180 − 120 = 60°.'},
     {c:'ang-turn',transfer:true,q:'A clock’s minute hand moves from 12 to 3. What turn is that?',
-      opts:['A quarter turn',{t:'A half turn',m:'ang-halfquarter'},{t:'A turn of 100 degrees',m:'ang-hundred'}],a:0,
+      opts:['A quarter of a full turn',{t:'Half of a full turn',m:'ang-halfquarter'},{t:'A turn of 100 degrees',m:'ang-hundred'}],a:0,
       hint:'The whole clock face is a full turn. 12 to 3 is one slice out of four.',
       why:'The clock face has 12 numbers. 12 to 3 is one quarter of the way round: a quarter turn, 90°.'}
   ],
@@ -257,7 +257,7 @@ NEXT.episode({
       hint:'2 rows of 3 squares.',
       why:'2 rows of 3 squares: 3 × 2 = 6 square metres. 10 is the way round, and 5 adds the sides.'},
     {c:'are-rows',q:'Two rugs both measure 16 m round. Must they cover the same floor?',
-      opts:['No',{t:'Yes, the same distance round',m:'are-sameperim'},'Yes, but only if one of them is a square'],a:0,
+      opts:['No, one can cover more floor than the other',{t:'Yes, they go the same distance round',m:'are-sameperim'},'Yes, but only if one of them is a square'],a:0,
       why:'A 4 by 4 rug covers 16 square metres. A 7 by 1 rug covers only 7, yet both are 16 m round.'},
     {type:'num',c:'per-around',q:'A square sandpit has sides of 5 m. How much edging goes all the way round?',a:20,unit:'metres',min:0,max:30,step:1,wrong:{'10':'per-twosides','25':'per-area'},
       hint:'Walk all four sides.',

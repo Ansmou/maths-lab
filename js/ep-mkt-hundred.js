@@ -234,10 +234,10 @@ NEXT.episode({
       hint:'All the apples make 100%. Take away BOTH the red and the green.',
       why:'Red and green together are 25% + 10% = 35%. All apples are 100%, so yellow is 100% − 35% = 65%.'},
     {c:'pct-of',q:'What is 10% of 50 shells?',
-      opts:['5',{t:'10, because it says 10%',m:'pct-alwaysten'},'40, 50 take away 10'],a:0,
+      opts:['5, because 10% is a tenth',{t:'10, because it says 10%',m:'pct-alwaysten'},'40, 50 take away 10'],a:0,
       why:'10% is a tenth. 50 shells shared into 10 equal groups is 5 in each group.'},
     {c:'pct-hundred',q:'30 shells out of 50 are pink. What per cent is that?',
-      opts:['60%',{t:'30%, the number of pink shells',m:'pct-nothundred'},'50%, the size of the tray'],a:0,
+      opts:['60%, as 30 of 50 is 60 of 100',{t:'30%, the number of pink shells',m:'pct-nothundred'},'50%, the size of the tray'],a:0,
       why:'Per cent is out of 100. 50 × 2 = 100, so 30 × 2 = 60 out of 100. That is 60%.'},
     {type:'fill',c:'pct-hundred',uses:['per-cent'],q:'One shell on the hundred-square is ___ of the tray.',bank:['1%',{t:'10%',m:'pct-onesquare'},'100%'],a:'1%',
       why:'The tray has 100 spaces, so one shell is 1 out of 100: 1%. It takes a whole row of 10 shells to make 10%.'},
@@ -251,13 +251,13 @@ NEXT.episode({
 
   recall:[
     {c:'eqv-same',q:'Which fraction is the same as 1/2?',
-      opts:['4/8',{t:'2/3, add 1 to the top and bottom',m:'eqv-addsame'},{t:'1/4, only the bottom changes',m:'eqv-onlyone'}],a:0,
+      opts:['4/8, double the top and bottom twice',{t:'2/3, add 1 to the top and bottom',m:'eqv-addsame'},{t:'1/4, only the bottom changes',m:'eqv-onlyone'}],a:0,
       why:'Fold 1/2 twice: the parts double to 4, then to 8, and the shaded parts double too, so 1/2 = 4/8. Adding 1 to both numbers changes the amount.'},
     {c:'dec-tenths',q:'Which coin is a tenth of £1?',
-      opts:['10p',{t:'1p, the smallest coin',m:'dec-tenp1p'},'50p'],a:0,
+      opts:['10p, ten make £1',{t:'1p, the smallest coin',m:'dec-tenp1p'},'50p, it is a big coin'],a:0,
       why:'£1 is 100p, and a tenth of 100p is 10p. A 1p coin is a hundredth of a pound.'},
     {c:'cmp-half',q:'Is 3/8 of a pizza more than a half?',
-      opts:['No, it is less',{t:'Yes, because 8 is a big number',m:'cmp-bigbottom'},'Exactly a half'],a:0,
+      opts:['No, 3 is less than half of 8',{t:'Yes, because 8 is a big number',m:'cmp-bigbottom'},'Exactly a half, as 3 is near 4'],a:0,
       why:'Half of 8 is 4, and 3 is less than 4. So 3/8 is less than a half.'}
   ],
 

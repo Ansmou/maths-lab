@@ -125,16 +125,16 @@ NEXT.episode({
   turn:[
     {type:'teach',c:'unt-convert',uses:['measure-unit'],
       q:'Nibs says: “1 metre is 10 cm! Squawk.” What do we teach him?',
-      opts:['1 m is 100 cm',{t:'Yes, 1 m is 10 cm',m:'unt-m-cm'},{t:'Hand-spans are better anyway',m:'unt-bodyunit'}],a:0,
+      opts:['No, it takes 100 cm to make 1 m',{t:'Yes, there are 10 cm in 1 m',m:'unt-m-cm'},{t:'Hand-spans are better anyway',m:'unt-bodyunit'}],a:0,
       why:'There are 100 cm in 1 m. It is 10 mm in 1 cm that Nibs is thinking of. And hand-spans change from person to person, but a centimetre stays the same.'},
     {type:'num',c:'unt-convert',q:'How many mm in 3 cm?',a:30,unit:'mm',min:0,max:300,step:10,wrong:{'300':'unt-cm-mm'},
       hint:'Count the tiny marks: 10 in every centimetre.',
       why:'Each cm has 10 mm, so 3 cm is 3 × 10 = 30 mm. Not 300: that would be 100 mm in each cm.'},
     {c:'unt-choose',q:'A spade is about 50 ___ long.',
-      opts:['cm',{t:'m (metres)',m:'unt-bigunit'},{t:'mm (millimetres)',m:'unt-smallunit'}],a:0,
+      opts:['cm (centimetres)',{t:'m (metres)',m:'unt-bigunit'},{t:'mm (millimetres)',m:'unt-smallunit'}],a:0,
       why:'50 cm is about half a metre, a good size for a spade. 50 m would be as long as a street, and 50 mm is only about as long as your thumb.'},
     {c:'unt-convert',q:'Which is longer: 40 cm or 1 m?',
-      opts:['1 m',{t:'40 cm, because 40 is more than 1',m:'unt-bignumber'},'They are the same'],a:0,
+      opts:['1 m, as it is 100 cm',{t:'40 cm, because 40 is more than 1',m:'unt-bignumber'},'They are the same length'],a:0,
       why:'1 m is 100 cm, and 100 is more than 40. The unit matters as well as the number.'},
     {type:'fill',c:'unt-convert',q:'1 km = ___ m',bank:['1000',{t:'100',m:'unt-km-m'},'10000'],a:'1000',
       why:'Kilo means a thousand, so 1 km is 1000 m.'},
@@ -142,7 +142,7 @@ NEXT.episode({
       hint:'One km is 1000 m.',
       why:'1 km is 1000 m, so 2 km is 1000 + 1000 = 2000 m.'},
     {c:'unt-choose',transfer:true,q:'In a kitchen, which unit tells how much a jug of water holds?',
-      opts:['litres',{t:'metres, like a length',m:'unt-whatmeasure'},{t:'kilometres, for far things',m:'unt-whatmeasure'}],a:0,
+      opts:['litres, for how much fits in',{t:'metres, like a length',m:'unt-whatmeasure'},{t:'kilometres, for far things',m:'unt-whatmeasure'}],a:0,
       why:'How much a jug holds is its capacity, and we measure capacity in millilitres and litres. Metres and kilometres measure length.'}
   ],
 
@@ -153,7 +153,7 @@ NEXT.episode({
     {type:'num',c:'sqc-square',q:'A square patio has 6 tiles along each side. How many tiles cover it?',a:36,unit:'tiles',min:0,max:40,step:1,wrong:{'12':'sqc-double','20':'sqc-edge'},
       why:'6 rows of 6 tiles: 6 × 6 = 36. Doubling 6 gives 12, and counting only the edge gives 20.'},
     {c:'neg-below',q:'Which is colder, -4 °C or -1 °C?',
-      opts:['-4 °C',{t:'-1 °C, since 1 is less than 4',m:'neg-bigger'},'They are the same'],a:0,
+      opts:['-4 °C, further below 0',{t:'-1 °C, since 1 is less than 4',m:'neg-bigger'},'They are the same'],a:0,
       why:'-4 is further below zero than -1, so it is colder.'},
     {type:'num',c:'ops-order',q:'Work out 3 + 4 × 2.',a:11,min:0,max:20,step:1,wrong:{'14':'ops-ltr'},
       why:'× goes first: 4 × 2 = 8. Then 3 + 8 = 11.'}

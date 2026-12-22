@@ -269,13 +269,13 @@ NEXT.episode({
   turn:[
     {type:'teach',c:'net-count',uses:['face'],
       q:'Nibs says: “I can see 3 faces on the cube, plus the bottom. A cube has 4 faces! Squawk.” What do we tell him?',
-      opts:['6: the back and one more side hide too',{t:'He is right: 3 you see, plus the bottom makes 4',m:'net-countvisible'},{t:'5: the top is a lid, not a face, so it is not counted',m:'net-lid'}],a:0,
+      opts:['6: the back and one more side are hiding out of view',{t:'He is right: 3 you see, plus the bottom makes 4',m:'net-countvisible'},{t:'5: the top is a lid, not a face, so it is not counted',m:'net-lid'}],a:0,
       why:'A cube has 6 faces: top, bottom, front, back, left and right. You can see 3 at a time. Add the bottom and there are still 2 more hiding: the back and one side.'},
     {type:'num',c:'net-count',q:'Two cubes are glued face to face into one longer box. How many faces does the new box have?',a:6,unit:'faces',min:0,max:15,step:1,wrong:{'12':'net-cuboidmore'},
       hint:'Count the flat sides of the new shape: top, bottom, front, back and two ends.',
       why:'The new box is a cuboid. The 4 long sides each become one longer rectangle, and there are 2 ends. That is 6 faces, the same as a cube.'},
     {c:'net-fold',uses:['net'],q:'Which flat shape folds into a closed cube?',
-      opts:['A cross of 6 squares',{t:'Six squares in one row',m:'net-anysix'},{t:'Two rows of three squares',m:'net-anysix'}],a:0,
+      opts:['Six squares joined in a cross shape',{t:'Six squares joined in one row',m:'net-anysix'},{t:'Six squares in two rows of three',m:'net-anysix'}],a:0,
       why:'A cross folds up with no square landing on another. Six in a row roll round and overlap. Two rows of three leave a gap.'},
     {type:'order',c:'net-count',q:'Put the counts for a cube in order, fewest first.',items:['faces: 6','vertices: 8','edges: 12'],
       why:'A cube has 6 faces, 8 vertices and 12 edges. Faces are flat sides, vertices are corners and edges are where faces meet.'},
@@ -291,10 +291,10 @@ NEXT.episode({
 
   recall:[
     {c:'sym-line',q:'How many lines of symmetry does the capital letter H have?',
-      opts:['2: up-down and across',{t:'4: it also folds corner to corner',m:'sym-diagonal'},'1 line'],a:0,
+      opts:['2: up-down and across',{t:'4: it also folds corner to corner',m:'sym-diagonal'},'1: just the up-down fold'],a:0,
       why:'Fold H down the middle and across the middle: both halves match. The corner folds do not match, so H has 2 lines.'},
     {c:'sym-turn',q:'A rectangle spins one full turn. How many times does it look the same?',
-      opts:['Two times',{t:'Zero times, only a circle matches',m:'sym-orderzero'},'Four times, once for each corner'],a:0,
+      opts:['Two times: at the half turn and full turn',{t:'Zero times, only a circle matches',m:'sym-orderzero'},'Four times, once for each corner'],a:0,
       why:'A rectangle looks the same at the half turn and again at the full turn. That is 2 times. It always matches at the end, so never zero.'},
     {c:'ang-types',q:'Railway lines never meet and stay the same distance apart. They are...',
       opts:['parallel',{t:'perpendicular',m:'ang-parperp'},'acute'],a:0,
