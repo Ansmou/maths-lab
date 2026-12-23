@@ -188,21 +188,21 @@ NEXT.episode({
       ask:{type:'num',q:'How many minutes was the stop?',a:20,unit:'minutes',min:0,max:40,step:5,wrong:{'30':'trv-stoptime'},hint:'Count on from 10:10 to 10:30.',why:'10:10 to 10:30 is 20 minutes.'}},
     {q:'Same cyclist. Which part was faster: 10:00 to 10:10, or 10:30 to 10:40?',
       steps:['10:00 to 10:10: 2 km.','10:30 to 10:40: 5 − 2 = 3 km.','3 km in 10 minutes is faster.'],
-      ask:{c:'trv-steep',q:'Which part was faster?',opts:['10:30 to 10:40: 3 km',{t:'10:00 to 10:10',m:'trv-steepslow'},'Both the same: 10 minutes each'],a:0,hint:'Same 10 minutes, so compare the km.',why:'3 km is more than 2 km in the same 10 minutes.'}}
+      ask:{c:'trv-steep',q:'Which part was faster?',opts:['10:30 to 10:40: 3 km',{t:'10:00 to 10:10: 2 km',m:'trv-steepslow'},'Both the same: 10 minutes each'],a:0,hint:'Same 10 minutes, so compare the km.',why:'3 km is more than 2 km in the same 10 minutes.'}}
   ],
   turn:[
     {type:'teach',c:'trv-read',uses:['distance-time-graph'],q:'Nibs says: "The line goes flat, so Nimbus was flying over flat ground! Squawk." What do you tell him?',
-      opts:['Flat means it stopped: same distance',{t:'Yes: a flat line means flat ground below it',m:'trv-hill'},{t:'Flat means it kept flying along steadily',m:'trv-flatmoving'}],a:0,
+      opts:['No: flat means it stopped, so no further away',{t:'Yes: a flat line means flat ground below it',m:'trv-hill'},{t:'Flat means it kept flying along steadily',m:'trv-flatmoving'}],a:0,
       hint:'Look at what the up line measures: the distance from the hut.',
       why:'Flat means the distance from the hut stays the same while time goes on, so Nimbus stopped. The graph is not a picture of the ground.'},
     {type:'num',c:'trv-read',q:'Gale’s old log: the line is flat from 14:45 to 15:05. How many minutes was that balloon stopped?',a:20,unit:'minutes',min:0,max:60,step:5,wrong:{'60':'tim-hundred','5':'trv-stoptime'},hint:'Count on to 15:00, then on.',
       why:'14:45 to 15:00 is 15 minutes, and 15:00 to 15:05 is 5 more. 15 + 5 = 20 minutes.'},
     {c:'trv-steep',uses:['speed'],q:'Two parts of a journey graph each take 10 minutes. One is steeper. Which is faster?',
-      opts:['The steeper one',{t:'The gentler, flatter one',m:'trv-steepslow'},{t:'The one with the longer line',m:'trv-longest'}],a:0,
+      opts:['The steeper one: it goes further',{t:'The flatter one: it goes gently',m:'trv-steepslow'},{t:'The one with the longer line',m:'trv-longest'}],a:0,
       hint:'In the same time, which part goes further?',
       why:'In the same 10 minutes, the steeper part covers more distance, so it is faster. The length of the line on the page does not matter.'},
     {c:'trv-read',q:'On Gale’s journey graph, what does going UP mean?',
-      opts:['Further away',{t:'Higher up in the sky',m:'trv-height'},{t:'Climbing up a hill',m:'trv-hill'}],a:0,
+      opts:['Further from the hut',{t:'Higher up in the sky',m:'trv-height'},{t:'Climbing up a hill',m:'trv-hill'}],a:0,
       hint:'Read the label on the up line: metres from the hut.',
       why:'The up line shows the distance from the hut. Up means further away, not higher in the sky and not uphill.'},
     {type:'fill',c:'trv-read',q:'On a distance-time graph, a flat part means the traveller has ___.',bank:['stopped',{t:'kept going',m:'trv-flatmoving'},{t:'sped up',m:'trv-steepslow'}],a:'stopped',
@@ -213,11 +213,23 @@ NEXT.episode({
     {type:'num',c:'trv-steep',hard:true,uses:['speed'],q:'In the gust, Nimbus went 600 m in 10 minutes. How many metres each minute?',a:60,unit:'m',min:0,max:100,step:10,hint:'Share 600 m between 10 minutes.',
       why:'600 ÷ 10 = 60 m each minute. That is its speed in the gust.'}
   ],
+  more:[
+    {type:'num',c:'trv-read',q:'A walker’s distance-time graph climbs until 09:20, is flat until 09:55, then climbs again. How many minutes was the stop?',a:35,unit:'minutes',min:0,max:90,step:5,
+      why:'The stop is the flat part, from 09:20 to 09:55. That is 35 minutes.'},
+    {c:'trv-read',q:'Aisha cycles away from home along a flat road. What does the line on the distance-time graph do?',
+      opts:['It goes up: home gets further away',{t:'It stays flat, like the flat road',m:'trv-hill'},{t:'It stays level: Aisha is not climbing',m:'trv-height'}],a:0,
+      why:'Up on this graph means further from the start. It does not show hills or height.'},
+    {type:'num',c:'trv-steep',q:'A cyclist goes 900 m in 3 minutes at a steady speed. How many metres each minute?',a:300,unit:'m',min:0,max:1000,step:10,
+      why:'Share the 900 m between the 3 minutes: 900 ÷ 3 = 300 m each minute.'},
+    {c:'trv-steep',q:'In the same 5 minutes, Aisha’s line climbs 400 m and Bilal’s climbs 250 m. Who is faster?',
+      opts:[{t:'Bilal, whose line is gentler',m:'trv-steepslow'},'Aisha, whose line is steeper','Neither: both took 5 minutes'],a:1,
+      why:'More metres in the same time is faster. Aisha’s line is steeper.'}
+  ],
   recall:[
     {type:'num',c:'cnv-line',q:'On the Swap Board, 1 sea-crown is 4 shells. How many shells for 5 sea-crowns?',a:20,unit:'shells',min:0,max:40,step:1,wrong:{'5':'cnv-same','9':'cnv-addfour'},hint:'4 shells for each sea-crown.',
       why:'Each sea-crown is 4 shells, so 5 sea-crowns are 5 × 4 = 20 shells.'},
     {c:'hgt-plot',q:'A table row says: 50 minutes, 60 m. Where does the dot go?',
-      opts:['Across to 50, up to 60',{t:'Across to 60, then up to 50',m:'hgt-swap'},'Up to 60 and then stop'],a:0,hint:'Time goes across, height goes up.',
+      opts:['Across to 50, up to 60',{t:'Across to 60, then up to 50',m:'hgt-swap'},'Up to 60, and then stop there'],a:0,hint:'Time goes across, height goes up.',
       why:'Time is the first number, so go across to 50 minutes, then up to 60 m.'},
     {type:'num',c:'tim-durations',q:'From 14:45 to 15:10 is how many minutes?',a:25,unit:'minutes',min:0,max:70,step:5,wrong:{'65':'tim-hundred'},hint:'Count on to 15:00, then on.',
       why:'14:45 to 15:00 is 15 minutes, and 15:00 to 15:10 is 10 more. 15 + 10 = 25 minutes.'}

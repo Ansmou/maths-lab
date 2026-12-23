@@ -191,10 +191,10 @@ NEXT.episode({
   turn:[
     {type:'teach',c:'eqv-same',uses:['equivalent-fractions'],
       q:'Nibs says: “4/8 has bigger numbers, so it is more than 1/2. Squawk.” What do we tell him?',
-      opts:['Same paper shaded: 4/8 = 1/2',{t:'He is right: bigger numbers, more melon',m:'eqv-bignumbers'},{t:'4/8 is less: the pieces are tiny',m:'eqv-fewer'}],a:0,
+      opts:['The same paper is shaded: 4/8 = 1/2',{t:'He is right: bigger numbers, more melon',m:'eqv-bignumbers'},{t:'4/8 is less: the pieces are tiny',m:'eqv-fewer'}],a:0,
       why:'4/8 is 1/2 folded twice. There are more pieces, but each is smaller, so the shaded paper is the same size.'},
     {c:'eqv-double',q:'Which fraction is equivalent to 1/2?',
-      opts:['4/8',{t:'2/3: add 1 to the top and bottom',m:'eqv-addsame'},{t:'1/4: only the bottom changes',m:'eqv-onlyone'}],a:0,
+      opts:['4/8: the top and bottom are both × 4',{t:'2/3: add 1 to the top and bottom',m:'eqv-addsame'},{t:'1/4: only the bottom changes',m:'eqv-onlyone'}],a:0,
       why:'Folding twice makes 1/2 into 2/4 and then 4/8. Adding 1 to the top and bottom gives 2/3, which is a different amount.'},
     {type:'num',c:'eqv-double',q:'Juno has 6/8 of a strip shaded. She unfolds once. How many quarters are shaded?',a:3,min:0,max:8,step:1,wrong:{'6':'eqv-onlyone'},
       hint:'Unfolding halves the parts AND the shaded parts.',
@@ -210,12 +210,25 @@ NEXT.episode({
       why:'1/2 = 2/4, so you pour milk up to the second quarter mark: 2 quarter cups.'}
   ],
 
+  more:[
+    {c:'eqv-same',q:'Aisha eats 3/6 of a bar. Bilal eats 1/2 of a bar the same size. Who eats more?',
+      opts:['They both eat the same amount',{t:'Aisha, as 3 and 6 are bigger',m:'eqv-bignumbers'},{t:'Bilal, as 3/6 is in small bits',m:'eqv-fewer'}],a:0,
+      why:'3 of 6 equal pieces is half the bar. 3/6 and 1/2 are the same amount.'},
+    {type:'num',c:'eqv-same',q:'A cake is cut into 12 equal slices. How many slices are the same amount as 1/2 of the cake?',a:6,unit:'slices',min:0,max:20,step:1,
+      why:'Half of 12 slices is 6 slices, so 6/12 is the same amount as 1/2.'},
+    {type:'num',c:'eqv-double',q:'5/6 of a strip is shaded. Every part is cut in two. How many twelfths are shaded now?',a:10,unit:'twelfths',min:0,max:24,step:1,wrong:{'5':'eqv-onlyone'},
+      why:'Every shaded part is cut too, so 5 becomes 10 and 6 becomes 12: 5/6 = 10/12.'},
+    {c:'eqv-double',q:'3/5 of a strip is shaded. Every part is cut in two. What fraction is shaded now?',
+      opts:[{t:'3/10, as only the bottom changes',m:'eqv-onlyone'},'6/10, as both numbers double',{t:'4/6, as both numbers go up by 1',m:'eqv-addsame'}],a:1,
+      why:'Cutting doubles the shaded parts and all the parts: 3/5 = 6/10.'}
+  ],
+
   recall:[
     {c:'shr-more',q:'Which is the bigger share of a loaf: 1/3 or 1/6?',
-      opts:['1/3',{t:'1/6, because 6 is bigger',m:'shr-bigger'},'They are the same'],a:0,
+      opts:['1/3, as it has fewer shares',{t:'1/6, because 6 is bigger',m:'shr-bigger'},'They are the same'],a:0,
       why:'Cut a loaf in 3 and each piece is bigger than if you cut it in 6. More shares means smaller shares.'},
     {c:'shr-equal',q:'A bar of chocolate has 6 equal squares and 1 is eaten. What fraction was eaten?',
-      opts:['1/6',{t:'1/5: 1 eaten, 5 left',m:'shr-outof'},{t:'5/6: the squares left',m:'shr-shadedleft'}],a:0,
+      opts:['1/6: 1 of 6 squares',{t:'1/5: 1 eaten, 5 left',m:'shr-outof'},{t:'5/6: the squares left',m:'shr-shadedleft'}],a:0,
       why:'The bottom number says how many equal parts in all: 6. The top says how many were eaten: 1. So 1/6.'},
     {c:'mul-common',q:'Two bells ring together at the start. Then one rings every 3 minutes, the other every 4 minutes. When do they next ring together?',
       opts:['After 12 minutes',{t:'After 7 minutes, 3 + 4',m:'mul-add'},{t:'After 3 minutes',m:'mul-smaller'}],a:0,

@@ -31,7 +31,7 @@ NEXT.misc({id:'sqc-double',c:'sqc-square',
   parent:'Your child may read "squared" as "doubled", so 3 squared becomes 6.',
   talk:'Ask: if you build a square with sides of 3 tiles, how many rows is that, and how many tiles are in each row?'});
 NEXT.misc({id:'sqc-triple',c:'sqc-cube',
-  kid:'Lots of people think 2 cubed means 2 × 3. It means 2 × 2 × 2: two layers of 4 blocks, which makes 8.',
+  kid:'It is easy to read 2 cubed as 2 × 3. It means 2 × 2 × 2: two layers of 4 blocks, which makes 8.',
   parent:'Your child may read "cubed" as "times three" instead of multiplying three 2s together.',
   talk:'Ask: how many blocks are in the bottom layer of a cube that is 2 blocks long on every edge? How many layers are there?'});
 NEXT.misc({id:'sqc-roothalf',c:'sqc-square',
@@ -293,6 +293,18 @@ NEXT.episode({
       why:'Try 3 along each edge: 3 × 3 × 3 = 27, so it fits. Dividing 27 by 3 gives 9, but a cube with edges of 9 would need far more than 27 blocks.'}
   ],
 
+  more:[
+    {type:'num',c:'sqc-square',q:'100 tiles make a square. How many tiles long is each side?',a:10,unit:'tiles',min:0,max:60,step:1,wrong:{'50':'sqc-roothalf'},
+      why:'10 × 10 = 100, so each side is 10 tiles. The square root of 100 is 10.'},
+    {c:'sqc-square',q:'Which of these numbers is a square number?',
+      opts:[{t:'14, because it is even',m:'sqc-evensquare'},{t:'12, as 6 doubled is 12',m:'sqc-double'},'25, as 5 rows of 5'],a:2,
+      why:'25 tiles make a square with 5 rows of 5. Neither 14 nor 12 tiles can make a square.'},
+    {type:'num',c:'sqc-cube',q:'Juno builds a cube with 5 blocks along every edge. How many blocks does Juno use?',a:125,unit:'blocks',min:0,max:500,step:1,wrong:{'15':'sqc-triple'},
+      why:'One layer is 5 × 5 = 25 blocks. There are 5 layers, so 25 × 5 = 125.'},
+    {c:'sqc-cube',q:'Which of these means 10 cubed?',
+      opts:[{t:'10 × 3, three lots of 10',m:'sqc-triple'},{t:'10 × 10, as in a square'},'10 × 10 × 10, three 10s'],a:2,
+      why:'Cubed means side × side × side. So 10 cubed is 10 × 10 × 10.'}
+  ],
   recall:[
     {type:'fill',c:'plv-groups',q:'A baker packs 10 buns in a bag and 10 bags in a box. One box holds ___ buns.',bank:['100',{t:'20',m:'plv-crate'},'10','1000'],a:'100',
       why:'10 bags of 10 buns make 10 × 10 = 100 buns. A box of 10 bags does not hold 20.'},

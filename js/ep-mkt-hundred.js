@@ -227,17 +227,17 @@ NEXT.episode({
 
   turn:[
     {type:'teach',c:'pct-hundred',uses:['per-cent'],
-      q:'Nibs says: “25% is a half! Squawk.” What do we teach him?',
-      opts:['25 out of 100 is a quarter',{t:'He is right: 25% is half',m:'pct-25half'},{t:'It is always 25 shells, any tray',m:'pct-number'}],a:0,
-      why:'Four groups of 25 make 100, so 25 out of 100 is a quarter. A half would be 50 out of 100. And 25% of a tray of 40 is 10 shells, not 25.'},
+      q:'Nibs says: “25% is a quarter, not a half! Squawk.” Pip thinks 25% is half. Who is right?',
+      opts:['Nibs: 25 out of 100 is a quarter',{t:'Pip: 25% of something is half of it',m:'pct-25half'},{t:'Neither: 25% is always 25 shells',m:'pct-number'}],a:0,
+      why:'Nibs is right. Four groups of 25 make 100, so 25 out of 100 is a quarter. A half would be 50 out of 100. And 25% of a tray of 40 is 10 shells, not 25.'},
     {type:'num',c:'pct-hundred',q:'In a box of 100 apples, 25% are red and 10% are green. The rest are yellow. What per cent are yellow?',unit:'%',a:65,min:0,max:100,step:5,wrong:{'75':'pct-rest'},
       hint:'All the apples make 100%. Take away BOTH the red and the green.',
       why:'Red and green together are 25% + 10% = 35%. All apples are 100%, so yellow is 100% − 35% = 65%.'},
     {c:'pct-of',q:'What is 10% of 50 shells?',
-      opts:['5',{t:'10, because it says 10%',m:'pct-alwaysten'},'40, 50 take away 10'],a:0,
+      opts:['5, because 10% is a tenth',{t:'10, because it says 10%',m:'pct-alwaysten'},'40, 50 take away 10'],a:0,
       why:'10% is a tenth. 50 shells shared into 10 equal groups is 5 in each group.'},
     {c:'pct-hundred',q:'30 shells out of 50 are pink. What per cent is that?',
-      opts:['60%',{t:'30%, the number of pink shells',m:'pct-nothundred'},'50%, the size of the tray'],a:0,
+      opts:['60%, as 30 of 50 is 60 of 100',{t:'30%, the number of pink shells',m:'pct-nothundred'},'50%, the size of the tray'],a:0,
       why:'Per cent is out of 100. 50 × 2 = 100, so 30 × 2 = 60 out of 100. That is 60%.'},
     {type:'fill',c:'pct-hundred',uses:['per-cent'],q:'One shell on the hundred-square is ___ of the tray.',bank:['1%',{t:'10%',m:'pct-onesquare'},'100%'],a:'1%',
       why:'The tray has 100 spaces, so one shell is 1 out of 100: 1%. It takes a whole row of 10 shells to make 10%.'},
@@ -249,15 +249,27 @@ NEXT.episode({
       why:'10% is a tenth. £20 shared into 10 equal parts is £2 each, so the game is £2 cheaper. The 10 in 10% is not £10.'}
   ],
 
+  more:[
+    {type:'num',c:'pct-hundred',q:'On a hundred-square, Juno colours 3 whole rows of 10 and then 7 more squares. What per cent is coloured?',a:37,unit:'%',min:0,max:100,step:1,
+      why:'3 rows of 10 are 30 squares. 30 and 7 make 37 squares out of 100, which is 37%.'},
+    {c:'pct-hundred',q:'Out of 20 pencils, 7 are red. What per cent of the pencils are red?',
+      opts:[{t:'7%, the number of red pencils',m:'pct-nothundred'},'35%, as 7 of 20 is 35 of 100',{t:'65%, the share that is not red'}],a:1,
+      why:'Per cent is out of 100. 20 × 5 = 100, so 7 × 5 = 35 out of 100. That is 35%.'},
+    {type:'num',c:'pct-of',q:'What is 25% of 60 shells?',a:15,unit:'shells',min:0,max:60,step:1,wrong:{'25':'pct-number'},
+      why:'25% is a quarter. 60 shells shared into 4 equal groups is 15 in each group.'},
+    {c:'pct-of',q:'Is 10% of 90 the same amount as 10% of 70?',
+      opts:[{t:'Yes: 10% is always 10',m:'pct-alwaysten'},{t:'No: it is 80 against 60'},'No: it is 9 against 7'],a:2,
+      why:'10% is a tenth of the amount. A tenth of 90 is 9, but a tenth of 70 is 7.'}
+  ],
   recall:[
     {c:'eqv-same',q:'Which fraction is the same as 1/2?',
-      opts:['4/8',{t:'2/3, add 1 to the top and bottom',m:'eqv-addsame'},{t:'1/4, only the bottom changes',m:'eqv-onlyone'}],a:0,
+      opts:['4/8, double the top and bottom twice',{t:'2/3, add 1 to the top and bottom',m:'eqv-addsame'},{t:'1/4, only the bottom changes',m:'eqv-onlyone'}],a:0,
       why:'Fold 1/2 twice: the parts double to 4, then to 8, and the shaded parts double too, so 1/2 = 4/8. Adding 1 to both numbers changes the amount.'},
     {c:'dec-tenths',q:'Which coin is a tenth of £1?',
-      opts:['10p',{t:'1p, the smallest coin',m:'dec-tenp1p'},'50p'],a:0,
+      opts:['10p, ten make £1',{t:'1p, the smallest coin',m:'dec-tenp1p'},'50p, it is a big coin'],a:0,
       why:'£1 is 100p, and a tenth of 100p is 10p. A 1p coin is a hundredth of a pound.'},
     {c:'cmp-half',q:'Is 3/8 of a pizza more than a half?',
-      opts:['No, it is less',{t:'Yes, because 8 is a big number',m:'cmp-bigbottom'},'Exactly a half'],a:0,
+      opts:['No, 3 is less than half of 8',{t:'Yes, because 8 is a big number',m:'cmp-bigbottom'},'Exactly a half, as 3 is near 4'],a:0,
       why:'Half of 8 is 4, and 3 is less than 4. So 3/8 is less than a half.'}
   ],
 

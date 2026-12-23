@@ -316,8 +316,8 @@ NEXT.episode({
         why:'The left tip went from 1 to 6: 5 squares right. The gap is only space.'}}
   ],
   turn:[
-    {type:'teach',c:'mov-slide',uses:['translation'],q:'There is a gap of 2 squares between the two Comets. Nibs says: "So it slid 2 squares! Squawk." What do you tell him?',
-      opts:['Follow T: 1 to 7 is 6 squares',{t:'Yes: the gap between them is the slide',m:'mov-gap'},{t:'It slid 6 up and 2 right',m:'mov-acrossup'}],a:0,
+    {type:'teach',c:'mov-slide',uses:['translation'],q:'Nibs read on a kite tag: "The gap tells you the slide." There is a gap of 2 squares between the two Comets. Is the tag right?',
+      opts:['No: follow T, 1 to 7 is 6 squares',{t:'Yes: the gap of 2 is the slide',m:'mov-gap'},{t:'No: it slid 6 up and 2 right',m:'mov-acrossup'}],a:0,
       why:'Follow one corner. T went from across 1 to across 7: 6 squares right, then 2 up. The gap is only empty space, and across comes first.'},
     {type:'num',c:'mov-slide',uses:['translation'],q:'A flag covers across 1 to 3. After a slide, it covers across 6 to 8. How many squares right did it slide?',a:5,unit:'squares',min:0,max:10,step:1,wrong:{'3':'mov-gap'},hint:'Follow the left edge: from 1 to 6.',
       why:'The left edge went from 1 to 6: 5 squares right. The gap, from 3 to 6, is only 3 squares of space.'},
@@ -336,6 +336,18 @@ NEXT.episode({
     {c:'mov-slide',hard:true,uses:['translation'],q:'A slide can be written as a column vector: a pair of numbers with across on top and up underneath. One has −3 on top and 1 underneath. Which slide is it?',
       opts:['3 left, 1 up',{t:'1 left and 3 up',m:'mov-acrossup'},'3 right and 1 up'],a:0,
       why:'Top: −3, so 3 squares left. Bottom: 1, so 1 square up.'}
+  ],
+  more:[
+    {type:'num',c:'mov-slide',q:'A shape slides. One corner goes from across 3, up 8 to across 12, up 5. How many squares right did the shape slide?',a:9,unit:'squares',min:0,max:20,step:1,wrong:{'3':'mov-acrossup'},hint:'Look only at the across numbers.',
+      why:'Across went from 3 to 12: 9 squares right. The up numbers tell you it also went 3 down.'},
+    {c:'mov-slide',q:'One corner of a tile slides from across 2, up 1 to across 5, up 6. Which slide is it?',
+      opts:[{t:'5 right and 3 up',m:'mov-acrossup'},'3 right and 5 up',{t:'5 right and 6 up'}],a:1,
+      why:'Across 2 to 5 is 3 right. Up 1 to 6 is 5 up. Say across first.'},
+    {c:'mov-turn',q:'An arrow points to the right. Give it a quarter turn anticlockwise. Where does it point now?',
+      opts:[{t:'Straight down',m:'mov-clock'},{t:'To the left'},'Straight up'],a:2,
+      why:'Anticlockwise goes the other way from clock hands: from pointing at 3 up to pointing at 12.'},
+    {type:'num',c:'mov-turn',q:'A shape makes a half turn and then a quarter turn, both clockwise about the same pin. How many degrees has it turned in all?',a:270,unit:'degrees',min:0,max:720,step:30,hint:'A half turn is 180°. A quarter turn is 90°.',
+      why:'180 + 90 = 270 degrees.'}
   ],
   recall:[
     {type:'num',c:'ref-line',q:'An upright mirror line. A corner is 3 squares to its left. How many squares right of the line is its reflection?',a:3,unit:'squares',min:0,max:8,step:1,wrong:{'1':'ref-distance','6':'ref-double'},hint:'Same distance, other side.',

@@ -269,13 +269,13 @@ NEXT.episode({
   turn:[
     {type:'teach',c:'net-count',uses:['face'],
       q:'Nibs says: “I can see 3 faces on the cube, plus the bottom. A cube has 4 faces! Squawk.” What do we tell him?',
-      opts:['6: the back and one more side hide too',{t:'He is right: 3 you see, plus the bottom makes 4',m:'net-countvisible'},{t:'5: the top is a lid, not a face, so it is not counted',m:'net-lid'}],a:0,
+      opts:['6: the back and one more side are hiding out of view',{t:'He is right: 3 you see, plus the bottom makes 4',m:'net-countvisible'},{t:'5: the top is a lid, not a face, so it is not counted',m:'net-lid'}],a:0,
       why:'A cube has 6 faces: top, bottom, front, back, left and right. You can see 3 at a time. Add the bottom and there are still 2 more hiding: the back and one side.'},
     {type:'num',c:'net-count',q:'Two cubes are glued face to face into one longer box. How many faces does the new box have?',a:6,unit:'faces',min:0,max:15,step:1,wrong:{'12':'net-cuboidmore'},
       hint:'Count the flat sides of the new shape: top, bottom, front, back and two ends.',
       why:'The new box is a cuboid. The 4 long sides each become one longer rectangle, and there are 2 ends. That is 6 faces, the same as a cube.'},
     {c:'net-fold',uses:['net'],q:'Which flat shape folds into a closed cube?',
-      opts:['A cross of 6 squares',{t:'Six squares in one row',m:'net-anysix'},{t:'Two rows of three squares',m:'net-anysix'}],a:0,
+      opts:['Six squares joined in a cross shape',{t:'Six squares joined in one row',m:'net-anysix'},{t:'Six squares in two rows of three',m:'net-anysix'}],a:0,
       why:'A cross folds up with no square landing on another. Six in a row roll round and overlap. Two rows of three leave a gap.'},
     {type:'order',c:'net-count',q:'Put the counts for a cube in order, fewest first.',items:['faces: 6','vertices: 8','edges: 12'],
       why:'A cube has 6 faces, 8 vertices and 12 edges. Faces are flat sides, vertices are corners and edges are where faces meet.'},
@@ -289,12 +289,25 @@ NEXT.episode({
       why:'Corners are vertices: 3 at the front and 3 at the back make 6 clay balls. The 9 is the number of straws, the edges.'}
   ],
 
+  more:[
+    {type:'num',c:'net-fold',q:'Aisha wants a net that folds into a cube-shaped box with no lid. How many squares does her net need?',a:5,unit:'squares',min:0,max:15,step:1,
+      why:'A closed cube needs 6 squares. With no lid, one face is left out, so the net has 5.'},
+    {c:'net-fold',q:'Four squares in a row fold round into a tube that is open at both ends. Where should 2 more squares join to make a cube?',
+      opts:['One on each open end of the tube',{t:'Both in line, to make a row of six',m:'net-anysix'},'Both on the same open end'],a:0,
+      why:'Each open end needs one face to close it. Six squares in one row would overlap and leave the ends open.'},
+    {type:'num',c:'net-count',q:'Bilal builds 2 separate cube frames, using one straw for each edge. How many straws does he need?',a:24,unit:'straws',min:0,max:60,step:1,wrong:{'16':'net-edgesbase'},
+      why:'One cube has 12 edges: 4 on top, 4 on the bottom and 4 upright. Two cubes need 12 + 12 = 24.'},
+    {c:'net-count',q:'A shoebox is a long cuboid. A dice is a small cube. How do their numbers of corners compare?',
+      opts:[{t:'The shoebox has more, as it is longer',m:'net-cuboidmore'},'They match: each one has 8 corners',{t:'The shoebox has only 6, as it is long',m:'net-mixnames'}],a:1,
+      why:'A cuboid is a stretched cube. Stretching it adds no corners, so both have 8.'}
+  ],
+
   recall:[
     {c:'sym-line',q:'How many lines of symmetry does the capital letter H have?',
-      opts:['2: up-down and across',{t:'4: it also folds corner to corner',m:'sym-diagonal'},'1 line'],a:0,
+      opts:['2: up-down and across',{t:'4: it also folds corner to corner',m:'sym-diagonal'},'1: just the up-down fold'],a:0,
       why:'Fold H down the middle and across the middle: both halves match. The corner folds do not match, so H has 2 lines.'},
     {c:'sym-turn',q:'A rectangle spins one full turn. How many times does it look the same?',
-      opts:['Two times',{t:'Zero times, only a circle matches',m:'sym-orderzero'},'Four times, once for each corner'],a:0,
+      opts:['Two times: at the half turn and full turn',{t:'Zero times, only a circle matches',m:'sym-orderzero'},'Four times, once for each corner'],a:0,
       why:'A rectangle looks the same at the half turn and again at the full turn. That is 2 times. It always matches at the end, so never zero.'},
     {c:'ang-types',q:'Railway lines never meet and stay the same distance apart. They are...',
       opts:['parallel',{t:'perpendicular',m:'ang-parperp'},'acute'],a:0,

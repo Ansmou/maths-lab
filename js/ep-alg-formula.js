@@ -216,6 +216,19 @@ NEXT.episode({
     {type:'num',c:'fml-sub',hard:true,q:'Madame Crumb adds 2 spare buns: b = 6t + 2. How many buns for t = 3?',a:20,min:0,max:40,step:1,wrong:{'30':'fml-orderops'},hint:'Times first, then add the 2.',
       why:'Times first: 6 × 3 = 18. Then 18 + 2 = 20.'}
   ],
+  more:[
+    {type:'num',c:'fml-sub',q:'The formula e = 4c gives the eggs for c cakes. How many eggs for 7 cakes?',a:28,unit:'eggs',min:0,max:60,step:1,wrong:{'11':'fml-add','47':'fml-joindigit'},hint:'4c means 4 × c.',
+      why:'Put 7 in place of c: e = 4 × 7 = 28.'},
+    {c:'fml-sub',q:'p = 5n + 3. What is p when n = 4?',
+      opts:[{t:'35: do 4 + 3, then times 5',m:'fml-orderops'},{t:'57: put 5 by 4, then add 3',m:'fml-joindigit'},'23: do 5 × 4, and then add 3'],a:2,
+      why:'5n means 5 × n, and times comes first: 5 × 4 = 20. Then 20 + 3 = 23.'},
+    {c:'fml-write',q:'The rule j = 2s gives the jars on s shelves. When does this formula work?',
+      opts:['For any number of shelves at all',{t:'Only for 2 shelves, as it has a 2',m:'fml-onlyone'},{t:'Only for the first number you try',m:'fml-onlyone'}],a:0,
+      why:'A formula is a rule for every number. For 5 shelves, j = 2 × 5 = 10. For 9 shelves, j = 18.'},
+    {c:'fml-write',q:'1 vase holds 7 flowers, 2 vases hold 14 and 3 vases hold 21. Which formula gives f flowers for v vases?',
+      opts:[{t:'v = 7f, 7 for each flower',m:'fml-swap'},'f = 7v, as each vase has 7',{t:'f = v + 6, 6 more than v'}],a:1,
+      why:'Each vase holds 7, so f = 7 × v. Check: 7 × 3 = 21. The rule v + 6 only works for 1 vase.'}
+  ],
   recall:[
     {c:'let-label',q:'b + 4 = 11. What is b?',opts:['7',{t:'2',m:'let-letterpos'},{t:'15',m:'let-ignoreletter'}],a:0,
       why:'b is a label for a number. Undo the + 4: 11 − 4 = 7. Check: 7 + 4 = 11.'},

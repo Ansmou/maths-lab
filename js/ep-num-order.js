@@ -248,16 +248,16 @@ NEXT.episode({
 
   turn:[
     {type:'teach',c:'ops-order',uses:['order-of-operations'],
-      q:'Nibs says: “Always go left to right, like reading! Squawk.” What do we teach him about 2 + 3 × 4?',
-      opts:['3 × 4 goes first: × ranks above +',{t:'He is right: 2 + 3 goes first, then × 4',m:'ops-ltr'},{t:'3 × 4 goes first: it has the bigger numbers',m:'ops-bigfirst'}],a:0,
+      q:'Nibs shows his working: “2 + 3 × 4. First 2 + 3 = 5. Then 5 × 4 = 20. Squawk.” Where is the slip?',
+      opts:['He added first, but the × sign ranks above +',{t:'No slip: left to right, so 2 + 3 goes first',m:'ops-ltr'},{t:'Do 3 × 4 first, as its numbers are bigger',m:'ops-bigfirst'}],a:0,
       why:'The sign decides, not the reading order or the size of the numbers. × ranks above +, so 3 × 4 = 12 goes first, and then 2 + 12 = 14.'},
     {type:'num',c:'ops-order',q:'Work out 10 − 2 × 3.',a:4,min:0,max:30,step:1,wrong:{'24':'ops-ltr'},
       why:'× goes first: 2 × 3 = 6. Then 10 − 6 = 4. Going left to right gives 24, the Left-to-Right machine’s answer.'},
     {c:'ops-brackets',uses:['brackets'],q:'Work out (10 − 2) × 3. Which answer is right?',
-      opts:['24, brackets go first',{t:'4, because × goes first',m:'ops-nobrackets'},'28, because 10 × 3 comes first'],a:0,
+      opts:['24, because brackets go first',{t:'4, because × goes first',m:'ops-nobrackets'},'28, because 10 × 3 comes first'],a:0,
       why:'Brackets first: 10 − 2 = 8. Then 8 × 3 = 24. Without the brackets, 10 − 2 × 3 would be 4.'},
     {c:'ops-order',q:'Which pair of answers is right: 9 − 3 + 2, and 12 ÷ 4 × 3?',
-      opts:['8 and 9',{t:'4 and 9, because + comes first',m:'ops-addfirst'},{t:'8 and 1, because × comes first',m:'ops-timesfirst'}],a:0,
+      opts:['8 and 9, going left to right',{t:'4 and 9, because + comes first',m:'ops-addfirst'},{t:'8 and 1, because × comes first',m:'ops-timesfirst'}],a:0,
       why:'+ and − share a rank, so 9 − 3 + 2 goes left to right: 6 + 2 = 8. × and ÷ share a rank too, so 12 ÷ 4 × 3 is 3 × 3 = 9.'},
     {type:'order',c:'ops-order',q:'Put the steps for 2 + 3 × 4 in order.',items:['Find the × part','Work out 3 × 4 = 12','Add the 2 to get 14'],
       why:'The × part goes first. Then the single 2 is added to the 12.'},
@@ -269,6 +269,18 @@ NEXT.episode({
       why:'4 drinks at 3 tokens is 4 × 3 = 12. Add the 5-token ride: 12 + 5 = 17. Going left to right gives 27, as if you bought 9 drinks!'}
   ],
 
+  more:[
+    {type:'num',c:'ops-order',q:'Work out 20 − 12 ÷ 4.',a:17,min:0,max:40,step:1,wrong:{'2':'ops-ltr'},
+      why:'÷ goes before −. 12 ÷ 4 = 3, then 20 − 3 = 17.'},
+    {c:'ops-order',q:'In 30 + 40 × 2 − 5, which part do you work out first?',
+      opts:[{t:'30 + 40, because it comes first in line',m:'ops-ltr'},'40 × 2, because × ranks above + and −',{t:'30 + 40, as those numbers are bigger',m:'ops-bigfirst'}],a:1,
+      why:'The sign decides what goes first. × ranks above + and −, so 40 × 2 is worked out first.'},
+    {type:'num',c:'ops-brackets',q:'Work out 5 × (9 − 3).',a:30,min:0,max:60,step:1,wrong:{'42':'ops-nobrackets'},
+      why:'Brackets first: 9 − 3 = 6. Then 5 × 6 = 30.'},
+    {c:'ops-brackets',q:'Which of these sums gives 35?',
+      opts:[{t:'3 + 4 × 5',m:'ops-nobrackets'},{t:'3 × (4 + 5)'},'(3 + 4) × 5'],a:2,
+      why:'(3 + 4) × 5 is 7 × 5 = 35. 3 + 4 × 5 is 23, and 3 × (4 + 5) is 27.'}
+  ],
   recall:[
     {type:'num',c:'sqc-square',q:'36 tiles make a square floor. How many tiles long is each side? (That is the square root of 36.)',a:6,unit:'tiles',min:0,max:20,step:1,wrong:{'18':'sqc-roothalf'},
       why:'Try sides: 5 × 5 = 25 is too few, 6 × 6 = 36 is just right. So each side is 6 tiles long. Half of 36 is 18, and 18 × 18 is far too many.'},

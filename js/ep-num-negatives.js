@@ -38,7 +38,7 @@ NEXT.misc({id:'neg-minus',c:'neg-below',
   parent:'Children know the dash from subtracting, so a negative sign can look like an instruction to take something away.',
   talk:'Ask: what could -1 mean on a lift button? (A floor below the ground floor.)'});
 NEXT.misc({id:'neg-fall4',c:'neg-steps',
-  kid:'Taking the small number from the big one forgets that the temperature passes through zero. Count down to 0, then count on below it.',
+  kid:'The temperature passes through zero on the way. Count down to 0, then count on below it. Do not just take the small number from the big one.',
   parent:'Children often subtract the two temperatures without the sign, so a fall through zero comes out far too small.',
   talk:'Ask: if it is 6 °C and falls to -2 °C, how far down is zero, and how much further is -2?'});
 NEXT.misc({id:'neg-marks',c:'neg-steps',
@@ -243,10 +243,10 @@ NEXT.episode({
   ],
   turn:[
     {type:'teach',c:'neg-below',uses:['negative-number'],q:'Nibs says: "-5 is bigger than -2, because 5 is bigger than 2! Squawk." What do you tell him?',
-      opts:['-5 is further below zero, so it is smaller',{t:'You are right, 5 is more than 2, so -5 is bigger',m:'neg-bigger'},{t:'They are the same, because both are below zero'}],a:0,
+      opts:['No, -5 is further below zero, so -5 is smaller than -2',{t:'You are right, 5 is more than 2, so -5 is bigger',m:'neg-bigger'},{t:'They are the same, because both are below zero'}],a:0,
       why:'Further below zero means lower. -5 is deeper under the water than -2, so -5 is less than -2.'},
     {c:'neg-below',uses:['negative-number'],q:'A note says a key hangs at -3 on the tide pole. What does -3 tell you?',
-      opts:['It is 3 metres below the harbour mark',{t:'Take 3 metres away from the water level',m:'neg-minus'},{t:'The key is 3 metres above the harbour mark'}],a:0,
+      opts:['It means 3 metres below the harbour mark',{t:'Take 3 metres away from the water level',m:'neg-minus'},{t:'The key is 3 metres above the harbour mark'}],a:0,
       why:'The dash says the level is below zero, and the 3 says how far: 3 metres below the harbour mark.'},
     {type:'num',c:'neg-steps',q:'The crab rides the water at 2 m on the tide pole. The water falls to -4 m. How many metres did it fall?',a:6,unit:'metres',min:0,max:12,step:1,wrong:{'2':'neg-diff','7':'neg-marks'},
       why:'2 down to 0 is 2 metres. Then 0 down to -4 is 4 more. 2 + 4 = 6 metres.'},
@@ -258,15 +258,27 @@ NEXT.episode({
     {type:'num',c:'neg-steps',q:'The air on the balcony is 5 °C at dusk and -4 °C at midnight. How many degrees does it fall?',a:9,unit:'degrees',min:0,max:12,step:1,wrong:{'1':'neg-fall4'},
       why:'5 down to 0 is 5 degrees. Then 0 down to -4 is 4 more. 5 + 4 = 9 degrees.'}
   ],
+  more:[
+    {c:'neg-below',q:'Which of these temperatures is the coldest?',
+      opts:[{t:'-3 °C',m:'neg-bigger'},{t:'0 °C'},'-8 °C'],a:2,
+      why:'-8 is furthest below zero, so it is the smallest number and the coldest.'},
+    {type:'num',c:'neg-below',q:'A crab sits at -4 on the tide pole. It goes 3 marks further down. What number is it at now?',a:-7,min:-20,max:10,step:1,
+      why:'Below zero, going down goes further from 0: -5, -6, -7.'},
+    {type:'num',c:'neg-steps',q:'A thermometer reads -6 °C in the morning and 7 °C at noon. How many degrees has it gone up?',a:13,unit:'degrees',min:0,max:40,step:1,wrong:{'1':'neg-diff'},
+      why:'From -6 up to 0 is 6 degrees. From 0 up to 7 is 7 more. 6 + 7 = 13 degrees.'},
+    {c:'neg-steps',q:'The water rises from -2 m to 4 m on the tide pole. How many metres does it rise?',
+      opts:[{t:'2 metres, because 4 take away 2 is 2',m:'neg-diff'},'6 metres: 2 up to 0, then 4 more',{t:'7 metres, counting all of the marks',m:'neg-marks'}],a:1,
+      why:'From -2 to 0 is 2 metres, and from 0 to 4 is 4 metres. 2 + 4 = 6 metres.'}
+  ],
   recall:[
     {c:'pri-prime',q:'Which of these is a prime number?',
       opts:['19: only 1 and 19 divide into it',{t:'9: it is an odd number, so it is prime',m:'pri-oddprime'},{t:'1: it is the smallest number, so it is prime',m:'pri-oneprime'}],a:0,
       why:'A prime number has exactly two factors. 19 has only 1 and 19. 9 is 3 × 3, and 1 has just one factor.'},
     {c:'sqc-square',q:'Orla’s ferry has a square deck with 6 tiles along each side. How many tiles cover the whole deck?',
-      opts:['36 tiles',{t:'12 tiles, because 6 + 6 = 12',m:'sqc-double'},{t:'20 tiles, the tiles round the edge only',m:'sqc-edge'}],a:0,
+      opts:['36 tiles, 6 rows of 6 tiles',{t:'12 tiles, because 6 + 6 = 12',m:'sqc-double'},{t:'20 tiles, the tiles round the edge only',m:'sqc-edge'}],a:0,
       why:'6 rows of 6 tiles make 6 × 6 = 36 tiles. 6 + 6 only counts two sides, and the edge leaves out the middle.'},
     {c:'sqc-cube',q:'Orla stacks fish boxes into a cube: 2 boxes long, 2 wide and 2 high. How many boxes is that?',
-      opts:['8 boxes',{t:'6 boxes, because 2 × 3 = 6',m:'sqc-triple'},{t:'4 boxes, just one flat layer'}],a:0,
+      opts:['8 boxes, two layers of 4 boxes',{t:'6 boxes, because 2 × 3 = 6',m:'sqc-triple'},{t:'4 boxes, just one flat layer'}],a:0,
       why:'One layer is 2 × 2 = 4 boxes, and there are 2 layers. So 2 × 2 × 2 = 8 boxes.'},
     {type:'num',c:'mul-common',q:'Two buoys blink. One blinks every 2 seconds and the other every 5 seconds. When do they first blink together?',a:10,unit:'seconds',min:0,max:20,step:1,wrong:{'7':'mul-add','2':'mul-smaller'},
       why:'The first buoy blinks at 2, 4, 6, 8, 10. The second blinks at 5, 10. The first time they match is 10 seconds.'}

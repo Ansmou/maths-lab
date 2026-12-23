@@ -222,8 +222,8 @@ NEXT.episode({
         why:'The numbers go down by 3 each time: 11 − 3 = 8.'}}
   ],
   turn:[
-    {type:'teach',c:'seq-continue',q:'Nibs says: "1 lamp post has 4 lights, so 6 posts have 6 × 4 = 24! Squawk." What do you tell him?',
-      opts:['No: each post adds 3',{t:'Yes: 6 lots of 4 is 24',m:'seq-scalefirst'},{t:'6 posts, so 6 more lights',m:'seq-counton1'}],a:0,
+    {type:'teach',c:'seq-continue',q:'Nibs shows his working: "1 lamp post has 4 lights. So 6 posts have 6 × 4 = 24." Where is the slip?',
+      opts:['New posts add 3, not 4: it is 19',{t:'No slip: 6 lots of 4 is 24',m:'seq-scalefirst'},{t:'6 posts, 6 more lights: it is 10',m:'seq-counton1'}],a:0,
       why:'The gate star counts once. The first post has 4 lights and each new post adds 3: 4, 7, 10, 13, 16, 19.'},
     {type:'num',c:'seq-continue',q:'Bun trays in a pattern: 5, 9, 13, 17. What is the next term?',a:21,min:0,max:40,step:1,wrong:{'18':'seq-counton1','34':'seq-double'},hint:'What is added each time?',
       why:'The numbers jump by 4 each time: 17 + 4 = 21.'},
@@ -240,6 +240,18 @@ NEXT.episode({
       why:'The rule is add 2. After step 3 (7 blocks): step 4 is 9, step 5 is 11, step 6 is 13. That is 5 jumps of 2 from the 3 blocks of step 1.'},
     {type:'num',c:'seq-continue',hard:true,q:'How many lights would 10 lamp posts have?',a:31,min:0,max:40,step:1,wrong:{'40':'seq-scalefirst','34':'seq-sixjumps'},hint:'One gate star, and 3 on every post.',
       why:'3 × 10 = 30 lanterns, plus the gate star: 31.'}
+  ],
+  more:[
+    {type:'num',c:'seq-continue',q:'1 table seats 6 people, 2 tables in a row seat 10 and 3 seat 14. The pattern goes on. How many can 5 tables seat?',a:22,unit:'people',min:0,max:50,step:1,hint:'What changes each time?',
+      why:'Each new table adds 4 seats. 4 tables seat 14 + 4 = 18, and 5 tables seat 18 + 4 = 22.'},
+    {c:'seq-continue',q:'The numbers go 40, 34, 28, 22. What comes next?',
+      opts:[{t:'23, one more than 22',m:'seq-counton1'},'18, by taking away 4','16, by taking away 6'],a:2,
+      why:'Each number is 6 less than the one before, so 22 − 6 = 16.'},
+    {c:'seq-rule',q:'Which pattern has first term 7 and the rule “add 4”?',
+      opts:[{t:'4, 8, 12, 16',m:'seq-firstterm'},'7, 11, 15, 19',{t:'11, 15, 19, 23',m:'seq-firstterm'}],a:1,
+      why:'Start at 7, then keep adding 4: 7, 11, 15, 19. The other two add 4 but start in the wrong place.'},
+    {type:'num',c:'seq-rule',q:'The first term is 50. The rule is “take away 8”. What is the 4th term?',a:26,min:0,max:60,step:1,wrong:{'18':'seq-sixjumps'},hint:'The 1st term is 50.',
+      why:'The terms are 50, 42, 34, 26. You only need 3 jumps to reach the 4th term.'}
   ],
   recall:[
     {c:'mul-multiple',q:'Which list shows multiples of 3?',

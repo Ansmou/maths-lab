@@ -296,6 +296,18 @@ NEXT.episode({
       why:'Ten thousand is 10,000. Add 7 loose ones to get 10,007. The empty thousands, hundreds and tens places each need a 0 to hold them.'}
   ],
 
+  more:[
+    {type:'num',c:'plv-groups',q:'Mo has 1 crate of 100 pebbles, 3 cups of 10 and 7 loose pebbles. How many pebbles is that?',a:137,unit:'pebbles',min:0,max:400,step:1,wrong:{'11':'plv-facevalue'},
+      why:'1 crate is 100, 3 cups are 30 and there are 7 loose. 100 + 30 + 7 = 137.'},
+    {c:'plv-groups',q:'Kofi packs 10 loose pebbles into 1 cup. What happens to the number of pebbles Kofi has?',
+      opts:['It stays the same, as they only moved',{t:'It goes down by 9, as 10 turn into 1',m:'plv-regroup'},{t:'It goes up, as a whole cup is bigger',m:'plv-regroup'}],a:0,
+      why:'Nothing is added and nothing is taken away. The 10 pebbles are just inside a cup now.'},
+    {type:'num',c:'plv-zero',q:'A jar has 1 crate of 100 shells, no cups of 10 and 5 loose shells. Write the number of shells.',a:105,unit:'shells',min:0,max:600,step:1,wrong:{'15':'plv-dropzero'},
+      why:'1 hundred, 0 tens and 5 ones make 105. The 0 holds the empty cups place.'},
+    {c:'plv-zero',q:'Which one is three thousand and forty, written in digits?',
+      opts:[{t:'340',m:'plv-dropzero'},{t:'300040',m:'plv-chunks'},'3040'],a:2,
+      why:'3 thousands, 0 hundreds, 4 tens and 0 ones make 3040. Each empty place needs a 0.'}
+  ],
   recall:[
     {c:'plv-zero',q:'A shell stall packs shells in cups of 10 and crates of 10 cups. It has 3 crates, 0 cups and 5 loose shells. How many shells is that?',
       opts:['305',{t:'35',m:'plv-dropzero'},{t:'503',m:'plv-backwards'},{t:'3005',m:'plv-chunks'}],a:0,

@@ -209,10 +209,10 @@ NEXT.episode({
       ask:{type:'num',q:'How many sea-crowns?',a:8,unit:'sea-crowns',min:0,max:40,step:1,wrong:{'32':'cnv-same','28':'cnv-addfour'},hint:'Start on the shells line, go across to the line, then down.',why:'32 shells make 8 lots of 4, so 8 sea-crowns.'}}
   ],
   turn:[
-    {type:'teach',c:'cnv-line',uses:['exchange-rate'],q:'Nibs says: "3 sea-crowns is 3 shells. Same number, same worth! Squawk." What do you tell him?',
-      opts:['Each sea-crown is 4 shells, so 3 is 12',{t:'Yes: same number, so the same worth: 3 crowns, 3 shells',m:'cnv-same'},{t:'Take the 3 and add the 4 shells: 3 + 4 = 7 shells',m:'cnv-addfour'}],a:0,
+    {type:'teach',c:'cnv-line',uses:['exchange-rate'],q:'Nibs says: "3 sea-crowns are worth more than 3 shells. Squawk!" Pip says 3 and 3 must be worth the same. Who is right?',
+      opts:['Nibs: 3 crowns make 4 + 4 + 4 = 12',{t:'Pip: 3 and 3 are worth just the same',m:'cnv-same'},{t:'Nibs: 3 crowns make 3 + 4 = 7',m:'cnv-addfour'}],a:0,
       hint:'How many shells does ONE sea-crown swap for?',
-      why:'Each sea-crown is worth 4 shells. So 3 sea-crowns are 4 + 4 + 4 = 12 shells. The 4 is added for each sea-crown, not once.'},
+      why:'Nibs is right. Each sea-crown is worth 4 shells, so 3 sea-crowns are 4 + 4 + 4 = 12 shells. The 4 is added for each sea-crown, not once.'},
     {type:'num',c:'cnv-line',q:'The Swap Board’s shells lines go up in 4s. 5 sea-crowns meet the line at the 5th shells line. How many shells?',a:20,unit:'shells',min:0,max:40,step:1,wrong:{'5':'cnv-scale','9':'cnv-addfour'},
       hint:'Count the shells lines in 4s: 4, 8, ...',
       why:'The shells lines go 4, 8, 12, 16, 20. The 5th line is 20 shells.'},
@@ -233,6 +233,18 @@ NEXT.episode({
     {type:'num',c:'cnv-both',hard:true,q:'The Swap Board stops at 10 sea-crowns. How many shells for 15 sea-crowns?',a:60,unit:'shells',min:0,max:80,step:2,
       hint:'10 sea-crowns = 40 shells, and 5 more sea-crowns = 20 shells.',
       why:'40 + 20 = 60 shells, or 15 × 4 = 60. Doubling and adding work because every sea-crown is worth the same.'}
+  ],
+  more:[
+    {type:'num',c:'cnv-line',q:'On a conversion graph, 1 gold coin swaps for 3 silver coins. How many silver coins for 7 gold coins?',a:21,unit:'silver coins',min:0,max:50,step:1,wrong:{'10':'cnv-addfour'},
+      why:'Each gold coin gives 3 silver coins. 7 lots of 3 is 21.'},
+    {c:'cnv-line',q:'On another swap graph, the tickets lines go up in 5s. A point is on the 3rd tickets line above 0. How many tickets is that?',
+      opts:[{t:'3 tickets',m:'cnv-scale'},'15 tickets','20 tickets'],a:1,
+      why:'The lines read 5, 10, 15. So the 3rd line is 15 tickets.'},
+    {type:'num',c:'cnv-both',q:'6 sea-crowns swap for 24 shells. How many shells do 12 sea-crowns swap for?',a:48,unit:'shells',min:0,max:100,step:2,
+      why:'12 is double 6, so the shells double too: 24 + 24 = 48.'},
+    {c:'cnv-both',q:'You have 16 shells and want to know how many sea-crowns that is. Where do you start on the graph?',
+      opts:[{t:'On the sea-crowns line, at 16',m:'cnv-wrongaxis'},'On the shells line, at 4','On the shells line, at 16'],a:2,
+      why:'Start on the line of what you have. You have 16 shells, so find 16 on the shells line.'}
   ],
   recall:[
     {type:'num',c:'hgt-between',q:'A kite was 30 m up at 0 minutes and 50 m up at 10 minutes, rising steadily. About how high at 5 minutes?',a:40,unit:'m',min:0,max:60,step:10,wrong:{'30':'hgt-nearest','50':'hgt-nearest'},

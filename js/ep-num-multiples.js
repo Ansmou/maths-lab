@@ -198,9 +198,9 @@ NEXT.episode({
   ],
   turn:[
     {c:'mul-multiple',q:'Which number is a multiple of 4?',uses:['multiple'],opts:['10',{t:'2',m:'mul-factor'},'8','14'],a:2,why:'4 × 2 = 8, so 8 is in the 4 times table. 2 goes into 4, so 2 is a {{factor}} of 4, not a multiple. 10 and 14 are not in the 4 times table.'},
-    {type:'teach',c:'mul-common',q:'Nibs says: "Lamps every 4 and every 6 seconds meet at 24, because 4 × 6 = 24. Just multiply! Squawk." What do you tell him?',
-      opts:[{t:'Yes. Multiply the two numbers to find the first meeting.',m:'mul-times'},{t:'No. Add them: 4 + 6 = 10, so they meet at 10',m:'mul-add'},'They also meet at 12, which is first'],a:2,
-      why:'They do meet at 24, but also earlier, at 12. 4 and 6 both fit into 12, so multiplying gave a later meeting than the first one.'},
+    {type:'teach',c:'mul-common',q:'Nibs says: “Lamps every 4 and 6 seconds first meet at 12. Squawk.” Pip says 24, as 4 × 6 = 24. Who is right?',
+      opts:[{t:'Pip: multiply them to find the first meeting',m:'mul-times'},{t:'Neither: add them, so they meet at 10',m:'mul-add'},'Nibs: 4 and 6 both fit into 12, before 24'],a:2,
+      why:'Nibs is right. The lamps do meet at 24, but also earlier, at 12. 4 and 6 both fit into 12, so multiplying gave a later meeting than the first one.'},
     {type:'num',c:'mul-common',q:'Two lamps flash every 3 seconds and every 5 seconds. When do they first flash together?',uses:['lowest-common-multiple'],a:15,unit:'seconds',min:0,max:30,step:1,wrong:{'8':'mul-add','3':'mul-smaller'},
       why:'Every 3: 3, 6, 9, 12, 15. Every 5: 5, 10, 15. The first number in both lists is 15.'},
     {type:'fill',c:'mul-common',q:'Lamps flash every 2 and every 6 seconds. They first flash together at ___ seconds.',bank:['6',{t:'12',m:'mul-times'},{t:'8',m:'mul-add'},{t:'2',m:'mul-smaller'}],a:'6',
@@ -210,10 +210,22 @@ NEXT.episode({
     {type:'num',hard:true,c:'mul-common',q:'You have 12 shells and 18 shells. What is the biggest crate size that packs each pile exactly, with none left over?',unit:'shells',a:6,min:1,max:40,step:1,wrong:{'36':'mul-hcflcm','3':'mul-anycommon','2':'mul-anycommon'},
       why:'Crate sizes that pack 12 exactly: 1, 2, 3, 4, 6, 12. For 18: 1, 2, 3, 6, 9, 18. The biggest size in both lists is 6. This is called the highest common factor. 36 is a meeting time, not a crate size.'}
   ],
+  more:[
+    {type:'num',c:'mul-multiple',q:'Count in 7s: 7, 14, 21 and so on. What is the 6th multiple of 7?',a:42,min:0,max:100,step:1,
+      why:'The multiples of 7 are 7, 14, 21, 28, 35, 42. The 6th one is 6 × 7 = 42.'},
+    {c:'mul-multiple',q:'Which list shows multiples of 8?',
+      opts:[{t:'The list 1, 2, 4, 8',m:'mul-factor'},'The list 8, 16, 24, 32',{t:'The list 8, 18, 28, 38'}],a:1,
+      why:'Multiples of 8 are the 8 times table: 8, 16, 24, 32. The numbers 1, 2 and 4 are factors of 8.'},
+    {type:'num',c:'mul-common',q:'One bell rings every 6 seconds and another every 8 seconds. They have just rung together. After how many seconds do they next ring together?',a:24,unit:'seconds',min:0,max:60,step:1,wrong:{'48':'mul-times','14':'mul-add'},
+      why:'6, 12, 18, 24 and 8, 16, 24. The first number in both lists is 24.'},
+    {c:'mul-common',q:'What is the lowest common multiple of 10 and 15?',
+      opts:[{t:'150, as 10 × 15 makes 150',m:'mul-times'},{t:'25, as 10 + 15 = 25',m:'mul-add'},'30, first in both lists'],a:2,
+      why:'10, 20, 30 and 15, 30. The first shared number is 30. 150 is shared too, but it comes much later.'}
+  ],
   recall:[
-    {c:'pri-prime',q:'Is the number 2 a prime number?',opts:['Yes, its factors are 1 and 2',{t:'No, a prime number cannot be even',m:'pri-twonot'},{t:'No, it has only one factor, the number 2',m:'pri-forgetone'}],a:0,
+    {c:'pri-prime',q:'Is the number 2 a prime number?',opts:['Yes, it has just two factors, 1 and 2',{t:'No, a prime number cannot be even',m:'pri-twonot'},{t:'No, it has only one factor, the number 2',m:'pri-forgetone'}],a:0,
       why:'A prime number has exactly two factors. 2 has two: 1 and 2. It is the only even prime number.'},
-    {c:'sqc-square',q:'Juno sticks stamps on a card in a square, with 4 stamps along each side. How many stamps are on the card?',opts:['16 stamps',{t:'8 stamps, because 4 × 2 = 8',m:'sqc-double'},{t:'12 stamps, the ones round the edge',m:'sqc-edge'}],a:0,
+    {c:'sqc-square',q:'Juno sticks stamps on a card in a square, with 4 stamps along each side. How many stamps are on the card?',opts:['16 stamps, 4 rows of 4',{t:'8 stamps, because 4 × 2 = 8',m:'sqc-double'},{t:'12 stamps, the ones round the edge',m:'sqc-edge'}],a:0,
       why:'There are 4 rows of 4 stamps: 4 × 4 = 16. 8 is 4 + 4, and 12 only counts the edge.'},
     {type:'fill',c:'sqc-cube',q:'3 × 3 × 3 = 27, so 27 is a ___ number.',bank:['cube','square','prime'],a:'cube',
       why:'3 × 3 × 3 uses the 3 three times, like a cube with sides of 3. A square number uses it only twice.'}

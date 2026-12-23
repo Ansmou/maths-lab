@@ -172,8 +172,8 @@ NEXT.episode({
       ask:{q:'What is the chance of NOT lemon?',opts:['4 out of 5',{t:'1 out of 5 (1/5)',m:'prb-notsame'},{t:'4 out of 1 (4/1)',m:'prb-outofother'}],a:0,why:'All 5 sweets, take away the 1 lemon: 4 are not lemon, so 4 out of 5.',hint:'Not lemon means all the rest. How many are left?'}}
   ],
   turn:[
-    {type:'teach',c:'prb-outof',uses:['outcome'],q:'Nibs says: "Star or no star: two choices, so it is half and half! Squawk." What do you tell him?',
-      opts:['Only 3 ducks have stars, so it is not half',{t:'Two choices means even chance, so Nibs is right',m:'prb-twochoices'},{t:'Star and no star have the same chance',m:'prb-notsame'}],a:0,
+    {type:'teach',c:'prb-outof',uses:['outcome'],q:'Nibs asks: “3 of the 10 ducks have stars. Star or no star is two choices, so is it half and half? Squawk.” What do you say?',
+      opts:['No: 3 out of 10 is not the same as 5 out of 10',{t:'Yes: two choices always means an even chance',m:'prb-twochoices'},{t:'Yes: star and no star have the same chance',m:'prb-notsame'}],a:0,
       why:'3 ducks have stars and 7 do not. Two outcomes are not always half and half. The sizes matter: 3 out of 10 is not 5 out of 10.'},
     {type:'num',c:'prb-not',q:'A pond of 10 ducks has 4 stars. How many ducks have no star?',a:6,unit:'ducks',min:0,max:15,step:1,wrong:{'4':'prb-notsame','14':'prb-notadd'},hint:'Take the star ducks away from all 10.',
       why:'No star means all the rest: 10 − 4 = 6 ducks.'},
@@ -191,6 +191,18 @@ NEXT.episode({
     {c:'prb-not',hard:true,q:'The chance of a star is 3/10. The chance of no star is 1 − 3/10. What is that?',
       opts:['7/10',{t:'3/10',m:'prb-notsame'},{t:'13/10',m:'prb-notadd'}],a:0,
       why:'1 is the same as 10/10. 10/10 − 3/10 = 7/10.'}
+  ],
+  more:[
+    {c:'prb-outof',q:'A bag holds 8 counters. 3 are gold. You take one without looking. What is the chance of gold?',
+      opts:[{t:'3 out of 5',m:'prb-outofother'},'3 out of 8',{t:'8 out of 3',m:'prb-flip'}],a:1,
+      why:'3 gold counters out of all 8 counters: 3 out of 8.'},
+    {type:'num',c:'prb-outof',q:'A box has 4 red pens and 5 blue pens. You pick one without looking. The chance of red is 4 out of what number?',a:9,unit:'pens',min:0,max:20,step:1,wrong:{'5':'prb-outofother'},
+      why:'The bottom number counts all the pens: 4 + 5 = 9. So red is 4 out of 9.'},
+    {type:'num',c:'prb-not',q:'A wheel has 12 equal parts. 5 are blue. The chance of NOT blue is how many out of 12?',a:7,unit:'parts',min:0,max:20,step:1,wrong:{'17':'prb-notadd'},
+      why:'Not blue is all the rest: 12 − 5 = 7 parts, so 7 out of 12.'},
+    {c:'prb-not',q:'The chance of picking a red ball is 2 out of 9. What is the chance of NOT red?',
+      opts:[{t:'2 out of 9',m:'prb-notsame'},{t:'11 out of 9',m:'prb-notadd'},'7 out of 9'],a:2,
+      why:'Not red is all the rest: 9 − 2 = 7, so 7 out of 9.'}
   ],
   recall:[
     {c:'lik-words',q:'A bag has 9 green marbles and 1 yellow. You pick one without looking. Green is...',

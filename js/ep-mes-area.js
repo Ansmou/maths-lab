@@ -208,8 +208,8 @@ NEXT.episode({
   ],
 
   turn:[
-    {type:'teach',c:'are-cover',uses:['area'],q:'Nibs says: "A 4 by 2 plot: 4 + 2 + 4 + 2 = 12 towels! Squawk." What do you tell him?',
-      opts:['2 rows of 4: 8 towels',{t:'You are right: 4 + 2 + 4 + 2 = 12 towels',m:'are-perimeter'},{t:'4 + 2 = 6 towels',m:'are-addsides'}],a:0,
+    {type:'teach',c:'are-cover',uses:['area'],q:'Nibs shows his working for a 4 by 2 plot: “4 + 2 + 4 + 2 = 12, so 12 towels. Squawk.” Where is the slip?',
+      opts:['He added sides: 2 rows of 4 is 8 towels',{t:'No slip: adding all four sides gives 12',m:'are-perimeter'},{t:'He added too many sides: 4 + 2 = 6 towels',m:'are-addsides'}],a:0,
       why:'Adding the sides gives the rope, 12 m. Towels sit in rows: 2 rows of 4 make 2 × 4 = 8 towels.'},
     {type:'num',c:'are-rows',q:'A picnic area is 5 m by 3 m. How many 1 m towels cover it?',a:15,unit:'towels',min:0,max:30,step:1,wrong:{'16':'are-perimeter','8':'are-addsides'},
       hint:'Count the rows, then the towels in each row.',
@@ -228,6 +228,19 @@ NEXT.episode({
     {type:'num',c:'are-rows',transfer:true,q:'A wall is 5 m wide and 2 m high. One tin of paint covers 1 square metre. How many tins cover the wall?',a:10,unit:'tins',min:0,max:20,step:1,wrong:{'14':'are-perimeter','7':'are-addsides'},
       hint:'Imagine the wall cut into 1 m squares.',
       why:'2 rows of 5 squares make 2 × 5 = 10 square metres, so 10 tins. Adding the sides gives 14, which is a length, not an area.'}
+  ],
+
+  more:[
+    {type:'num',c:'are-cover',q:'A shape is covered with 1 m² towels, with no gaps and no overlaps. One patch takes 4 towels and the rest takes 9. What is its area?',a:13,unit:'m²',min:0,max:40,step:1,
+      why:'Area is how many squares cover the whole shape: 4 + 9 = 13 square metres.'},
+    {c:'are-cover',q:'Shape A is made of 10 squares and Shape B of 12 squares, all the same size. Shape A has a longer fence round it. Which has the bigger area?',
+      opts:[{t:'Shape A, as it has more fence round it',m:'are-perimeter'},'Shape B, as it is made of more squares','They match, as both are made of squares'],a:1,
+      why:'Area counts the squares, and 12 is more than 10. The fence only tells you the distance round.'},
+    {type:'num',c:'are-rows',q:'Towels of 1 m² are laid in 4 rows, with 7 towels in each row. What area do they cover?',a:28,unit:'m²',min:0,max:60,step:1,wrong:{'11':'are-addsides'},
+      why:'4 rows of 7 towels make 4 × 7 = 28 square metres.'},
+    {c:'are-rows',q:'A beach plot is 6 m by 5 m. A rock fills a 2 m by 2 m corner. Which sum gives the area left for towels?',
+      opts:[{t:'6 × 5 = 30 m²',m:'are-lshape'},{t:'11 − 4 = 7 m²',m:'are-addsides'},'30 − 4 = 26 m²'],a:2,
+      why:'The whole plot is 6 × 5 = 30 m². The rock covers 2 × 2 = 4 m², so take that away: 26 m².'}
   ],
 
   recall:[

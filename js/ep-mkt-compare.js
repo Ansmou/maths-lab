@@ -111,22 +111,22 @@ NEXT.episode({
     {q:'Which is bigger: 0.45 kg or 0.5 kg?',
       steps:['0.5 = 0.50: 50 hundredths.','45 hundredths < 50 hundredths.','So 0.45 < 0.5.'],
       ask:{type:'mc',c:'cmp-half',q:'Which is bigger: 0.45 kg or 0.5 kg?',
-        opts:['0.5 kg',{t:'0.45 kg: more digits',m:'cmp-longer'},'They are equal'],a:0,
+        opts:['0.5 kg: that is 0.50 kg',{t:'0.45 kg: more digits',m:'cmp-longer'},'They are equal'],a:0,
         hint:'Write 0.5 as 0.50, like 50p.',why:'0.5 = 0.50, which is 50 hundredths. 45 hundredths is less.'}}
   ],
 
   turn:[
     {type:'teach',c:'cmp-half',
       q:'Nibs says: “3/8 is more than a half: 8 is a big number! Squawk.” What do we teach him?',
-      opts:['Half of 8 is 4; 3 is less',{t:'He is right: a big bottom, a big fraction',m:'cmp-bigbottom'},{t:'3/8 is the same as 3/4',m:'cmp-topsame'}],a:0,
+      opts:['No: half of 8 is 4, and 3 is less than 4',{t:'He is right: a big bottom, a big fraction',m:'cmp-bigbottom'},{t:'No, 3/8 is just the same as 3/4',m:'cmp-topsame'}],a:0,
       why:'Half of 8 is 4. The top is 3, and 3 is less than 4, so 3/8 is less than a half. A big bottom number means small pieces.'},
     {c:'cmp-half',q:'Which one is exactly a half?',
-      opts:['0.5',{t:'0.05, it has a 5',m:'cmp-fivehalf'},'0.25, a quarter'],a:0,
+      opts:['0.5, it is 5 tenths',{t:'0.05, it has a 5',m:'cmp-fivehalf'},'0.25, a quarter'],a:0,
       why:'0.5 is 5 tenths, the same as 50 hundredths, which is a half. 0.05 is only 5 hundredths.'},
     {type:'order',c:'cmp-signs',q:'Put these in order, smallest first.',items:['0.3','0.45','0.5','0.7'],
       why:'As hundredths: 30, 45, 50, 70. So 0.3 < 0.45 < 0.5 < 0.7.'},
     {c:'cmp-half',q:'Which is bigger: 0.6 or 0.55?',
-      opts:['0.6',{t:'0.55: it has more digits',m:'cmp-longer'},'They are the same'],a:0,
+      opts:['0.6: it is 60 hundredths',{t:'0.55: it has more digits',m:'cmp-longer'},'They are the same'],a:0,
       why:'0.6 is 60 hundredths and 0.55 is 55 hundredths. 60 is more than 55.'},
     {type:'fill',c:'cmp-signs',uses:['greater-than'],q:'5/8 ___ 1/2. Which sign goes in the gap?',
       bank:['>',{t:'<',m:'cmp-signflip'},'='],a:'>',
@@ -134,20 +134,34 @@ NEXT.episode({
     {type:'order',c:'cmp-half',hard:true,q:'Brain-buster: put these in order, smallest first.',items:['0.3','1/2','0.7','3/4'],
       why:'1/2 = 0.5, and 3/4 = 0.75. So 0.3 < 0.5 < 0.7 < 0.75, which is 0.3, 1/2, 0.7, 3/4.'},
     {c:'cmp-half',transfer:true,q:'Bottle A holds 0.3 litre. Bottle B holds 0.45 litre. Which holds more?',
-      opts:['Bottle B',{t:'Bottle A: 0.3 is shorter, so bigger',m:'cmp-shorter'},'They hold the same'],a:0,
+      opts:['Bottle B: 45 hundredths is more than 30',{t:'Bottle A: 0.3 is shorter, so bigger',m:'cmp-shorter'},'They hold the same'],a:0,
       hint:'Write 0.3 as 0.30, like 30p, and compare with 45p.',
       why:'0.3 = 0.30, which is 30 hundredths. 0.45 is 45 hundredths. 45 is more, so Bottle B holds more.'}
   ],
 
+  more:[
+    {type:'num',c:'cmp-half',q:'A tray bake is cut into 14 equal pieces. What is the smallest number of pieces that is more than a half?',a:8,unit:'pieces',min:0,max:20,step:1,
+      why:'Half of 14 is 7. To be more than a half you need more than 7, so the smallest number is 8.'},
+    {c:'cmp-half',q:'Which of these fractions is more than a half?',
+      opts:[{t:'9/20, as 20 is a big number',m:'cmp-bigbottom'},'7/12, as half of 12 is 6','5/10, as half of 10 is 5'],a:1,
+      why:'Half of 12 is 6, and 7 is more than 6. Half of 20 is 10, so 9/20 is less than a half. 5/10 is exactly a half.'},
+    {c:'cmp-signs',q:'Which of these is written correctly?',
+      opts:[{t:'305 > 350',m:'cmp-signflip'},{t:'350 < 305',m:'cmp-signflip'},'305 < 350'],a:2,
+      why:'350 is the bigger number, so the open side of the sign must face 350.'},
+    {type:'fill',c:'cmp-signs',q:'793 ___ 739. Which sign goes in the gap?',
+      bank:['>',{t:'<',m:'cmp-signflip'},'='],a:'>',
+      why:'793 is bigger than 739, and the open side of > faces the bigger number.'}
+  ],
+
   recall:[
     {c:'dec-hundredths',q:'A pencil costs 7p. How do you write that in pounds?',
-      opts:['£0.07',{t:'£0.7, no zero needed',m:'dec-zeroplace'},{t:'£7, the same digit',m:'dec-nopoint'}],a:0,
+      opts:['£0.07, 7 hundredths',{t:'£0.7, no zero needed',m:'dec-zeroplace'},{t:'£7, the same digit',m:'dec-nopoint'}],a:0,
       why:'7p is 7 hundredths of a pound: no tenths, so a 0 holds the tenths place. That makes £0.07.'},
     {type:'num',c:'eqv-double',q:'1/4 of a paper strip is shaded. Fold it once. How many eighths are shaded now?',a:2,min:0,max:8,step:1,wrong:{'1':'eqv-onlyone'},
       hint:'Fold quarters once. Both numbers double.',
       why:'Folding once doubles the parts and the shaded parts: 1/4 = 2/8.'},
     {c:'shr-equal',q:'Can one half of an apple be bigger than the other half?',
-      opts:['No: halves are equal',{t:'Yes, one is the bigger half',m:'shr-halfbig'},'Only if it is a big apple'],a:0,
+      opts:['No, they must be equal',{t:'Yes, one is the bigger half',m:'shr-halfbig'},'Only if it is a big apple'],a:0,
       why:'Halves are two EQUAL parts. If one is bigger, they are not halves.'}
   ],
 

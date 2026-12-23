@@ -205,8 +205,8 @@ NEXT.episode({
       ask:{type:'num',q:'What is p?',a:10,min:0,max:20,step:1,wrong:{'2':'sol-subadd'},hint:'Undo the − 4: add 4 to both sides.',why:'Add 4 to both sides: 6 + 4 = 10. Check: 10 − 4 = 6.'}}
   ],
   turn:[
-    {type:'teach',c:'sol-undo',q:'Nibs says: "k + 8 = 15. Do the same thing: add 8! k is 23. Squawk." What do you tell him?',
-      opts:['k is 7: take 8 from both sides',{t:'k is 23: add 8 again, the same step',m:'sol-sameop'},{t:'k is 15: take 8 from the left only',m:'sol-oneside'}],a:0,
+    {type:'teach',c:'sol-undo',q:'Nibs shows his working: "k + 8 = 15, so k = 15 + 8 = 23." Where is the slip?',
+      opts:['Take 8 from both sides: k is 7',{t:'No slip: same step, so k is 23',m:'sol-sameop'},{t:'Take 8 from the left only: k is 15',m:'sol-oneside'}],a:0,
       why:'The step is + 8, so the undo is − 8, done on BOTH sides: 15 − 8 = 7. Check: 7 + 8 = 15.'},
     {c:'sol-undo',q:'5n = 30. What is n?',
       opts:['6',{t:'25',m:'sol-timessub'},{t:'150',m:'sol-timesmult'}],a:0,
@@ -214,7 +214,7 @@ NEXT.episode({
     {type:'num',c:'sol-undo',q:'g − 7 = 8. What is g?',a:15,min:0,max:30,step:1,wrong:{'1':'sol-subadd'},hint:'Undo the − 7: add 7.',
       why:'Add 7 to both sides: g = 8 + 7 = 15. Check: 15 − 7 = 8.'},
     {c:'sol-check',q:'Juno writes 18 = 3w. Can you solve it with the letter on the right?',
-      opts:['Yes: w = 6',{t:'No: the letter must be on the left',m:'sol-equationanswer'},{t:'Yes: w = 15',m:'sol-timessub'}],a:0,
+      opts:['Yes: either side is fine, w = 6',{t:'No: the letter must be on the left',m:'sol-equationanswer'},{t:'Yes: take 3 from 18, w = 15',m:'sol-timessub'}],a:0,
       why:'Both sides are the same amount, so either side can come first. 18 ÷ 3 = 6. Check: 3 × 6 = 18.'},
     {type:'num',c:'sol-undo',transfer:true,q:'A plant grew 4 cm this week. Now it is 19 cm tall: h + 4 = 19. How tall was it before?',a:15,unit:'cm',min:0,max:30,step:1,wrong:{'23':'sol-sameop'},hint:'Undo the growing.',
       why:'Take 4 from both sides: h = 19 − 4 = 15 cm. Check: 15 + 4 = 19.'},
@@ -223,12 +223,24 @@ NEXT.episode({
     {type:'num',c:'sol-check',hard:true,q:'The pier lights: l = 3p + 1 for p lamp posts. How many lights for 12 posts?',a:37,min:0,max:40,step:1,wrong:{'39':'fml-orderops'},hint:'Put 12 in place of p. Times first.',
       why:'3 × 12 = 36, then + 1 for the gate star: 37.'}
   ],
+  more:[
+    {type:'num',c:'sol-undo',q:'Solve d − 9 = 16. What is d?',a:25,min:0,max:50,step:1,wrong:{'7':'sol-subadd'},hint:'Put the 9 back.',
+      why:'Add 9 to both sides: d = 16 + 9 = 25. Check: 25 − 9 = 16.'},
+    {c:'sol-undo',q:'7m = 42. What should you do to both sides to find m?',
+      opts:[{t:'Take 7 from both sides',m:'sol-timessub'},'Share both sides into 7',{t:'Times both sides by 7',m:'sol-timesmult'}],a:1,
+      why:'7m means 7 lots of m. Sharing into 7 undoes it: m = 42 ÷ 7 = 6.'},
+    {c:'sol-check',q:'Two clues are 11 = n + 4 and 2n = 14. Which is right?',
+      opts:['7 fits both, making 11 and 14',{t:'No number: 11 cannot come first',m:'sol-equationanswer'},'15 fits both: it is 11 + 4'],a:0,
+      why:'Put 7 back in: 7 + 4 = 11 and 2 × 7 = 14. The 11 may sit on either side of the equals sign.'},
+    {type:'num',c:'sol-check',q:'Dot thinks k is 8. To check, Dot puts 8 into 3k + 2. What number comes out?',a:26,min:0,max:60,step:1,hint:'Times first, then add 2.',
+      why:'Put 8 in place of k: 3 × 8 = 24, then 24 + 2 = 26.'}
+  ],
   recall:[
     {c:'fml-sub',q:'c = 4d. If d = 3, what is c?',
-      opts:['12',{t:'43: side by side',m:'fml-joindigit'},{t:'7: 4 + 3',m:'fml-add'}],a:0,
+      opts:['12: 4 × 3',{t:'43: side by side',m:'fml-joindigit'},{t:'7: 4 + 3',m:'fml-add'}],a:0,
       why:'4d means 4 × d. Put 3 in place of d: c = 4 × 3 = 12.'},
     {c:'fml-write',q:'Which formula says "legs are 4 times the dogs"?',
-      opts:['l = 4d',{t:'d = 4l: swapped round',m:'fml-swap'},{t:'l = 4 + d',m:'fml-add'}],a:0,
+      opts:['l = 4d: 4 for each dog',{t:'d = 4l: swapped round',m:'fml-swap'},{t:'l = 4 + d: add 4 on',m:'fml-add'}],a:0,
       why:'Legs are 4 times the dogs, so legs l = 4 × d, written l = 4d.'},
     {type:'num',c:'bal-solve',q:'A bag and 8 cherries balance 15 cherries. How many cherries are in the bag?',a:7,unit:'cherries',min:0,max:25,step:1,wrong:{'23':'bal-addall','15':'bal-bagall'},hint:'Take 8 off both sides.',
       why:'Take 8 off both sides: the bag is level with 15 − 8 = 7 cherries.'}

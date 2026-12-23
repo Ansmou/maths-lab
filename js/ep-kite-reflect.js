@@ -285,6 +285,18 @@ NEXT.episode({
       opts:['Back where it started',{t:'Twice as far from the line',m:'ref-double'},{t:'Slid across twice',m:'ref-slide'}],a:0,
       why:'The first flip sends it across. The second flip sends it straight back, the same distance.'}
   ],
+  more:[
+    {type:'num',c:'ref-mirror',q:'A paper boat is 7 squares tall. You reflect it in an upright mirror line. How tall is the reflection?',a:7,unit:'squares',min:0,max:20,step:1,wrong:{'14':'ref-size'},hint:'Does a mirror change the size?',
+      why:'A reflection is the same size as the shape, so it is 7 squares tall.'},
+    {c:'ref-mirror',q:'A fish faces to the right, towards an upright mirror line. Which way does the fish in the reflection face?',
+      opts:[{t:'To the right',m:'ref-slide'},{t:'Upside down',m:'ref-wrongway'},'To the left'],a:2,
+      why:'An upright mirror swaps left and right, so the reflected fish faces left.'},
+    {type:'num',c:'ref-line',q:'Corner K is at across 3. An upright mirror line stands at across 8. At what across number does the reflection of K land?',a:13,min:0,max:30,step:1,wrong:{'9':'ref-distance','18':'ref-double'},hint:'How far is K from the line? Go that far past it.',
+      why:'K is 8 − 3 = 5 squares from the line. 5 squares past it is 8 + 5 = 13.'},
+    {c:'ref-line',q:'Corner R is 6 squares from a mirror line. How far apart are R and its reflection?',
+      opts:['12 squares: 6 to the line and 6 past it',{t:'6 squares: the reflection is 6 away'},{t:'18 squares: 6 to the line and 12 past it',m:'ref-double'}],a:0,
+      why:'The reflection is 6 squares past the line. From R that is 6 + 6 = 12 squares.'}
+  ],
   recall:[
     {c:'sym-line',q:'How many lines of symmetry has a rectangle that is not a square?',
       opts:['2 lines',{t:'4 lines, with the corner folds',m:'sym-diagonal'},'1 line'],a:0,

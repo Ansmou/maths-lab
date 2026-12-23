@@ -200,8 +200,8 @@ NEXT.episode({
 
   turn:[
     {type:'teach',c:'vol-fill',uses:['volume'],
-      q:'Nibs says: “A tower 2 by 2 and 5 high beats a wall 4 by 5 and 1 high. It is taller! Squawk.” What do we teach him?',
-      opts:['Both hold 20 blocks',{t:'The tower wins: it is taller',m:'vol-tallest'},{t:'The wall wins: it is longer',m:'vol-longest'}],a:0,
+      q:'Nibs cannot decide. Squawk! A tower is 2 by 2 and 5 high. A wall is 4 by 5 and 1 high. Which has more blocks?',
+      opts:['They tie: each one has 20 blocks',{t:'The tower wins: it is taller',m:'vol-tallest'},{t:'The wall wins: it is longer',m:'vol-longest'}],a:0,
       why:'The tower has 2 × 2 = 4 blocks in a layer and 5 layers: 4 × 5 = 20. The wall has 4 × 5 = 20 blocks in its one layer: 20 × 1 = 20. Same volume.'},
     {type:'num',c:'vol-layers',q:'A sand wall has 5 blocks in each layer and 3 layers. How many blocks?',a:15,unit:'blocks',min:0,max:30,step:1,wrong:{'8':'vol-addsides','5':'vol-onelayer'},
       hint:'Count one layer, then add a layer at a time.',
@@ -210,7 +210,7 @@ NEXT.episode({
       hint:'One layer is 9 blocks. Is there a hidden one in the middle?',
       why:'One layer is 3 × 3 = 9, and there are 3 layers: 9 × 3 = 27. The block in the middle is hidden, but it still counts.'},
     {c:'vol-fill',uses:['cubic-centimetre'],q:'A box is filled with 1 cm cubes. Its volume is in...',
-      opts:['cm³',{t:'cm², square centimetres',m:'vol-units'},{t:'cm, centimetres',m:'vol-units'}],a:0,
+      opts:['cm³, cubic centimetres',{t:'cm², square centimetres',m:'vol-units'},{t:'cm, centimetres',m:'vol-units'}],a:0,
       why:'We fill the box with cubes, so the unit is cubic: cm³. Plain cm measures a line, and cm² measures a flat surface.'},
     {type:'order',c:'vol-layers',q:'Put the steps for counting a castle in order.',
       items:['Count the blocks in one layer','Count the layers','Multiply them','Write the unit'],
@@ -223,17 +223,30 @@ NEXT.episode({
       why:'Each layer has 10 bricks and there are 4 layers: 10 + 10 + 10 + 10 = 40 bricks.'}
   ],
 
+  more:[
+    {type:'num',c:'vol-fill',q:'A solid block is made of 1 cm cubes. You can see 20 of the cubes, and 7 more are hidden. What is its volume?',a:27,unit:'cm³',min:0,max:60,step:1,wrong:{'20':'vol-visible'},
+      why:'Hidden cubes fill space too: 20 + 7 = 27 cubes, so the volume is 27 cm³.'},
+    {c:'vol-fill',q:'30 cubes fill Box A. Box B is taller, but only 24 of the same cubes fill it. Which box has the bigger volume?',
+      opts:[{t:'Box B, as it is the taller one',m:'vol-tallest'},'They tie, as both boxes are full','Box A, as more cubes fill it'],a:2,
+      why:'Volume is how many cubes fill the box. 30 is more than 24, however tall the boxes are.'},
+    {type:'num',c:'vol-layers',q:'A block has 4 rows of 6 cubes in each layer, and 2 layers. How many cubes are there?',a:48,unit:'cubes',min:0,max:100,step:1,wrong:{'12':'vol-addsides','24':'vol-onelayer'},
+      why:'One layer is 4 × 6 = 24 cubes. There are 2 layers: 24 × 2 = 48.'},
+    {c:'vol-layers',q:'A box is 5 cm long, 2 cm wide and 3 cm high. Which sum counts the 1 cm cubes that fill it?',
+      opts:[{t:'5 + 2 + 3 = 10',m:'vol-addsides'},'5 × 2 × 3 = 30',{t:'5 × 2 = 10',m:'vol-onelayer'}],a:1,
+      why:'One layer is 5 × 2 = 10 cubes. There are 3 layers: 10 × 3 = 30.'}
+  ],
+
   recall:[
     {type:'num',c:'net-count',q:'A present is a cube. How many faces need wrapping paper?',a:6,unit:'faces',min:0,max:10,step:1,wrong:{'3':'net-countvisible','5':'net-lid'},
       why:'A cube has 6 faces: top, bottom, front, back and two sides. You can see only 3 at once, and the top is a face too.'},
     {c:'sym-line',q:'How many lines of symmetry does a square tile have?',
-      opts:['4',{t:'2, only up-down and across',m:'sym-onlytwo'},{t:'1, only one fold line'}],a:0,
+      opts:['4: two middle and two corner folds',{t:'2, only up-down and across',m:'sym-onlytwo'},{t:'1, only one fold line'}],a:0,
       why:'A square folds up-down, across, and along both corner lines. That is 4 lines.'},
     {c:'ang-turn',q:'How many right angles make a full turn?',
-      opts:['4',{t:'2, like a half turn',m:'ang-halfquarter'},{t:'3, like a triangle'}],a:0,
+      opts:['4, four quarters',{t:'2, like a half turn',m:'ang-halfquarter'},{t:'3, like a triangle'}],a:0,
       why:'A right angle is a quarter turn, 90°. Four quarter turns make a full turn of 360°.'},
     {c:'sqc-cube',q:'What is 4 cubed?',
-      opts:['64',{t:'12, because 4 × 3',m:'sqc-triple'},{t:'16, which is 4 squared'}],a:0,
+      opts:['64, from 4 × 4 × 4',{t:'12, because 4 × 3',m:'sqc-triple'},{t:'16, which is 4 squared'}],a:0,
       why:'Cubed means 4 × 4 × 4. 4 × 4 = 16, and 16 × 4 = 64.'}
   ],
 

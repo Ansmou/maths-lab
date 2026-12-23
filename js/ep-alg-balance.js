@@ -205,9 +205,9 @@ NEXT.episode({
         why:'Take 2 off both sides: 11 − 2 = 9.'}}
   ],
   turn:[
-    {type:'teach',c:'bal-same',q:'Nibs says: "I took 5 cherries off the left side only. Still level! Squawk." What do you tell him?',
-      opts:['No: it tips. Take 5 off both sides',{t:'Yes: it stays level, as a bag is so light',m:'bal-oneside'},{t:'Fix it by adding 5 to the right',m:'bal-addside'}],a:0,
-      why:'The left lost 5 cherries of weight and the right lost none, so the left goes up. To stay level, take 5 off both sides.'},
+    {type:'teach',c:'bal-same',q:'Nibs says: "Take 5 cherries off the left side only, and a level tray tips. Squawk!" Pip says it stays level. Who is right?',
+      opts:['Nibs: only one side lost weight',{t:'Pip: 5 cherries are too few to matter',m:'bal-oneside'},{t:'Nibs: so add 5 to the right to fix it',m:'bal-addside'}],a:0,
+      why:'Nibs is right. The left lost 5 cherries of weight and the right lost none, so the left goes up. To stay level, take 5 off both sides.'},
     {type:'num',c:'bal-solve',q:'A bag and 6 sugar cubes balance 13 sugar cubes. How many cubes are in the bag?',a:7,unit:'cubes',min:0,max:25,step:1,wrong:{'19':'bal-addall','13':'bal-bagall'},hint:'Take 6 off both sides.',
       why:'Take 6 off both sides. The bag is alone, and 13 − 6 = 7.'},
     {c:'bal-same',q:'Left: a bag and 2 buns (3 things). Right: 9 buns. The tray is level. What does that tell you?',
@@ -223,6 +223,18 @@ NEXT.episode({
       why:'Take 4 off both sides. The tin is alone, and 13 − 4 = 9.'},
     {type:'num',c:'bal-solve',hard:true,q:'Two same bags and 4 cherries balance 16 cherries. How many cherries are in each bag?',a:6,unit:'cherries',min:0,max:20,step:1,wrong:{'12':'bal-twobags'},hint:'Take the 4 loose cherries off both sides first.',
       why:'Take 4 off both sides: two bags balance 12. Share 12 between 2 bags: 6 each.'}
+  ],
+  more:[
+    {c:'bal-same',q:'Juno’s tray is level. Which move keeps it level?',
+      opts:[{t:'Add 6 grapes to the left only',m:'bal-oneside'},{t:'Add 6 left, take 6 off the right',m:'bal-addside'},'Add 6 grapes to each of the sides'],a:2,
+      why:'Adding the same to both sides keeps the weights matching. Changing just one side, or both in different ways, tips the tray.'},
+    {type:'num',c:'bal-same',q:'A tray is level and all the shells weigh the same. The left has 8 shells and then 5 more. The right has only shells. How many are on the right?',a:13,unit:'shells',min:0,max:30,step:1,
+      why:'Level means both sides weigh the same. The left has 8 + 5 = 13 shells, so the right has 13 too.'},
+    {type:'num',c:'bal-solve',q:'A jar and 9 shells balance 24 shells. The shells all weigh the same. How many shells does the jar weigh as much as?',a:15,unit:'shells',min:0,max:40,step:1,wrong:{'33':'bal-addall','24':'bal-bagall'},hint:'Take 9 off both sides.',
+      why:'Take 9 shells off both sides. The jar is alone, and 24 − 9 = 15.'},
+    {c:'bal-solve',q:'A bag and 8 marbles balance 20 marbles. How do you find what the bag holds?',
+      opts:[{t:'Add the 8 marbles on to the 20',m:'bal-addall'},'Take 8 loose marbles off both sides',{t:'Say the bag holds all 20 marbles',m:'bal-bagall'}],a:1,
+      why:'Take 8 off both sides so the bag is alone. It balances 20 − 8 = 12 marbles.'}
   ],
   recall:[
     {c:'fnm-inverse',q:'What undoes "− 6"?',

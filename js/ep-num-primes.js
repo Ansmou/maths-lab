@@ -205,10 +205,10 @@ NEXT.episode({
 
   turn:[
     {type:'teach',c:'pri-prime',uses:['prime-number'],
-      q:'Nibs says: "9 is odd, so 9 is prime! Squawk." What do you tell him?',
+      q:'Nibs cannot decide. “9 is odd. So is 9 prime, or not? Squawk.” Help him.',
       opts:['9 makes a 3 by 3 square too, so it is not prime',
-            {t:'Right, Nibs. Odd numbers are always prime, like 9',m:'pri-oddprime'},
-            'No, Nibs. Only numbers that are even are prime'],
+            {t:'It is prime, because odd numbers are always prime',m:'pri-oddprime'},
+            'It is not prime: only even numbers can be prime'],
       a:0,
       why:'9 tiles make 1 row of 9 and also 3 rows of 3, so 9 has three factors: 1, 3 and 9. A prime has exactly two, so 9 is not prime.'},
     {type:'num',c:'pri-factor',uses:['factor'],
@@ -224,12 +224,12 @@ NEXT.episode({
       a:0,
       why:'11 tiles can only lie as 1 row of 11, so its factors are 1 and 11. 1 has only one factor. 15 makes 3 rows of 5, and 12 makes three rectangles.'},
     {type:'teach',c:'pri-factor',uses:['factor'],
-      q:'Nibs counts 6, 12, 18, 24 and says: "These are the factors of 6! Squawk." What do you tell him?',
+      q:'Nibs asks: “Which numbers are the factors of 6? Squawk.” What do you tell him?',
       opts:['Factors are the rows that fit 6 tiles: 1, 2, 3 and 6',
-            {t:'He is right: factors are the numbers in the 6 times table',m:'pri-factormultiple'},
-            {t:'Only 2 and 3 are factors, because 1 and 6 do not count',m:'pri-forgetone'}],
+            {t:'The 6 times table: 6, 12, 18, 24 and lots more',m:'pri-factormultiple'},
+            {t:'Only 2 and 3, because 1 and 6 do not count here',m:'pri-forgetone'}],
       a:0,
-      why:'6 tiles can make 1 row of 6, 2 rows of 3, 3 rows of 2 and 6 rows of 1. So the factors of 6 are 1, 2, 3 and 6. Nibs counted the 6 times table instead.'},
+      why:'6 tiles can make 1 row of 6, 2 rows of 3, 3 rows of 2 and 6 rows of 1. So the factors of 6 are 1, 2, 3 and 6. The numbers 6, 12, 18 and 24 are the 6 times table instead.'},
     {c:'pri-prime',uses:['prime-number'],
       q:'Is 2 a prime number?',
       opts:['Yes. Its only factors are 1 and 2',
@@ -246,6 +246,18 @@ NEXT.episode({
       why:'12 = 2 × 6, but 6 is not prime, and 6 = 2 × 3. So 12 = 2 × 2 × 3. All three are prime. We never use 1, because it is not prime.'}
   ],
 
+  more:[
+    {type:'num',c:'pri-factor',q:'You have 16 tiles. Count every number of rows that makes a neat rectangle. How many factors does 16 have?',a:5,unit:'factors',min:0,max:12,step:1,
+      why:'The factors of 16 are 1, 2, 4, 8 and 16. That is 5 factors.'},
+    {c:'pri-factor',q:'Which list shows all the factors of 8?',
+      opts:[{t:'2 and 4, no others',m:'pri-forgetone'},'1, 2, 4 and 8',{t:'8, 16 and 24',m:'pri-factormultiple'}],a:1,
+      why:'8 tiles make neat rectangles with 1, 2, 4 or 8 rows. The end factors 1 and 8 count too.'},
+    {c:'pri-prime',q:'Which pile of tiles can make only one rectangle, a single line?',
+      opts:['17 tiles',{t:'21 tiles',m:'pri-oddprime'},{t:'25 tiles',m:'pri-oddprime'}],a:0,
+      why:'17 has only two factors, 1 and 17. 21 makes 3 rows of 7, and 25 makes 5 rows of 5.'},
+    {type:'num',c:'pri-prime',q:'How many prime numbers are there from 1 to 10?',a:4,unit:'primes',min:0,max:10,step:1,wrong:{'5':'pri-oneprime','3':'pri-twonot'},
+      why:'The primes are 2, 3, 5 and 7. That makes 4. The number 1 is not prime.'}
+  ],
   recall:[
     {c:'plv-groups',
       q:'Mia packs shells into bags of 10. She has 4 full bags and 6 loose shells. How many shells is that?',

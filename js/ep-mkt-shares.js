@@ -38,7 +38,7 @@ NEXT.misc({id:'shr-unequal',c:'shr-equal',
   parent:'Your child thinks any 4 pieces are quarters, even when the pieces are different sizes.',
   talk:'Cut a sandwich into 4 uneven pieces. Ask: are these quarters? Could you swap one for another and still be fair?'});
 NEXT.misc({id:'shr-bigger',c:'shr-more',
-  kid:'The bottom number says how many pieces. More pieces from the same pie means each piece is smaller, so 1/8 is smaller than 1/4.',
+  kid:'Share one pie between more people and each slice shrinks. More pieces means smaller pieces, so 1/8 is smaller than 1/4.',
   parent:'Your child thinks 1/8 is bigger than 1/4 because 8 is a bigger number than 4.',
   talk:'Ask: would you rather share a cake with 2 people or with 8? Who gets the bigger slice?'});
 NEXT.misc({id:'shr-topbottom',c:'shr-equal',
@@ -50,7 +50,7 @@ NEXT.misc({id:'shr-shadedleft',c:'shr-equal',
   parent:'Your child names the part that was left over instead of the part that was asked about (3 eaten of 8 becomes 5/8).',
   talk:'Ask: a pizza has 8 slices and you eat 3. What fraction did you eat? What fraction is left?'});
 NEXT.misc({id:'shr-outof',c:'shr-equal',
-  kid:'The bottom number is ALL the equal parts in the whole, not just the parts left. 3 eaten and 5 left is 3/8, because the whole is 8 parts.',
+  kid:'3 eaten and 5 left is 3/8, because the whole is 8 parts. The bottom number counts ALL the equal parts, not just those left.',
   parent:'Your child writes one part over the other part (3 eaten, 5 left becomes 3/5) instead of over the whole.',
   talk:'Ask: how many pieces were there at the start? That is the bottom number.'});
 NEXT.misc({id:'shr-halfbig',c:'shr-equal',
@@ -275,11 +275,11 @@ NEXT.episode({
 
   turn:[
     {type:'teach',c:'shr-equal',uses:['fraction'],
-      q:'Nibs says: “I cut the pie into 4 pieces, so mine is a quarter. Even the big one! Squawk.” What do we teach him?',
-      opts:['Quarters must be 4 EQUAL parts',{t:'He is right: any 4 pieces are quarters',m:'shr-unequal'},'No: the big one is a half, not a quarter'],a:0,
-      why:'A quarter is one of 4 EQUAL parts. If the pieces are different sizes, none of them is a quarter.'},
+      q:'Nibs asks: “I cut a pie into 4 pieces, big and small. Is each one a quarter? Squawk.” What do you tell him?',
+      opts:['No: quarters must all be EQUAL',{t:'Yes: any 4 pieces of a pie are quarters',m:'shr-unequal'},'No: the biggest piece is always a half'],a:0,
+      why:'A quarter is one of 4 EQUAL parts. If the pieces are different sizes, they cannot all be quarters.'},
     {c:'shr-more',q:'Which slice of the same pie is bigger: 1/4 or 1/8?',
-      opts:['1/4',{t:'1/8, because 8 is bigger',m:'shr-bigger'},'They are the same size'],a:0,
+      opts:['1/4: fewer slices, so bigger ones',{t:'1/8, because 8 is bigger',m:'shr-bigger'},'They are the same size'],a:0,
       why:'Cutting a pie for 8 makes smaller slices than cutting it for 4. So a quarter is bigger than an eighth.'},
     {c:'shr-equal',q:'Pip wants “the bigger half” of a pie. What do we tell him?',
       opts:['Halves are equal: no bigger half',{t:'The bigger half, if you cut it well',m:'shr-halfbig'},{t:'Any 2 pieces are halves, even a tiny one',m:'shr-unequal'}],a:0,
@@ -295,16 +295,28 @@ NEXT.episode({
       why:'1/4 of 12 is 3. Three shares: 3 + 3 + 3 = 9.'},
     /* transfer: the same idea in a new, everyday place ("New situation!") */
     {c:'shr-equal',transfer:true,q:'A pizza is cut into 8 equal slices. You eat 3. What fraction did you eat?',
-      opts:['3/8',{t:'3/5, 3 eaten and 5 left',m:'shr-outof'},{t:'5/8, the part I did not eat',m:'shr-shadedleft'}],a:0,
+      opts:['3/8, 3 of the 8 slices',{t:'3/5, 3 eaten and 5 left',m:'shr-outof'},{t:'5/8, the part I did not eat',m:'shr-shadedleft'}],a:0,
       why:'The pizza is 8 equal slices, so the bottom number is 8. You ate 3 of them, so the top number is 3: 3/8.'}
   ],
 
+  more:[
+    {type:'num',c:'shr-equal',q:'What is 2/5 of 20 cherries?',a:8,unit:'cherries',min:0,max:20,step:1,wrong:{'4':'shr-unit'},
+      why:'1/5 of 20 is 4, because 20 makes 5 equal piles of 4. Two piles are 4 + 4 = 8.'},
+    {c:'shr-equal',q:'A ribbon is cut into 6 equal pieces. Juno takes 5 of them. What fraction of the ribbon does Juno have?',
+      opts:[{t:'5/1: Juno has 5 and 1 is left',m:'shr-outof'},'5/6: Juno has 5 of the 6 parts',{t:'1/6: the piece left on the table',m:'shr-shadedleft'}],a:1,
+      why:'The ribbon has 6 equal parts, so the bottom number is 6. Juno has 5 of them: 5/6.'},
+    {c:'shr-more',q:'The same cake can be cut into 3, 6 or 10 equal pieces. Which way gives the biggest piece?',
+      opts:['Cutting into 3: the fewest pieces',{t:'Cutting into 10: the biggest number',m:'shr-bigger'},{t:'All the same: it is the same cake'}],a:0,
+      why:'The fewer equal pieces you cut, the bigger each one is. So 1/3 is bigger than 1/6 or 1/10.'},
+    {type:'num',c:'shr-more',q:'24 plums are shared equally. How many more plums does each person get with 3 people than with 6 people?',a:4,unit:'plums',min:0,max:24,step:1,
+      why:'With 3 people each gets 8 plums. With 6 people each gets 4. 8 − 4 = 4 more.'}
+  ],
   recall:[
     {c:'plv-zero',q:'A crate holds 10 cups and a cup holds 10 shells. Pip has 3 crates, 0 cups and 4 loose shells. How many shells is that?',
-      opts:['304',{t:'34, the zero is not needed',m:'plv-dropzero'},{t:'3004, written as I hear it',m:'plv-chunks'}],a:0,
+      opts:['304, with zero for no tens',{t:'34, the zero is not needed',m:'plv-dropzero'},{t:'3004, written as I hear it',m:'plv-chunks'}],a:0,
       why:'3 crates are 300 shells, 0 cups are 0, and 4 loose shells are 4. The zero holds the empty tens place: 304.'},
     {c:'pri-factor',q:'Which of these is a factor of 12? (A factor is a number that makes neat equal rows.)',
-      opts:['4',{t:'24, it is in the 12 times table',m:'pri-factormultiple'},'5, it is smaller than 12'],a:0,
+      opts:['4, as 3 rows of 4 make 12',{t:'24, it is in the 12 times table',m:'pri-factormultiple'},'5, it is smaller than 12'],a:0,
       why:'12 makes 3 neat rows of 4, so 4 is a factor. 24 is a multiple of 12, not a factor, and 12 cannot make equal rows of 5.'},
     {type:'num',c:'ops-order',q:'Work out 3 + 2 × 5.',a:13,min:0,max:30,step:1,wrong:{'25':'ops-ltr'},
       hint:'Which job ranks higher, + or ×?',

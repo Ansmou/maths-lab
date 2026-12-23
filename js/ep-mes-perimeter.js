@@ -214,6 +214,19 @@ NEXT.episode({
       why:'20 + 10 + 20 + 10 = 60 cm. Adding 20 + 10 gives only 30, which is half way round.'}
   ],
 
+  more:[
+    {type:'num',c:'per-around',q:'A pen for crabs has three sides: 7 m, 5 m and 6 m. How much rope goes all the way round it?',a:18,unit:'m',min:0,max:50,step:1,
+      why:'Perimeter means all the way round, so add every side: 7 + 5 + 6 = 18 m.'},
+    {c:'per-around',q:'A plot has four sides: 6 m, 3 m, 5 m and 4 m. Which sum gives its perimeter?',
+      opts:[{t:'6 + 3 + 5 = 14 m',m:'per-threesides'},{t:'6 × 4 = 24 m',m:'per-area'},'6 + 3 + 5 + 4 = 18 m'],a:2,
+      why:'Walk all the way round and add all four sides: 6 + 3 + 5 + 4 = 18 m.'},
+    {type:'num',c:'per-rectangle',q:'A rectangular garden is 9 m long and 4 m wide. What is its perimeter?',a:26,unit:'m',min:0,max:60,step:1,wrong:{'13':'per-twosides'},
+      why:'Length plus width is 9 + 4 = 13. Double it for the other two sides: 26 m.'},
+    {c:'per-rectangle',q:'One fence is 5 m by 4 m. Another is 8 m by 1 m. Which one needs more rope?',
+      opts:['They tie: each one needs 18 m',{t:'8 m by 1 m, as it is the longer',m:'per-longest'},'5 m by 4 m, as it is wider'],a:0,
+      why:'5 + 4 + 5 + 4 = 18 m, and 8 + 1 + 8 + 1 = 18 m. Different shapes can have the same perimeter.'}
+  ],
+
   recall:[
     {type:'num',c:'unt-convert',q:'A ribbon is 4 cm long. How many millimetres is that?',a:40,unit:'mm',min:0,max:400,step:10,wrong:{'400':'unt-cm-mm'},
       why:'There are 10 mm in each centimetre. 4 lots of 10 make 40 mm.'},
