@@ -22,10 +22,9 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔦</text></svg>">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="fonts/quicksand.css?v=20261223024548">
-<link rel="stylesheet" href="css/story.css?v=20261223024548">
 </head>
 <body>
+<style data-shell>html,body{margin:0;background:#ffe3c0}.opening{max-width:420px;margin:0 auto;padding:24vh 24px 0;text-align:center;font:600 18px/1.5 Quicksand,'Segoe UI',system-ui,sans-serif;color:#3a2418}.opening b{display:block;font-size:24px;line-height:1.2;margin:0 0 6px}.opening p{margin:0 0 12px}.opening .opRow{height:14px;border:3px solid #8a5530;border-radius:99px;background:#fff6e6;overflow:hidden}.opening .opRow i{display:block;height:100%;width:4%;background:#ffb64d}.opening button{font:inherit;font-weight:700;min-height:48px;padding:8px 24px;border:3px solid #8a5530;border-radius:99px;background:#ffb64d;color:#3a2418;cursor:pointer}.opening.part{position:fixed;left:0;right:0;bottom:0;z-index:80;max-width:none;padding:12px 16px;background:#fff3c4;border-top:4px solid #c98a22}</style>
 <noscript data-shell>
 <style>html,body{height:auto;overflow:auto}#stage{display:none}.nojs{max-width:640px;margin:0 auto;padding:32px 20px;line-height:1.6}</style>
 <div class="nojs">
@@ -36,68 +35,85 @@
 </div>
 </noscript>
 <div id="stage">
-  <div id="screen"></div>
+  <div id="screen" role="main"><div class="opening" id="opening"><b>Maths Lab</b><p>Opening the stories. The first time can take a moment.</p><div class="opRow" aria-hidden="true"><i id="opBar"></i></div></div></div>
   <div id="sheetOv" class="sheetOv" hidden></div>
   <div id="toast" role="status" aria-live="polite"></div>
 </div>
+<script data-shell>/* The opening screen: it is painted before the styles and scripts below arrive, so a slow phone never shows an empty page. The bar grows with
+each script. If a file does not arrive, it says so and offers another try. The app replaces it when it starts (engine.js). */
+(function(){
+  var d=document,n=0,bad=0,all=55;
+  function isJs(e){var t=e.target;return !!(t&&t.tagName==='SCRIPT'&&t.src);}
+  d.addEventListener('load',function(e){if(!isJs(e))return;n++;var b=d.getElementById('opBar');if(b)b.style.width=Math.min(100,Math.max(4,Math.round(100*n/all)))+'%';},true);
+  d.addEventListener('error',function(e){if(isJs(e))bad++;},true);
+  window.addEventListener('load',function(){
+    var o=d.getElementById('opening'),part=!o;
+    if(!o){if(!bad)return;o=d.createElement('div');o.id='opening';o.className='opening part';d.getElementById('stage').appendChild(o);}
+    o.setAttribute('role','alert');
+    o.innerHTML=(part?'<p>Some stories did not arrive.':'<b>This page did not load fully</b><p>')+' Check the internet, then try again. Saved progress is safe.'+(part?'':' If this keeps happening, this browser may be too old.')+'</p><button type="button">Try again</button>'+(part?' <button type="button">Not now</button>':'');
+    var b=o.querySelectorAll('button');b[0].onclick=function(){location.reload();};if(b[1])b[1].onclick=function(){o.parentNode.removeChild(o);};
+  });
+})();</script>
+<link rel="stylesheet" data-shell href="fonts/quicksand.css?v=20261224171753">
+<link rel="stylesheet" data-shell href="css/story.css?v=20261224171753">
 <!-- engine: order matters. pack first; art-pack after art; toykit after brain; episodes after engine, in story order; start last -->
-<script src="js/pack.js?v=20261223024548"></script>
-<script src="js/core.js?v=20261223024548"></script>
-<script src="js/simlib.js?v=20261223024548"></script>
-<script src="js/art.js?v=20261223024548"></script>
-<script src="js/art-pack.js?v=20261223024548"></script>
-<script src="js/sfx.js?v=20261223024548"></script>
-<script src="js/brain.js?v=20261223024548"></script>
-<script src="js/toykit.js?v=20261223024548"></script>
-<script src="js/engine.js?v=20261223024548"></script>
+<script src="js/pack.js?v=20261224171753"></script>
+<script src="js/core.js?v=20261224171753"></script>
+<script src="js/simlib.js?v=20261224171753"></script>
+<script src="js/art.js?v=20261224171753"></script>
+<script src="js/art-pack.js?v=20261224171753"></script>
+<script src="js/sfx.js?v=20261224171753"></script>
+<script src="js/brain.js?v=20261224171753"></script>
+<script src="js/toykit.js?v=20261224171753"></script>
+<script src="js/engine.js?v=20261224171753"></script>
 <!-- EPISODES:START (one tag per chapter, in story order; every tag needs ?v=) -->
-<script src="js/ep-num-place.js?v=20261223024548"></script>
-<script src="js/ep-num-primes.js?v=20261223024548"></script>
-<script src="js/ep-num-squares.js?v=20261223024548"></script>
-<script src="js/ep-num-multiples.js?v=20261223024548"></script>
-<script src="js/ep-num-negatives.js?v=20261223024548"></script>
-<script src="js/ep-num-order.js?v=20261223024548"></script>
-<script src="js/ep-mkt-shares.js?v=20261223024548"></script>
-<script src="js/ep-mkt-equivalent.js?v=20261223024548"></script>
-<script src="js/ep-mkt-decimals.js?v=20261223024548"></script>
-<script src="js/ep-mkt-compare.js?v=20261223024548"></script>
-<script src="js/ep-mkt-hundred.js?v=20261223024548"></script>
-<script src="js/ep-mkt-rounding.js?v=20261223024548"></script>
-<script src="js/ep-mes-units.js?v=20261223024548"></script>
-<script src="js/ep-mes-perimeter.js?v=20261223024548"></script>
-<script src="js/ep-mes-area.js?v=20261223024548"></script>
-<script src="js/ep-mes-angles.js?v=20261223024548"></script>
-<script src="js/ep-mes-symmetry.js?v=20261223024548"></script>
-<script src="js/ep-mes-nets.js?v=20261223024548"></script>
-<script src="js/ep-mes-volume.js?v=20261223024548"></script>
-<script src="js/ep-fair-tally.js?v=20261223024548"></script>
-<script src="js/ep-fair-venn.js?v=20261223024548"></script>
-<script src="js/ep-fair-likely.js?v=20261223024548"></script>
-<script src="js/ep-fair-prob.js?v=20261223024548"></script>
-<script src="js/ep-fair-averages.js?v=20261223024548"></script>
-<script src="js/ep-fair-dice.js?v=20261223024548"></script>
-<script src="js/ep-gr-map.js?v=20261223024548"></script>
-<script src="js/ep-gr-quadrants.js?v=20261223024548"></script>
-<script src="js/ep-gr-time.js?v=20261223024548"></script>
-<script src="js/ep-gr-height.js?v=20261223024548"></script>
-<script src="js/ep-gr-convert.js?v=20261223024548"></script>
-<script src="js/ep-gr-journey.js?v=20261223024548"></script>
-<script src="js/ep-alg-patterns.js?v=20261223024548"></script>
-<script src="js/ep-alg-ratio.js?v=20261223024548"></script>
-<script src="js/ep-alg-mystery.js?v=20261223024548"></script>
-<script src="js/ep-alg-machines.js?v=20261223024548"></script>
-<script src="js/ep-alg-balance.js?v=20261223024548"></script>
-<script src="js/ep-alg-letters.js?v=20261223024548"></script>
-<script src="js/ep-alg-formula.js?v=20261223024548"></script>
-<script src="js/ep-alg-solve.js?v=20261223024548"></script>
-<script src="js/ep-kite-reflect.js?v=20261223024548"></script>
-<script src="js/ep-kite-move.js?v=20261223024548"></script>
-<script src="js/ep-kite-angles.js?v=20261223024548"></script>
-<script src="js/ep-kite-enlarge.js?v=20261223024548"></script>
-<script src="js/ep-kite-bearings.js?v=20261223024548"></script>
-<script src="js/ep-kite-pythagoras.js?v=20261223024548"></script>
+<script src="js/ep-num-place.js?v=20261224171753"></script>
+<script src="js/ep-num-primes.js?v=20261224171753"></script>
+<script src="js/ep-num-squares.js?v=20261224171753"></script>
+<script src="js/ep-num-multiples.js?v=20261224171753"></script>
+<script src="js/ep-num-negatives.js?v=20261224171753"></script>
+<script src="js/ep-num-order.js?v=20261224171753"></script>
+<script src="js/ep-mkt-shares.js?v=20261224171753"></script>
+<script src="js/ep-mkt-equivalent.js?v=20261224171753"></script>
+<script src="js/ep-mkt-decimals.js?v=20261224171753"></script>
+<script src="js/ep-mkt-compare.js?v=20261224171753"></script>
+<script src="js/ep-mkt-hundred.js?v=20261224171753"></script>
+<script src="js/ep-mkt-rounding.js?v=20261224171753"></script>
+<script src="js/ep-mes-units.js?v=20261224171753"></script>
+<script src="js/ep-mes-perimeter.js?v=20261224171753"></script>
+<script src="js/ep-mes-area.js?v=20261224171753"></script>
+<script src="js/ep-mes-angles.js?v=20261224171753"></script>
+<script src="js/ep-mes-symmetry.js?v=20261224171753"></script>
+<script src="js/ep-mes-nets.js?v=20261224171753"></script>
+<script src="js/ep-mes-volume.js?v=20261224171753"></script>
+<script src="js/ep-fair-tally.js?v=20261224171753"></script>
+<script src="js/ep-fair-venn.js?v=20261224171753"></script>
+<script src="js/ep-fair-likely.js?v=20261224171753"></script>
+<script src="js/ep-fair-prob.js?v=20261224171753"></script>
+<script src="js/ep-fair-averages.js?v=20261224171753"></script>
+<script src="js/ep-fair-dice.js?v=20261224171753"></script>
+<script src="js/ep-gr-map.js?v=20261224171753"></script>
+<script src="js/ep-gr-quadrants.js?v=20261224171753"></script>
+<script src="js/ep-gr-time.js?v=20261224171753"></script>
+<script src="js/ep-gr-height.js?v=20261224171753"></script>
+<script src="js/ep-gr-convert.js?v=20261224171753"></script>
+<script src="js/ep-gr-journey.js?v=20261224171753"></script>
+<script src="js/ep-alg-patterns.js?v=20261224171753"></script>
+<script src="js/ep-alg-ratio.js?v=20261224171753"></script>
+<script src="js/ep-alg-mystery.js?v=20261224171753"></script>
+<script src="js/ep-alg-machines.js?v=20261224171753"></script>
+<script src="js/ep-alg-balance.js?v=20261224171753"></script>
+<script src="js/ep-alg-letters.js?v=20261224171753"></script>
+<script src="js/ep-alg-formula.js?v=20261224171753"></script>
+<script src="js/ep-alg-solve.js?v=20261224171753"></script>
+<script src="js/ep-kite-reflect.js?v=20261224171753"></script>
+<script src="js/ep-kite-move.js?v=20261224171753"></script>
+<script src="js/ep-kite-angles.js?v=20261224171753"></script>
+<script src="js/ep-kite-enlarge.js?v=20261224171753"></script>
+<script src="js/ep-kite-bearings.js?v=20261224171753"></script>
+<script src="js/ep-kite-pythagoras.js?v=20261224171753"></script>
 <!-- EPISODES:END -->
-<script src="js/start.js?v=20261223024548"></script>
+<script src="js/start.js?v=20261224171753"></script>
 <script data-shell>/* Offline copy (sw.js). The app never depends on this: any failure here is ignored.
 On localhost it stays off unless the address has ?offline=1, so edited files always show while working on a lab. */
 try{(function(){
