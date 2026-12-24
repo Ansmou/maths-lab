@@ -247,7 +247,7 @@ NEXT.episode({
   ],
   gadget:{id:'recipe-key',name:'Recipe Key',line:'One number fits every clue. Five spoons of honey, not a drop more.'},
   next:{beats:[
-    {who:'narrator',scene:'pier',sky:'dusk',say:'Four o’clock. Lamps glow in the snowy dusk. Judge Hector tastes a snow bun and blows his whistle: Madame Crumb wins!'},
+    {who:'narrator',scene:'pier',sky:'dusk',say:'The contest lasts till evening. Lamps glow in the snowy dusk. Judge Hector tastes a snow bun and blows his whistle: Madame Crumb wins!'},
     {who:'crumb',face:'cheer',say:'Five spoons of honey! Thank you, my little dumplings. La la la!'},
     {who:'juno',face:'smug',say:'One mystery left. Three-toed footprints. An orange smudge, very low down. Someone peeked every night...'},
     {who:'nibs',face:'worry',say:'I only wanted to see if snow buns have fish inside. They do not. Squawk.'},
@@ -258,6 +258,6 @@ NEXT.episode({
     {who:'dot',face:'happy',say:'A flipped kite in the snow. Interesting! Tomorrow we find Ottoline.'},
     {who:'nibs',face:'smug',say:'Chips? Squawk.'},
     {who:'juno',face:'smug',say:'Fish, Nibs. And a fish-shaped bun.'}
-  ],teaser:'Coming soon: The Kite Festival'}
+  ],teaser:'Next: The Kite Festival'}
 });
 })();

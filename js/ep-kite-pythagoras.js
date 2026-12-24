@@ -16,8 +16,8 @@ PL.word({id:'pythagoras-theorem',w:'Pythagoras’ theorem',say:'py-THAG-or-us TH
 
 NEXT.concept({id:'pyt-squares',name:'Squares on a right-angled triangle',world:'kites',room:'7.6',
   sum:'On a triangle with a right angle, the square on the longest side holds as many small squares as the other two squares together: 16 + 9 = 25. It works only when there is a right angle.',
-  dinner:'A triangle has short sides of 3 and 4 squares. How many tiles fill each small square? How many fill the big one?',
-  home:'Cut out squares of paper with sides 3 and 4, and tile a square with a side of 5. Count the tiles in all three squares.'});
+  dinner:'A right-angled triangle has short sides of 3 and 4 squares. How many tiles fill each small square? How many fill the big one?',
+  home:'On squared paper, cut out a 3 by 3 square and a 4 by 4 square. Cut both into single tiles. Do they fill a 5 by 5 square exactly?'});
 NEXT.concept({id:'pyt-side',name:'Finding the longest side',world:'kites',room:'7.6',
   sum:'To find the longest side: square each short side, add the squares, then find the side of that big square. 25 gives 5, because 5 × 5 = 25.',
   dinner:'The big square holds 100 tiles. How long is its side? Which number times itself makes 100?',
@@ -36,7 +36,7 @@ NEXT.misc({id:'pyt-anytri',c:'pyt-squares',
   parent:'Children apply Pythagoras’ theorem to any triangle, not only right-angled ones.',
   talk:'Ask: how can you check that a corner is square before you use the squares trick?'});
 NEXT.misc({id:'pyt-hyp',c:'pyt-squares',
-  kid:'The hypotenuse is not the bottom side. It is the side opposite the right angle, and it is the longest one.',
+  kid:'The hypotenuse is not always the bottom side. It is the side opposite the right angle, and it is the longest one.',
   parent:'Children pick the bottom (or any short) side as the hypotenuse instead of the side opposite the right angle.',
   talk:'Ask: stand the triangle on a different side. Which side is still opposite the square corner?'});
 NEXT.misc({id:'pyt-noroot',c:'pyt-side',

@@ -220,13 +220,13 @@ NEXT.episode({
     }},
     {who:'narrator',say:'Big or small, fat or thin, with a square corner or without: every triangle in the toy gives the same answer. The three corners fill a straight line, a half turn.'},
     {who:'dot',face:'think',say:'We measure a turn in {{degree|degrees}}, written °. A full turn is 360°, a half turn is 180° and a quarter turn is 90°. So the corners of every triangle make 180°.'},
-    {who:'juno',face:'smug',say:'The Comet triangle gave 40° + 110° + 30° = 180°. The same sum as the thin one, 20° + 20° + 140°. When one corner grows, the others must shrink.'},
+    {who:'juno',face:'smug',say:'The Comet triangle gave 40° + 110° + 30° = 180°. The same sum as the thin one, 20° + 20° + 140°. When one corner grows, the other two together must shrink.'},
     {who:'pip',face:'wow',say:'Wait, wait, wait! Then angles on a straight line make 180° too! And angles all the way round a point must make a full turn: 360°!'},
     {who:'dot',face:'happy',say:'Exactly. Now Ottoline’s kite shape has four straight sides: a {{quadrilateral}}. Cut it from top to bottom and you get two triangles: 180° + 180° = 360°.'},
     {who:'narrator',say:'With the kite shape switched on, its four corners meet round a point. 80° + 110° + 60° + 110° = 360°, a full circle.'}
   ],
   why:[
-    {q:'But WHY do the corners of every triangle make a straight line?',a:'Try the toy: fat, thin, big or small, the three corners fill a half turn exactly. If one corner gets bigger, the other two must get smaller. In the thin triangle, one corner is 140°, so the other two share the last 40°: 20° each.'},
+    {q:'But WHY do the corners of every triangle make a straight line?',a:'Try the toy: fat, thin, big or small, the three corners fill a half turn exactly. If one corner gets bigger, the other two together must get smaller. In the thin triangle, one corner is 140°, so the other two share the last 40°: 20° each.'},
     {q:'But WHY does a bigger triangle not have more degrees?',a:'Degrees measure turn, not size. Longer sides do not change how much each corner turns. A huge triangle and a tiny one with the same corners both make 180°.'},
     {q:'But WHY does the kite shape make 360°?',a:'Cut it from top to bottom and you get two triangles. Each triangle has corners that make 180°, so the kite shape makes 180 + 180 = 360.'},
     {q:'But WHY do angles all the way round a point make 360°?',a:'Going all the way round is a full turn, and a full turn is 360°. The four kite corners meet round one point and fill the whole circle.'}

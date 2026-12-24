@@ -12,22 +12,22 @@ PL.word({id:'solve',w:'solve',say:'SOLV',room:'6.5',
 NEXT.concept({id:'bal-same',name:'Level means the same weight',world:'recipe',room:'6.5',
   sum:'A level tray means both sides weigh the same. If you do the same thing to both sides, such as taking 5 cherries off each, it stays level. Taking from one side only tips it.',
   dinner:'A level tray has 8 coins on the left and 8 on the right. Take 3 off the left only. What happens? What keeps it level?',
-  home:'Hold a ruler on a pencil as a seesaw with a pile of coins on each end. Take the same number off each side and watch.'});
+  home:'Hold a ruler on a pencil as a seesaw, with a pile of the same kind of coin on each end, equally far from the pencil. Take the same number off each side and watch.'});
 NEXT.concept({id:'bal-solve',name:'Take the same off both sides',world:'recipe',room:'6.5',
   sum:'To find what is in a bag, take the same loose cherries off both sides until the bag is alone. The other side then shows what the bag holds.',
   dinner:'A bag and 4 plums balance 10 plums. How many plums are in the bag? What did you take away from each side?',
-  home:'Hide some coins in a small bag, put the bag and 3 loose coins on one side of a seesaw, and find out how many are hidden.'});
+  home:'Hide some coins in a small bag, put the bag and 3 loose coins on one end of a seesaw. Add coins to the other end until it is level. Use one kind of coin. How many are hidden?'});
 
 NEXT.misc({id:'bal-oneside',c:'bal-same',
   kid:'Taking from only one side tips the tray. To keep it level, take the same from BOTH sides.',
   parent:'Children think an operation on one side leaves a balance unchanged.',
   talk:'Ask: a level tray, and you lift 5 cherries off the left. Is the left side now heavier or lighter than before?'});
 NEXT.misc({id:'bal-addside',c:'bal-same',
-  kid:'You cannot fix a tipped tray by changing the other side in a way that goes with the wrong move. To keep a tray level, do the same to both sides.',
+  kid:'If the left got lighter, adding to the right tips it even more. To keep a tray level, do the same to both sides.',
   parent:'Children respond to an imbalance by adding or removing on the wrong side instead of doing the same to both sides.',
   talk:'Ask: if the left is lighter after you take cherries away, does taking cherries off the right help, or make it worse?'});
 NEXT.misc({id:'bal-tiltbag',c:'bal-solve',
-  kid:'A paper bag can hold lots of cherries. When the tray is level, the bag weighs as much as what is missing from the other side.',
+  kid:'A paper bag can hold lots of cherries. When the tray is level, the bag weighs as much as the extra things on the other side.',
   parent:'Children think the hidden quantity must be zero or tiny because it looks like one object.',
   talk:'Ask: if a bag and 2 buns balance 9 buns, can the bag be empty? Why not?'});
 NEXT.misc({id:'bal-bagall',c:'bal-solve',
@@ -98,7 +98,7 @@ NEXT.episode({
       if(S.open){opened();return;}
       if(S.l<=0||S.r<=0){S.msg=S.l<=0?'No more loose cherries on the left.':'No more cherries on the right.';snd('thud');return;}
       S.l--;S.r--;S.msg='';snd('tap');
-      if(S.l===0)api.say('The bag is alone on the left, and the tray is still level!','dot');
+      if(S.l===0)api.say(wl()===wr()?'The bag is alone on the left, and the tray is still level!':'The bag is alone, but the tray is tipped. Press Start again, then take from both sides.','dot');
     });
     api.button('Next puzzle',function(){
       S.p=(S.p+1)%PZ.length;load();snd('swish');

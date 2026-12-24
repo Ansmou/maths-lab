@@ -15,16 +15,16 @@ PL.word({id:'timetable',w:'timetable',say:'TIME-tay-bul',room:'5.3',
   formal:'A timetable is a table that shows the times of departures and arrivals.'});
 
 NEXT.concept({id:'tim-24',name:'The 24-hour clock',world:'balloon',room:'5.3',
-  sum:'The 24-hour clock keeps counting after midday: 13:00 is 1 pm and 15:00 is 3 pm. Take away 12 to get the afternoon time. 00:00 is midnight and 12:00 is midday.',
+  sum:'The 24-hour clock keeps counting after midday: 13:00 is 1 pm and 15:00 is 3 pm. From 13:00 on, take away 12 to get the afternoon time. 00:00 is midnight and 12:00 is midday.',
   dinner:'What is 17:30 in the 12-hour clock? How did you get it? Which time is midnight and which is midday?',
-  home:'Look at a train or bus timetable together. Pick three afternoon times and change them to 12-hour times by taking away 12.'});
+  home:'Look at a train or bus timetable together. Pick three times from 13:00 on and change them to 12-hour times by taking away 12.'});
 NEXT.concept({id:'tim-durations',name:'How long between two times',world:'balloon',room:'5.3',
   sum:'To find how long, count on to the next whole hour, then on to the end time. An hour has 60 minutes, so 13:50 to 14:10 is 20 minutes. A timetable is read along its row.',
   dinner:'How long is it from 14:40 to 15:10? Why does taking 14:40 away from 15:10 like ordinary numbers not work?',
   home:'Pick a TV programme that starts at a time like 17:45 and ends at 18:10. Count on to the hour, then on. How many minutes is it?'});
 
 NEXT.misc({id:'tim-take10',c:'tim-24',
-  kid:'To change an afternoon time you take away 12, not 10. 15:00 is 3 pm, not 5 pm. The first 12 hours are the morning, so 13 is one hour after midday.',
+  kid:'From 13:00 on, you take away 12, not 10. 15:00 is 3 pm, not 5 pm. The first 12 hours are the morning, so 13 is one hour after midday.',
   parent:'Children take away 10 because they are used to tens, so 15:00 becomes 5 pm.',
   talk:'Ask: what is 13:00 in the 12-hour clock? If you take away 10 you get 3, but one hour past midday is 1. What should you take away?'});
 NEXT.misc({id:'tim-am',c:'tim-24',
@@ -205,7 +205,7 @@ NEXT.episode({
     {who:'juno',face:'think',say:'Orla left at 13:20, so 15 minutes ago. The crossing takes 30 minutes, so she lands at 13:50. She is halfway.'},
     {who:'dot',face:'happy',say:'The next ferry leaves at 14:10. From now, count on to 14:00 (25 minutes), then 10 more. That is 35 minutes.'},
     {who:'pip',face:'worry',say:'That is too slow! We cannot wait that long. We must radio Orla.'},
-    {who:'dot',face:'happy',say:'This clock keeps counting after midday. It is the {{twenty-four-hour-clock|24-hour clock}}. After 12:00, take away 12 to get the afternoon time. Here, "am" means before midday and "pm" means after.'},
+    {who:'dot',face:'happy',say:'This clock keeps counting after midday. It is the {{twenty-four-hour-clock|24-hour clock}}. From 13:00 on, take away 12 to get the afternoon time. Here, "am" means before midday and "pm" means after.'},
     {who:'dot',face:'happy',say:'00:00 is midnight, when a new day starts. 12:00 is midday. The board of ferry times is a {{timetable}}. Read along a row: it leaves at the left time and lands at the right time.'}
   ],
   why:[

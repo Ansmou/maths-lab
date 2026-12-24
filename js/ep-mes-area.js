@@ -19,7 +19,7 @@ NEXT.concept({id:'are-cover',name:'Area is how many squares cover a shape',world
 NEXT.concept({id:'are-rows',name:'Rows times squares in a row',world:'measure',room:'3.3',
   sum:'Squares sit in rows. Rows × squares in each row is the same as length × width, so a 5 m by 3 m plot has 3 rows of 5 towels. The same rope can hold different areas.',
   dinner:'A floor has 4 rows of 6 tiles. How many tiles? How is that like a 4 m by 6 m room?',
-  home:'Lay out 12 coins as a rectangle in two different ways, such as 3 rows of 4 and 2 rows of 6. Count the coins in each, then count round the edge of each.'});
+  home:'Lay out 12 paper squares as a rectangle in two different ways, such as 3 rows of 4 and 2 rows of 6. Count the squares in each, then count the square sides all the way round each: 14 and 16.'});
 
 NEXT.misc({id:'are-perimeter',c:'are-cover',
   kid:'Adding up the sides tells you how much rope goes round, not how many towels cover the sand inside. Count the rows instead.',
@@ -36,7 +36,7 @@ NEXT.misc({id:'are-longest',c:'are-cover',
 NEXT.misc({id:'are-sameperim',c:'are-cover',
   kid:'The same rope only means the same distance round. Different shapes can hold different numbers of towels.',
   parent:'Your child believes that shapes with the same perimeter must have the same area.',
-  talk:'Ask: lay 12 coins in a square-ish block, then in a long line. Is the distance round the same? Is the space covered the same?'});
+  talk:'Ask: use 12 straws to make a 3 by 3 square, then a 5 by 1 rectangle. Is the distance round the same? How many straw-sized squares fit inside each?'});
 NEXT.misc({id:'are-units',c:'are-cover',
   kid:'Metres measure a line. Area counts squares, so it needs square metres, written m².',
   parent:'Your child writes an area in metres or centimetres, as if it were a length.',
@@ -59,7 +59,7 @@ NEXT.episode({
     {who:'hector',face:'happy',say:'Pheep! One towel covers one square of the beach grid. Cover a fence with towels, and we can count how much beach is inside. Neat is fair!'},
     {who:'nibs',face:'smug',say:'I am covering my plot. I put the towels on top of each other, to be extra sure. Squawk.'},
     {who:'hector',face:'worry',say:'Overlapping towels cover the same sand twice! Lay them flat, edge to edge, with no gaps and no overlaps.'},
-    {who:'pip',face:'wow',say:'Look! I lie on a towel and I fit it exactly. I am 1 square metre! ...forty-one seagulls.'},
+    {who:'pip',face:'wow',say:'Look! I lie on a towel, and there is still towel on both sides. I am less than 1 square metre! ...forty-one seagulls.'},
     {who:'juno',face:'think',say:'Operation Towel. Starfish fenced 3 m by 3 m. Limpet fenced 5 m by 1 m. Both used 12 m of rope. Which fence holds more towels?'}
   ],
 
@@ -225,9 +225,9 @@ NEXT.episode({
     {type:'num',c:'are-rows',hard:true,q:'Brain-buster: an L-shaped plot is a 4 m by 3 m rectangle with a 2 m by 1 m corner cut away. What is the area?',a:10,unit:'m²',min:0,max:20,step:1,wrong:{'12':'are-lshape','14':'are-perimeter'},
       hint:'Find the whole rectangle, then take away the cut-out.',
       why:'The whole rectangle is 3 × 4 = 12 m². The cut-out is 2 × 1 = 2 m². Take it away: 12 − 2 = 10 m².'},
-    {type:'num',c:'are-rows',transfer:true,q:'A wall is 5 m wide and 2 m high. One tin of paint covers 1 square metre. How many tins cover the wall?',a:10,unit:'tins',min:0,max:20,step:1,wrong:{'14':'are-perimeter','7':'are-addsides'},
+    {type:'num',c:'are-rows',transfer:true,q:'A wall is 5 m wide and 2 m high. One tiny sample pot of paint covers 1 square metre. How many pots cover the wall?',a:10,unit:'pots',min:0,max:20,step:1,wrong:{'14':'are-perimeter','7':'are-addsides'},
       hint:'Imagine the wall cut into 1 m squares.',
-      why:'2 rows of 5 squares make 2 × 5 = 10 square metres, so 10 tins. Adding the sides gives 14, which is a length, not an area.'}
+      why:'2 rows of 5 squares make 2 × 5 = 10 square metres, so 10 pots. Adding the sides gives 14, which is a length, not an area.'}
   ],
 
   more:[

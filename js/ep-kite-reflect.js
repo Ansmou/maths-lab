@@ -18,7 +18,7 @@ PL.word({id:'mirror-line',w:'mirror line',say:'MIR-er line',room:'7.1',
 NEXT.concept({id:'ref-mirror',name:'A reflection is a mirror image',world:'kites',room:'7.1',
   sum:'A reflection is a mirror copy. It has the same shape and size, but it faces the other way. An upright mirror swaps left and right. A flat mirror swaps up and down.',
   dinner:'Hold a spoon in front of a mirror. Is the image the same size? Which hand holds it in the mirror?',
-  home:'Write your name on paper and hold it up to a mirror. Then try an upright mirror and a flat mirror and see which way the writing flips.'});
+  home:'Write your name on paper and hold it up to a mirror. Then try an upright mirror and a flat mirror and see which way the writing flips. (Real kites: ask a grown-up first, as some places have laws about them. Keep far from power lines, roads and roofs.)'});
 NEXT.concept({id:'ref-line',name:'Count to the mirror line, then the same again',world:'kites',room:'7.1',
   sum:'On squared paper, count the squares from a corner straight across to the mirror line. Then count the same number past it. A corner on the line stays put.',
   dinner:'A candle stands 3 steps in front of a big mirror. How many steps behind the mirror does its flame seem to be?',
@@ -31,7 +31,7 @@ NEXT.misc({id:'ref-slide',c:'ref-mirror',
 NEXT.misc({id:'ref-distance',c:'ref-line',
   kid:'The copy does not sit right next to the mirror. Each corner lands as far past the mirror line as it was in front of it.',
   parent:'Children place the image touching the mirror line instead of the same distance away on the other side.',
-  talk:'Ask: if you stand 2 steps from a big mirror, how many steps away does your mirror-self look?'});
+  talk:'Ask: if you stand 2 steps from a big mirror, how many steps behind the mirror does your mirror-self look?'});
 NEXT.misc({id:'ref-double',c:'ref-line',
   kid:'Count to the line once, then the same number again past it. The whole trip is double, but the distance past the line is the same, not doubled.',
   parent:'Children count the whole journey from the corner to the image as the distance past the line, so they double it.',

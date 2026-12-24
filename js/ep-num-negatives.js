@@ -26,7 +26,7 @@ NEXT.misc({id:'neg-bigger',c:'neg-below',
   parent:'Children often compare negative numbers by the size of the digits and forget that further below zero means smaller.',
   talk:'Ask: which is colder, -5 °C or -2 °C? Draw a thermometer and point to each one.'});
 NEXT.misc({id:'neg-diff',c:'neg-steps',
-  kid:'Taking the small number from the big one gives the wrong answer here. The water crosses zero, so count down to 0 and then keep counting below it.',
+  kid:'Dropping the dash and taking away gives the wrong answer here. The count crosses zero, so count the steps to 0, then the steps on the other side, and add them.',
   parent:'Children often ignore the negative sign and subtract the smaller number from the larger, instead of counting across zero.',
   talk:'Ask: how many hops from 4 down to 0? And from 0 down to -3? What do they make together?'});
 NEXT.misc({id:'neg-zero',c:'neg-steps',
@@ -38,7 +38,7 @@ NEXT.misc({id:'neg-minus',c:'neg-below',
   parent:'Children know the dash from subtracting, so a negative sign can look like an instruction to take something away.',
   talk:'Ask: what could -1 mean on a lift button? (A floor below the ground floor.)'});
 NEXT.misc({id:'neg-fall4',c:'neg-steps',
-  kid:'The temperature passes through zero on the way. Count down to 0, then count on below it. Do not just take the small number from the big one.',
+  kid:'The temperature passes through zero on the way. Count down to 0, then count on below it. Do not just drop the dash and take away.',
   parent:'Children often subtract the two temperatures without the sign, so a fall through zero comes out far too small.',
   talk:'Ask: if it is 6 °C and falls to -2 °C, how far down is zero, and how much further is -2?'});
 NEXT.misc({id:'neg-marks',c:'neg-steps',
@@ -262,7 +262,7 @@ NEXT.episode({
     {c:'neg-below',q:'Which of these temperatures is the coldest?',
       opts:[{t:'-3 °C',m:'neg-bigger'},{t:'0 °C'},'-8 °C'],a:2,
       why:'-8 is furthest below zero, so it is the smallest number and the coldest.'},
-    {type:'num',c:'neg-below',q:'A crab sits at -4 on the tide pole. It goes 3 marks further down. What number is it at now?',a:-7,min:-20,max:10,step:1,
+    {type:'num',c:'neg-below',q:'A deeper tide pole goes down to -10. A crab sits at -4 and goes 3 marks further down. What number is it at now?',a:-7,min:-20,max:10,step:1,
       why:'Below zero, going down goes further from 0: -5, -6, -7.'},
     {type:'num',c:'neg-steps',q:'A thermometer reads -6 °C in the morning and 7 °C at noon. How many degrees has it gone up?',a:13,unit:'degrees',min:0,max:40,step:1,wrong:{'1':'neg-diff'},
       why:'From -6 up to 0 is 6 degrees. From 0 up to 7 is 7 more. 6 + 7 = 13 degrees.'},
@@ -280,7 +280,7 @@ NEXT.episode({
     {c:'sqc-cube',q:'Orla stacks fish boxes into a cube: 2 boxes long, 2 wide and 2 high. How many boxes is that?',
       opts:['8 boxes, two layers of 4 boxes',{t:'6 boxes, because 2 × 3 = 6',m:'sqc-triple'},{t:'4 boxes, just one flat layer'}],a:0,
       why:'One layer is 2 × 2 = 4 boxes, and there are 2 layers. So 2 × 2 × 2 = 8 boxes.'},
-    {type:'num',c:'mul-common',q:'Two buoys blink. One blinks every 2 seconds and the other every 5 seconds. When do they first blink together?',a:10,unit:'seconds',min:0,max:20,step:1,wrong:{'7':'mul-add','2':'mul-smaller'},
+    {type:'num',c:'mul-common',q:'Two buoys blink together at the start. Then one blinks every 2 seconds and the other every 5 seconds. When do they next blink together?',a:10,unit:'seconds',min:0,max:20,step:1,wrong:{'7':'mul-add','2':'mul-smaller'},
       why:'The first buoy blinks at 2, 4, 6, 8, 10. The second blinks at 5, 10. The first time they match is 10 seconds.'}
   ],
   gadget:{id:'tide-pole',name:'Tide Pole',line:'Reads the sea from 5 above to 5 below. The crab is free.'},

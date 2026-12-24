@@ -300,7 +300,7 @@ NEXT.episode({
     {q:'But WHY do we follow one corner and not the gap between the Comets?',a:'The gap is empty space. The corner T really travelled from across 1 to across 7, which is 6 squares. If we measured the gap, we would say 2 and the Comet would land in the wrong place.'},
     {q:'But WHY does every corner move the same in a slide?',a:'Nothing turns. The whole Comet slides together, like a sheet of paper pushed across a table, so each corner goes 6 across and 2 up.'},
     {q:'But WHY must we say where the centre of a turn is?',a:'A door turns about its hinges. Turn it about the handle instead and it ends up somewhere else. A turn about a different centre lands the shape in a different place.'},
-    {q:'But WHY is a half turn not the same as a flip?',a:'After a half turn the Comet’s tail points right and the star is BELOW. After a flip in a mirror the star is still above. A turn never turns the paper over; a flip does.'}
+    {q:'But WHY is a half turn not the same as a flip?',a:'After a half turn the Comet’s tail points right and the star is BELOW. After a flip in an upright mirror the star is still above. A turn never turns the paper over; a flip does.'}
   ],
   worked:{q:'A flag on squared paper slides 3 squares right and 4 squares down. Its top corner starts at across 2, up 6. Where does it end?',
     steps:['Start: across 2, up 6.','3 right: 2 + 3 = 5 across.','4 down: 6 − 4 = 2 up.','The corner ends at across 5, up 2.'],
@@ -329,7 +329,7 @@ NEXT.episode({
       why:'Clockwise goes like a clock hand: from pointing at 9 to pointing at 12. So the tail points up.'},
     {c:'mov-turn',uses:['rotation'],q:'Is a half turn the same as flipping in a mirror?',
       opts:['No: a turn never flips it over',{t:'Yes: a half turn gives the same picture as a flip',m:'mov-flipturn'},'Only for small shapes'],a:0,
-      why:'After a half turn the Comet’s tail points right and the star is below. After a flip the star is still above. A turn never turns the paper over.'},
+      why:'After a half turn the Comet’s tail points right and the star is below. After a flip in an upright mirror the star is still above. A turn never turns the paper over.'},
     {c:'mov-turn',transfer:true,uses:['rotation'],q:'A door swings a quarter turn to open. Which part of the door does not move?',
       opts:['The hinges',{t:'The handle',m:'mov-centre'},'The middle of the door'],a:0,
       why:'A door turns about its hinges: they are the centre of the turn. The handle and the middle both swing round.'},

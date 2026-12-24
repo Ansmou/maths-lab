@@ -20,7 +20,7 @@ NEXT.concept({id:'fnm-machine',name:'A machine does the same step every time',wo
 NEXT.concept({id:'fnm-inverse',name:'Run the machine backwards',world:'recipe',room:'6.4',
   sum:'To find a lost IN number, run the machine backwards with the undo step. + 7 is undone by − 7, and double is undone by halve. With two steps, undo the last one first.',
   dinner:'A machine card says "+ 9" and 20 came OUT. What went IN? How can you check?',
-  home:'Think of a number, add 5, and tell a friend the answer. Can they get your number back? Try it with doubling too.'});
+  home:'Think of a number and add 5. Tell a friend the answer, and that you added 5. Can they get your number back? Try it with doubling too.'});
 
 NEXT.misc({id:'fnm-samestep',c:'fnm-inverse',
   kid:'Backwards, the machine must UNDO its step. If it added 7 to make 25, adding 7 again gives 32, not the number that went in.',

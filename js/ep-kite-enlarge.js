@@ -7,7 +7,7 @@ PL.word({id:'enlargement',w:'enlargement',say:'en-LARJ-ment',room:'7.4',
   mean:'A copy of a shape that is bigger but has exactly the same shape. Every length grows by the same number of times, and the corners stay the same.',
   ex:'The lamp shone the glass Comet onto the cloth. It came out 3 times bigger, but it was still the same Comet.',
   root:'From an old French word meaning to make large.',
-  formal:'An enlargement is a transformation that multiplies every length of a shape by a scale factor from a fixed centre. Angles stay the same.'});
+  formal:'An enlargement is a transformation that multiplies every length of a shape by a scale factor from a fixed centre. Angles stay the same. With a scale factor smaller than 1, such as a half, the copy is smaller, but it is still called an enlargement.'});
 PL.word({id:'scale-factor',w:'scale factor',say:'SKAYL FAK-ter',room:'7.4',
   mean:'The number of times every length is made bigger. With scale factor 3, a side of 2 squares becomes 6 squares.',
   ex:'The lamp was set to scale factor 3, so 2 across became 6 across and 1 up became 3 up.',
@@ -43,7 +43,7 @@ NEXT.misc({id:'enl-angles',c:'enl-factor',
 NEXT.misc({id:'enl-centre',c:'enl-factor',
   kid:'From the lamp, every corner moves further away. With scale factor 3, a corner 2 squares from the lamp lands 6 squares from it.',
   parent:'Children think the corners stay at the same distance from the centre of enlargement.',
-  talk:'Ask: a torch makes a bigger shadow when you move it away. Does the shadow stay the same distance from the torch?'});
+  talk:'Ask: hold a toy near a torch so it makes a big shadow on the wall. Which is further from the torch, the toy or its shadow?'});
 NEXT.misc({id:'enl-mapcount',c:'enl-map',
   kid:'The number of squares is not the real distance. Each square stands for 10 m, so 4 squares is 4 × 10 = 40 m.',
   parent:'Children give the number of squares on the map as the real distance and forget to use the scale.',

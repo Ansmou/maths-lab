@@ -23,7 +23,7 @@ NEXT.concept({id:'unt-convert',name:'Changing between units',world:'measure',roo
   home:'Use a tape measure with centimetres. Measure the height of a door, then say how many metres and centimetres that is.'});
 
 NEXT.misc({id:'unt-bigunit',c:'unt-choose',
-  kid:'A spade that is 50 m long would be as long as a street. Pick a unit that fits: a spade is only hand-sized, so centimetres work best.',
+  kid:'A spade that is 50 m long would be as long as a street. Pick a unit that fits: a spade is shorter than you are, so centimetres work best.',
   parent:'Your child picks a unit far too big for the thing, like metres or kilometres for a small object.',
   talk:'Ask: would a spade be 50 cm or 50 m long? Hold your hands apart to show how long that is.'});
 NEXT.misc({id:'unt-smallunit',c:'unt-choose',
@@ -35,9 +35,9 @@ NEXT.misc({id:'unt-m-cm',c:'unt-convert',
   parent:'Your child thinks 1 m is 10 cm, mixing up the tens of millimetres and cm with the hundreds of cm and m.',
   talk:'Ask: how many cm on a metre stick? Count the tens together: 10, 20, 30 and on to 100.'});
 NEXT.misc({id:'unt-cm-mm',c:'unt-convert',
-  kid:'A centimetre is 10 millimetres, not 100. Look at a ruler: each cm has 10 tiny marks inside it.',
+  kid:'A centimetre is 10 millimetres, not 100. Look at a ruler: each cm has 10 tiny spaces inside it.',
   parent:'Your child thinks 1 cm is 100 mm, swapping the two conversion sizes around.',
-  talk:'Ask: on a ruler, how many small marks are between 0 and 1? Count them together.'});
+  talk:'Ask: on a ruler, how many small spaces are between 0 and 1? Count the spaces together, not the marks.'});
 NEXT.misc({id:'unt-km-m',c:'unt-convert',
   kid:'A kilometre is 1000 metres, not 100. The word kilo means a thousand, just like in kilogram.',
   parent:'Your child writes 1 km as 100 m, using the 100 from centimetres and metres.',
@@ -66,8 +66,8 @@ NEXT.episode({
     {who:'hector',scene:'sandbeach',face:'worry',say:'Pheep! I am Judge Hector Pail. A wave splashed my rule card and washed the units off! It says: 12 ___ of rope, 50 ___ tall, 10 ___ along each edge.'},
     {who:'hector',face:'smug',say:'Worse, someone whispered that the tall tower used more sand than allowed. Look how tall it is! Pheep!'},
     {who:'nibs',face:'smug',say:'I measured the tower with my feet. It is 13 Nibs-feet tall! Squawk.'},
-    {who:'hector',face:'think',say:'With my hand it is 4 hand-spans. Pheep! Pheep! Go away, seagull, that whistle is not for you.'},
-    {who:'pip',face:'worry',say:'Wait, wait, wait! Thirteen or four? ...thirty-eight buckets, thirty-nine, forty-one buckets. I lost count!'},
+    {who:'hector',face:'think',say:'With my hand it is 2 hand-spans. Pheep! Pheep! Go away, seagull, that whistle is not for you.'},
+    {who:'pip',face:'worry',say:'Wait, wait, wait! Thirteen or two? ...thirty-eight buckets, thirty-nine, forty-one buckets. I lost count!'},
     {who:'dot',face:'think',say:'A hand-span is how wide your hand stretches. Nibs has a puffin foot. Different hands and feet give different numbers.'},
     {who:'juno',face:'think',say:'Riddle me this. Which units did the card say?'}
   ],
@@ -128,7 +128,7 @@ NEXT.episode({
       opts:['No, it takes 100 cm to make 1 m',{t:'Yes, there are 10 cm in 1 m',m:'unt-m-cm'},{t:'Skip cm: hand-spans are better',m:'unt-bodyunit'}],a:0,
       why:'There are 100 cm in 1 m. The 10 belongs to millimetres: there are 10 mm in 1 cm. And hand-spans change from person to person, but a centimetre stays the same.'},
     {type:'num',c:'unt-convert',q:'How many mm in 3 cm?',a:30,unit:'mm',min:0,max:300,step:10,wrong:{'300':'unt-cm-mm'},
-      hint:'Count the tiny marks: 10 in every centimetre.',
+      hint:'Count the tiny spaces: 10 in every centimetre.',
       why:'Each cm has 10 mm, so 3 cm is 3 × 10 = 30 mm. Not 300: that would be 100 mm in each cm.'},
     {c:'unt-choose',q:'A spade is about 50 ___ long.',
       opts:['cm (centimetres)',{t:'m (metres)',m:'unt-bigunit'},{t:'mm (millimetres)',m:'unt-smallunit'}],a:0,

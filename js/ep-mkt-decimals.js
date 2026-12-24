@@ -26,7 +26,7 @@ NEXT.concept({id:'dec-tenths',name:'The first place after the point counts tenth
   home:'Lay out a pound in 10p coins, then count 3 of them. Say it as £0.30, and write it with the point.'});
 NEXT.concept({id:'dec-hundredths',name:'The second place counts hundredths',world:'market',room:'2.3',
   sum:'The second place after the point counts hundredths, which are pennies. £1.05 is 1 pound, no tens of pence, and 5 pennies: 105p. The 0 holds the empty tenths place.',
-  dinner:'Why do we need the 0 in £1.05? What would £1.5 be without it?',
+  dinner:'Why do we need the 0 in £1.05? What would the price be without it?',
   home:'Pick 3 prices from a shop leaflet, such as £2.40 and £0.07. Say each one in pence and in pounds.'});
 
 NEXT.misc({id:'dec-pennyplace',c:'dec-tenths',
@@ -191,7 +191,7 @@ NEXT.episode({
   ],
 
   why:[
-    {q:'But WHY can you write £1.5 or £1.50?',a:'There are no pennies, so the 0 at the end only says: no pennies. £1.5 and £1.50 are both 1 pound and 5 ten-pence coins.'},
+    {q:'But WHY do shops write £1.50 and not £1.5?',a:'Both mean 1 pound and 5 ten-pence coins. But for money we always write two places after the point. The 0 says: no pennies. Then nobody mixes it up with £1.05.'},
     {q:'But WHY does £1.05 need its 0?',a:'The 0 holds the empty tenths place, like the 0 in 1206. Without it, the 5 slides into the tenths place and it reads £1.5.'},
     {q:'But WHY is a hundredth smaller than a tenth?',a:'A pound cut into 100 pieces has much tinier pieces than a pound cut into 10. More pieces, smaller pieces, just like fractions.'}
   ],

@@ -43,7 +43,7 @@ NEXT.misc({id:'net-countvisible',c:'net-count',
 NEXT.misc({id:'net-lid',c:'net-count',
   kid:'The top is a face too. Every flat side counts as a face, even the lid and the bottom.',
   parent:'Your child forgets one hidden face, often the top or bottom, so a cube comes out with 5.',
-  talk:'Ask: if you wrapped a box as a present, how many pieces of paper could touch it?'});
+  talk:'Ask: if you stuck one sheet of paper on every flat side of a closed box, how many sheets would you need?'});
 NEXT.misc({id:'net-edgesbase',c:'net-count',
   kid:'The edges round the top and bottom are only 8. The 4 upright edges join the top to the bottom, so a cube has 12.',
   parent:'Your child counts only the edges round the top and the bottom and forgets the upright ones.',

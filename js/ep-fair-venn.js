@@ -14,7 +14,7 @@ NEXT.concept({id:'ven-hoops',name:'Two hoops make four places',world:'fair',room
 NEXT.concept({id:'ven-count',name:'Counting a whole hoop',world:'fair',room:'4.2',
   sum:'To count everyone in a whole hoop, add its “only” part and the overlap. Each card sits in exactly one place, so nobody is counted twice.',
   dinner:'5 like boats, 6 like kites, but there are only 10 people. How can that be?',
-  home:'Sort 10 toys into two overlapping hoops. Count the toys in one whole hoop, then the toys in the other. Add the two counts. Is it 10? Why not?'});
+  home:'Sort 10 toys into two overlapping hoops. Count the toys in one whole hoop, then the toys in the other. Add the two counts. Is it 10? Which toys did you count twice, and which did you not count at all?'});
 
 NEXT.misc({id:'ven-bothtwice',c:'ven-count',
   kid:'One person is one card. If you put Pip in both hoops you count Pip twice. The overlap holds the card once, and it is inside both hoops.',

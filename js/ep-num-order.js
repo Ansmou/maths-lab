@@ -30,7 +30,7 @@ NEXT.misc({id:'ops-addfirst',c:'ops-order',
   parent:'Your child always adds before subtracting, instead of working left to right.',
   talk:'Ask: what is 9 − 3 + 2? Which sign did you do first, and why?'});
 NEXT.misc({id:'ops-nobrackets',c:'ops-brackets',
-  kid:'Brackets do change the answer! They say do this part first. (10 − 2) × 3 is not the same as 10 − 2 × 3.',
+  kid:'Brackets can change the answer! They say do this part first. (10 − 2) × 3 is not the same as 10 − 2 × 3.',
   parent:'Your child ignores brackets and uses the usual order anyway.',
   talk:'Ask: what do brackets tell you to do? Try the same numbers with brackets and without.'});
 NEXT.misc({id:'ops-timesfirst',c:'ops-order',
@@ -284,7 +284,7 @@ NEXT.episode({
   recall:[
     {type:'num',c:'sqc-square',q:'36 tiles make a square floor. How many tiles long is each side? (That is the square root of 36.)',a:6,unit:'tiles',min:0,max:20,step:1,wrong:{'18':'sqc-roothalf'},
       why:'Try sides: 5 × 5 = 25 is too few, 6 × 6 = 36 is just right. So each side is 6 tiles long. Half of 36 is 18, and 18 × 18 is far too many.'},
-    {c:'mul-common',q:'Two bells ring every 2 minutes and every 3 minutes. When do they first ring together?',
+    {c:'mul-common',q:'Two bells ring together at the start. Then one rings every 2 minutes, the other every 3 minutes. When do they next ring together?',
       opts:['After 6 minutes',{t:'After 5 minutes, 2 + 3',m:'mul-add'},{t:'After 2 minutes',m:'mul-smaller'}],a:0,
       why:'One bell rings at 2, 4, 6. The other rings at 3, 6. The first shared time is 6.'},
     {type:'num',c:'neg-steps',q:'A lift in the car park goes from floor 3 down to floor -2. Floor 0 is the street. How many floors does it go down?',a:5,unit:'floors',min:0,max:10,step:1,wrong:{'1':'neg-diff','6':'neg-marks'},
@@ -303,6 +303,6 @@ NEXT.episode({
     {who:'dot',face:'happy',say:'Because puzzles are more fun than keys. Now, fish pie for everyone. Tomorrow is market day, and Mr Plum says his weighing scales have gone wobbly.'},
     {who:'nibs',face:'smug',say:'Chips? Squawk.'},
     {who:'juno',face:'smug',say:'Fish, Nibs.'}
-  ],teaser:'Coming soon: Market Day'}
+  ],teaser:'Next: Market Day'}
 });
 })();

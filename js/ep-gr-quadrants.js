@@ -32,8 +32,8 @@ NEXT.misc({id:'qud-fromedge',c:'qud-four',
   parent:'Children carry over the first quarter habit of counting from a corner and count from the edge of the paper.',
   talk:'Ask: on this map where is (0, 0)? Do you start counting at the corner or in the middle?'});
 NEXT.misc({id:'qud-minusorder',c:'qud-four',
-  kid:'-4 is further left than -2: it is more steps from the middle. On the minus side, the bigger number is further away.',
-  parent:'Children think -2 is further out than -4 because 2 is smaller than 4 only when the sign is ignored, then flip the idea.',
+  kid:'-4 is further left than -2: it is more steps from the middle. The number after the minus tells you how many steps.',
+  parent:'Children look only at the 2 and the 4. They think -2 is further left because 2 is the smaller number.',
   talk:'Ask: on the tide pole, which is further below zero, -4 or -2? So which is further left on the map?'});
 NEXT.misc({id:'qud-whichquarter',c:'qud-four',
   kid:'Read each sign: minus across is left, minus up is down. (-3, -1) is left and down, not left and up.',
@@ -219,7 +219,7 @@ NEXT.episode({
   why:[
     {q:'But WHY put (0, 0) in the middle?',a:'So places on every side get numbers. Left of the tower and below it get minus numbers, so the whole town fits on one map.'},
     {q:'But WHY does the minus matter?',a:'Without it, (-3, 2) and (3, 2) would be the same place, and Nibs ends up at the bakery. The minus says which side of the tower to go.'},
-    {q:'But WHY is -5 further left than -1?',a:'It works like the tide pole. -5 is 5 steps from the middle, and -1 is only 1 step. On the minus side, the bigger number is further away.'}
+    {q:'But WHY is -5 further left than -1?',a:'It works like the tide pole. -5 is 5 steps from the middle, and -1 is only 1 step. The number after the minus tells you how many steps away it is.'}
   ],
   worked:{intro:'Let us find a place with a minus in it, one step at a time.',
     q:'Find (-2, 3) on the town map.',

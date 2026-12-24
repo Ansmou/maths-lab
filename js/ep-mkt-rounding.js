@@ -248,6 +248,6 @@ NEXT.episode({
     {who:'nibs',face:'happy',say:'A fish! Not chips. Still very good. Squawk.'},
     {who:'pip',face:'think',say:'What is that poster on the stall? <b>Sandcastle Contest next Saturday. Judge: Hector Pail.</b>'},
     {who:'dot',face:'happy',say:'Hector measures everything, even more than I do. Bring your buckets!'}
-  ],teaser:'Coming soon: The Sandcastle Contest'}
+  ],teaser:'Next: The Sandcastle Contest'}
 });
 })();

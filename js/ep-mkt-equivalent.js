@@ -7,7 +7,7 @@ PL.word({id:'equivalent-fractions',w:'equivalent fractions',say:'ih-KWIV-uh-lent
   root:'Equi- means equal, and valent comes from a word for worth. Equivalent means equal in worth.',
   formal:'Equivalent fractions have the same value. Multiplying or dividing the numerator and the denominator by the same number gives an equivalent fraction.'});
 PL.word({id:'simplest-form',w:'simplest form',say:'SIM-plest form',room:'2.2',
-  mean:'The same fraction written with the smallest whole numbers you can use. You unfold it as far as it will go.',
+  mean:'The same fraction written with the smallest whole numbers you can use. Eighths and quarters get there by unfolding as far as they will go.',
   ex:'4/8 unfolds to 2/4 and then to 1/2. So 1/2 is the simplest form of 4/8.',
   root:'Simplest means the easiest, with the least fuss. Form means the way something is written.',
   formal:'A fraction is in its simplest form when the numerator and the denominator have no common factor except 1.'});
@@ -15,11 +15,11 @@ PL.word({id:'simplest-form',w:'simplest form',say:'SIM-plest form',room:'2.2',
 NEXT.concept({id:'eqv-same',name:'Different names, same amount',world:'market',room:'2.2',
   sum:'Equivalent fractions name the same amount. 1/2 = 2/4 = 4/8: the shaded paper stays the same size, only the number of parts changes.',
   dinner:'Is 2/4 of a pizza the same as half a pizza? How could you show it with a knife?',
-  home:'Cut a paper strip in half and colour one half. Fold it in half twice and count the shaded parts each time.'});
+  home:'Fold a paper strip in half, open it and colour one half. Now fold it in half twice, open it and count the shaded parts. Then do it again with three folds.'});
 NEXT.concept({id:'eqv-double',name:'Folding doubles top and bottom',world:'market',room:'2.2',
-  sum:'Folding cuts every part in two, so the top and the bottom both double: 1/2 becomes 2/4, then 4/8. Unfolding as far as it goes gives the simplest form.',
+  sum:'Folding cuts every part in two, so the top and the bottom both double: 1/2 becomes 2/4, then 4/8. Unfolding eighths or quarters as far as they go gives the simplest form.',
   dinner:'What is 3/4 as eighths? Why does the 3 change when the paper does not?',
-  home:'Fold a strip into 4 parts and shade 3. Fold it once more and count the shaded parts: that is 3/4 written as eighths.'});
+  home:'Fold a strip into 4 parts, open it and shade 3. Fold it up again, then fold once more. Open it and count the shaded parts: that is 3/4 written as eighths.'});
 
 NEXT.misc({id:'eqv-bignumbers',c:'eqv-same',
   kid:'Bigger numbers do not mean more paper. 4/8 has bigger numbers than 1/2, but the shaded part is exactly the same size.',
@@ -163,14 +163,14 @@ NEXT.episode({
     {who:'dot',face:'happy',say:'1/2 = 2/4 = 4/8. They are {{equivalent-fractions}}: different names for exactly the same amount. Bigger numbers, smaller pieces, same paper.'},
     {who:'juno',face:'think',say:function(E){var L=E.last||{};return L.parts?'Your last strip said '+L.shaded+'/'+L.parts+'. Fold it or unfold it: the shaded paper always stays the same size.':'Fold the strip and watch: the shaded paper always stays the same size.';}},
     {who:'narrator',scene:'cafe',say:'At the café, Dot folds a paper napkin the same way: once, twice. The shaded half never gets bigger or smaller, it just gets cut into more pieces.'},
-    {who:'dot',face:'happy',say:'Unfolding goes the other way. Unfold as far as it will go and you find the {{simplest-form}}. 4/8 unfolds to 2/4, then to 1/2, and then it stops.'},
+    {who:'dot',face:'happy',say:'Unfolding goes the other way. Unfold eighths as far as they will go and you find the {{simplest-form}}. 4/8 unfolds to 2/4, then to 1/2, and then it stops.'},
     {who:'pip',face:'cheer',say:'So Mr Sprat got exactly half a melon, just in two pieces! Nobody cheated.'}
   ],
 
   why:[
     {q:'But WHY do both numbers change when I fold?',a:'Each fold cuts every part in two. The shaded parts get cut too, so the top doubles. The parts get cut, so the bottom doubles.'},
     {q:'But WHY is 2/4 not more than 1/2, when its numbers are bigger?',a:'The numbers count pieces, and the pieces are smaller. Twice as many pieces, each half the size: the same paper.'},
-    {q:'But WHY does 3/4 refuse to unfold?',a:'Unfolding pairs the parts up. 4 parts make 2 pairs, but 3 shaded parts cannot be paired up exactly. So 3/4 is already as simple as it gets.'}
+    {q:'But WHY does 3/4 refuse to unfold?',a:'Unfolding pairs the parts up. 4 parts make 2 pairs, but 3 shaded parts cannot be paired up exactly. No other number bigger than 1 goes into both 3 and 4, so 3/4 is already as simple as it gets.'}
   ],
 
   worked:{intro:'Watch me fold a strip. Then you help me with one. Then you fold one on your own!',
@@ -201,7 +201,7 @@ NEXT.episode({
       why:'Unfolding once turns 8 parts into 4, and 6 shaded parts into 3. So 6/8 = 3/4.'},
     {type:'fill',c:'eqv-double',uses:['simplest-form'],q:'4/8 unfolded as far as it goes is 1/2. 1/2 is its ___.',
       bank:['simplest form','denominator','numerator'],a:'simplest form',
-      why:'Unfolded as far as it will go, a fraction is in its simplest form.'},
+      why:'1/2 uses the smallest whole numbers you can have, so it is the simplest form of 4/8.'},
     {c:'eqv-same',hard:true,q:'Brain-buster: you have 5 quarter-slices of tart. How much tart is that?',
       opts:['1 tart and 1/4',{t:'5 tarts and 1/4',m:'eqv-mixedwrong'},{t:'Impossible: the top is too big',m:'eqv-toobig'}],a:0,
       why:'4 quarters make 1 whole tart, and 1 quarter is left over. We can write 5/4 or 1 and 1/4.'},
