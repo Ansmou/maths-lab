@@ -16,11 +16,11 @@ PL.word({id:'exchange-rate',w:'exchange rate',say:'ex-CHAYNJ rayt',room:'5.5',
   formal:'An exchange rate tells you how much of one currency you get for one unit of another currency.'});
 
 NEXT.concept({id:'cnv-line',name:'Reading a conversion graph',world:'balloon',room:'5.5',
-  sum:'A conversion graph is a straight line from (0, 0). Go up from one amount to the line, then across to read the other. Here 1 sea-crown = 4 shells.',
+  sum:'The Swap Board is a straight line from (0, 0). Go up from one amount to the line, then across to read the other. Here 1 sea-crown = 4 shells.',
   dinner:'If 1 sea-crown is 4 shells, how many shells is 3 sea-crowns? Why is the number not the same on both sides?',
   home:'Make a swap chart for a made-up rule, such as 1 token = 5 buttons. Draw the straight line from 0 and read three amounts from it.'});
 NEXT.concept({id:'cnv-both',name:'Both ways, and in between',world:'balloon',room:'5.5',
-  sum:'A conversion graph works both ways: start on the shells line, go across to the line, then down. It also works between the lines, and double one amount means double the other.',
+  sum:'A conversion graph works both ways: start on the shells line, go across to the line, then down. It also works between the lines. On the Swap Board, double the sea-crowns means double the shells.',
   dinner:'Using 1 sea-crown = 4 shells, how many sea-crowns is 12 shells? What about 10 shells? Is 12 shells worth more than 3 sea-crowns?',
   home:'Use your swap chart backwards: pick a number of buttons and find the tokens. Then try an amount between two lines.'});
 

@@ -30,7 +30,7 @@ NEXT.concept({id:'tly-bars',name:'Bar charts and pictograms',world:'fair',room:'
 NEXT.misc({id:'tly-gate4',c:'tly-tally',
   kid:'The line across the four sticks is the fifth stick. A gate is 5, not 4. Count 5, 10, then the loose sticks.',
   parent:'Children count the four upright sticks and treat the line across as a decoration.',
-  talk:'Ask: why does the fifth stick lie across the other four? Count a gate and a half together.'});
+  talk:'Ask: why does the fifth stick lie across the other four? Count two gates and one loose stick together.'});
 NEXT.misc({id:'tly-gate6',c:'tly-tally',
   kid:'It is easy to count that line as an extra. It is the fifth stick: four sticks and the line make 5 in all, not 6.',
   parent:'Children think a gate is 5 upright sticks plus a line across, so they count 6 for a gate.',
@@ -68,7 +68,7 @@ NEXT.episode({
     {who:'narrator',scene:'workshop',say:'It is a warm summer evening. Through the workshop window, the pier below is hung with bunting.'},
     {who:'pip',face:'cheer',say:'The Summer Fair on the pier, tonight! Starring THE GREAT FORTUNATO, who can predict EVERY game!'},
     {who:'dot',face:'think',say:'Every game? Interesting. Let us check.'},
-    {who:'narrator',scene:'fair',say:'On the pier, the tombola drum turns. A tombola is a drum full of tickets, and each ticket wins a prize. Every visitor gets one free ticket.'},
+    {who:'narrator',scene:'fair',say:'On the pier, the tombola drum turns. A tombola is a drum full of tickets. At this one, every visitor gets one free ticket, and every ticket wins a prize.'},
     {who:'fortunato',radio:true,face:'smug',say:'Prediction number one! Tonight the tombola gives out more STICKERS than any other prize!'},
     {who:'juno',face:'think',say:'This needs a code name. I am thinking. Meanwhile, every prize that comes out of the drum, we write down.'},
     {who:'pip',face:'worry',say:'Easy! I will keep it all in my head. A sticker, a bubble pot, a yo-yo, a sticker... a teddy... a sticker... Wait. Was that the ninth?'},

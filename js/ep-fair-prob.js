@@ -30,7 +30,7 @@ NEXT.misc({id:'prb-outofother',c:'prb-outof',
   parent:'Children compare favourable outcomes with the unfavourable ones (3 out of 7) instead of with everything.',
   talk:'Ask: before you pick, how many ducks are in the pond? That is the bottom number.'});
 NEXT.misc({id:'prb-notsame',c:'prb-not',
-  kid:'Star and no star do not have the same chance when there are more plain ducks than star ducks. Count the plain ducks: that is the chance of no star.',
+  kid:'Star and no star do not have the same chance when there are more plain ducks than star ducks. Count the plain ducks out of ALL the ducks: that is the chance of no star.',
   parent:'Children assume that an event and its opposite are equally likely.',
   talk:'Ask: if 9 ducks out of 10 have a star, is "no star" as likely as "star"?'});
 NEXT.misc({id:'prb-twochoices',c:'prb-outof',
@@ -216,7 +216,7 @@ NEXT.episode({
   ],
   gadget:{id:'duck-counter',name:'Duck Counter',line:'Stars on one side, no stars on the other. All ten ducks counted.'},
   next:{beats:[
-    {who:'fortunato',face:'wow',say:'No star! Then my next prediction: the next duck has NO star. Seven out of ten. I like those numbers.'},
+    {who:'fortunato',face:'wow',say:'No star! Back in the pond it goes. My next prediction: the next duck has NO star. Seven out of ten. I like those numbers.'},
     {who:'pip',face:'think',say:'He is getting cleverer. Now he picks the likely thing!'},
     {who:'narrator',sky:'night',say:'The sun has set. Fairy lights blink on along the pier, and a crowd gathers at the hoopla stall.'},
     {who:'fortunato',face:'smug',say:'One more before my grand show: the typical hoopla score tonight will be 6. Mark my words!'}

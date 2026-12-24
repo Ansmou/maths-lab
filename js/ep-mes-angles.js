@@ -25,7 +25,7 @@ PL.word({id:'perpendicular',w:'perpendicular',say:'per-pen-DIK-yoo-lar',room:'3.
 NEXT.concept({id:'ang-turn',name:'An angle is an amount of turn',world:'measure',room:'3.4',
   sum:'An angle is an amount of turn. A quarter turn is a right angle, 90°. A half turn is 180° and a full turn is 360°.',
   dinner:'How many degrees is a half turn? And how many quarter turns make a full turn?',
-  home:'Stand up and face a door. Turn a quarter turn, then another, then another, and say the degrees each time: 90, 180, 270, 360.'});
+  home:'Stand up and face a door. Make four quarter turns, one after another, and say the degrees each time: 90, 180, 270, 360.'});
 NEXT.concept({id:'ang-types',name:'Kinds of angle and kinds of line',world:'measure',room:'3.4',
   sum:'Less than a right angle is acute. Between a right angle and a straight line is obtuse. More than a straight line is reflex. Walls that meet at a right angle are perpendicular, and walls that never meet are parallel.',
   dinner:'Is the corner of a pizza slice acute or obtuse? Can you find two parallel lines in the kitchen?',

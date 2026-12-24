@@ -33,15 +33,15 @@ NEXT.misc({id:'fml-joindigit',c:'fml-sub',
 NEXT.misc({id:'fml-add',c:'fml-sub',
   kid:'The times sign is left out, but it is still there. 6t is 6 × t, not 6 + t.',
   parent:'Children read a number next to a letter as an addition.',
-  talk:'Ask: 2b means two cups. If b is 5, do we add 2 + 5 or find 2 lots of 5?'});
+  talk:'Ask: 2b means 2 lots of the number b. If b is 5, do we add 2 + 5 or find 2 lots of 5?'});
 NEXT.misc({id:'fml-swap',c:'fml-write',
   kid:'Say it in words first: the buns are 6 times the trays. So b = 6 × t, written b = 6t. Writing t = 6b says the trays are 6 times the buns.',
   parent:'Children put the letters the wrong way round when turning a sentence into a formula.',
-  talk:'Ask: 3 wheels for each tricycle. Are there more wheels or more tricycles? So which letter gets the 3 ×?'});
+  talk:'Ask: 3 wheels for each tricycle. For 5 tricycles, how many wheels? So is it w = 3t or t = 3w?'});
 NEXT.misc({id:'fml-onlyone',c:'fml-write',
   kid:'A formula works for every number. b = 6t is not only for 4 trays: try 1 tray, 5 trays or 100 trays.',
   parent:'Children think a formula describes one fixed case, instead of a rule for any value.',
-  talk:'Ask: does b = 6t work for 2 trays as well as 4 trays? Do the letters have to stay the same?'});
+  talk:'Ask: does b = 6t work for 2 trays as well as 4 trays? Do the numbers for b and t have to stay the same?'});
 NEXT.misc({id:'fml-letterval',c:'fml-sub',
   kid:'A letter is not worth its place in the alphabet. The number for t is whatever the puzzle gives it, like 4 trays.',
   parent:'Children give a letter a fixed value based on its position in the alphabet.',
@@ -56,7 +56,7 @@ NEXT.episode({
   concepts:['fml-sub','fml-write'],words:['formula','variable','substitute'],
   hook:[
     {who:'narrator',say:'On the snowy pier by the contest tent, Juno has written b = 6t in the snow with a stick. Everyone walks in the middle, away from the edge.'},
-    {who:'juno',face:'think',say:'Line 7 says buns = 6 × trays. The short way: b for buns, t for trays. 6t means 6 × t: we leave the times sign out.'},
+    {who:'juno',face:'think',say:'Line 7 says buns = 6 × trays. The short way: b is the number of buns, t is the number of trays. 6t means 6 × t: we leave the times sign out.'},
     {who:'nibs',face:'smug',say:'Easy. 6t with t = 4 trays. Put them side by side: 64 buns! Squawk.'},
     {who:'pip',face:'worry',holds:{pip:'secret-strip'},say:'But this morning b was a cup of 7! Now b is buns? How can a letter keep changing?'},
     {who:'dot',face:'think',say:'Interesting! The letter takes the number its puzzle gives it. Let us test it. The poster wants a bun for each of the 24 tasters.'},

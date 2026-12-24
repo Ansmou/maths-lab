@@ -15,7 +15,7 @@ NEXT.concept({id:'per-around',name:'Perimeter: all the way round',world:'measure
 NEXT.concept({id:'per-rectangle',name:'Perimeter of a rectangle',world:'measure',room:'3.2',
   sum:'In a rectangle opposite sides match, so add the length and the width, then double it. Different rectangles can have the same perimeter: 3 by 3 and 5 by 1 both have 12 m.',
   dinner:'Can you find two different rectangles that both need exactly 12 m of rope?',
-  home:'Take 12 matchsticks or 12 straws. Make as many different rectangles as you can using all of them. How long and wide is each one?'});
+  home:'Take 12 straws or 12 lolly sticks. Make as many different rectangles as you can using all of them. How long and wide is each one?'});
 
 NEXT.misc({id:'per-area',c:'per-around',
   kid:'Multiplying the sides counts the squares INSIDE a shape. Rope goes round the outside, so you add the sides instead.',
@@ -38,9 +38,9 @@ NEXT.misc({id:'per-longest',c:'per-rectangle',
   parent:'Your child judges perimeter by which shape looks longest.',
   talk:'Ask: which needs more rope, a 6 by 1 fence or a 4 by 4 fence? Add the sides to find out.'});
 NEXT.misc({id:'per-cutshorter',c:'per-around',
-  kid:'Cutting a square out of a corner does not shorten the rope. The notch swaps one side for two sides that run in and out, so the distance round stays the same.',
+  kid:'Cutting a square out of a corner does not shorten the rope. You lose two bits of side, and the notch gives back two bits of the same length, so the distance round stays the same.',
   parent:'Your child thinks that cutting a piece out of a shape must make its perimeter smaller.',
-  talk:'Ask: cut a small corner out of a piece of paper. Trace round the edge with a finger. Did the distance round get shorter?'});
+  talk:'Ask: cut a small square out of the corner of a piece of paper, not a slanted snip. Trace round the edge with a finger. Did the distance round get shorter?'});
 
 NEXT.episode({
   id:'mes-perimeter',title:'Fencing the Castle',world:'measure',room:'3.2',age:'8+',scene:'sandbeach',

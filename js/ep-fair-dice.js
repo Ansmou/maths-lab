@@ -14,7 +14,7 @@ PL.word({id:'bias',w:'bias',say:'BY-us',room:'4.6',
   root:'From an old French word that meant slanting or sideways, like a ball that rolls to one side.',
   formal:'Bias is when the outcomes are not equally likely.'});
 PL.word({id:'expected-frequency',w:'expected frequency',say:'ex-PEK-tid FREE-kwen-see',room:'4.6',
-  mean:'How many times you expect something to happen. For a fair dice, it is the number of throws shared by 6. Real counts land near it, not exactly on it.',
+  mean:'How many times you expect something to happen. For a fair dice, it is the number of throws shared by 6. Real counts land near it, and only sometimes exactly on it.',
   ex:'In 600 throws of a fair dice, the expected frequency of each number is 600 ÷ 6 = 100.',
   root:'Expected means looked forward to. Frequency comes from a Latin word meaning crowded or often.',
   formal:'The expected frequency is the probability of an outcome multiplied by the number of trials.'});
@@ -22,7 +22,7 @@ PL.word({id:'expected-frequency',w:'expected frequency',say:'ex-PEK-tid FREE-kwe
 NEXT.concept({id:'frq-fair',name:'Fair dice and many throws',world:'fair',room:'4.6',
   sum:'A fair dice gives every number the same chance. A few throws can look odd, but hundreds of throws show the truth, and a biased dice stands out.',
   dinner:'A new dice shows no 4s in its first 6 throws. Is it biased? What would you do to find out?',
-  home:'Throw one dice 60 times and tally each number. Do the tallies come out about equal? Then ask: could we have known after 6 throws?'});
+  home:'Throw one dice 60 times and tally each number. The tallies will still wobble: 6 of one number and 14 of another is normal. Then ask: what could we have said after only 6 throws?'});
 NEXT.concept({id:'frq-expect',name:'Expected frequency',world:'fair',room:'4.6',
   sum:'For a fair dice the expected frequency of each number is the throws shared by 6: 600 throws give about 100 each. No single throw can be predicted.',
   dinner:'A fair dice is thrown 120 times. About how many 3s do you expect? Can you say what the next throw will be?',
@@ -33,7 +33,7 @@ NEXT.misc({id:'frq-few',c:'frq-fair',
   parent:'Children judge a dice from a tiny sample, so a gap in the first few throws looks like proof of bias.',
   talk:'Ask: after 6 throws no 2 came up. Does that mean 2 is hard to throw? What would you do to find out?'});
 NEXT.misc({id:'frq-exact',c:'frq-fair',
-  kid:'A fair dice does not give exactly the same count each time. Chance wobbles, so counts land near the expected number, not on it.',
+  kid:'A fair dice does not give exactly the same count each time. Chance wobbles, so counts land near the expected number, and only sometimes exactly on it.',
   parent:'Children expect a fair dice to give perfectly equal counts and call small differences unfair.',
   talk:'Ask: if you toss a coin 10 times, do you always get exactly 5 heads? Is the coin broken when you do not?'});
 NEXT.misc({id:'frq-sixhard',c:'frq-fair',
@@ -46,7 +46,7 @@ NEXT.misc({id:'frq-predict',c:'frq-expect',
   talk:'Ask: a dice has just come up 2 a lot. Does that tell us what comes next? Why or why not?'});
 NEXT.misc({id:'frq-due',c:'frq-expect',
   kid:'A dice has no memory. A number that has not come up lately is not due. Every throw starts fresh with the same chance.',
-  parent:'This is the gambler’s fallacy: believing a number that is missing is more likely next.',
+  parent:'This is a very common mistake: believing a number that is missing is more likely next.',
   talk:'Ask: does the dice remember what it threw before? Who is keeping the score, the dice or us?'});
 NEXT.misc({id:'frq-expecttimes',c:'frq-expect',
   kid:'To share the throws between 6 numbers you divide by 6, not multiply. 60 ÷ 6 = 10, and a count cannot be bigger than the throws.',
@@ -166,11 +166,11 @@ NEXT.episode({
       if(E.pred==='onebig')return 'You said one number would stand out. With 6 throws that can happen. But in 600 throws the bars are 97, 104, 101, 96, 99 and 103.';
       return 'You said exactly 100 each. Very close! The bars are 97, 104, 101, 96, 99 and 103: near 100, but not exactly.';
     }},
-    {who:'juno',face:'think',say:'Our six throws had no 2s and no 5s. That was too few throws. The toy throws faster than any hand, so it can do 600 in a moment.'},
+    {who:'juno',face:'think',say:'Our six throws had no 2s and no 5s. That was too few throws. The toy shows 600 in a moment. It follows a fixed list, so throw a real dice and the counts will change.'},
     {who:'dot',face:'happy',say:'Every number has the same chance, 1 out of 6. A dice that does this is a {{fair-dice|fair dice}}. A few throws can look odd. Hundreds show the truth.'},
     {who:'pip',face:'wow',say:'And the old wooden dice from the tombola tub? Its 6 bar shot up to 300 out of 600! Half the throws!'},
     {who:'dot',face:'think',say:'That dice favours the 6. We say it has a {{bias}}. Notice that we needed many throws to see it.'},
-    {who:'dot',face:'happy',say:'How many do we expect? Share 600 throws between 6 numbers: 600 ÷ 6 = 100. That is the {{expected-frequency}}. Real counts land near it, not exactly on it.'},
+    {who:'dot',face:'happy',say:'How many do we expect? Share 600 throws between 6 numbers: 600 ÷ 6 = 100. That is the {{expected-frequency}}. Real counts land near it, and only sometimes exactly on it.'},
     {who:'fortunato',face:'wow',say:'Hmm! So I can say "about 100 sixes in 600". But the next single throw? Nobody can say that!'}
   ],
   why:[
@@ -244,6 +244,6 @@ NEXT.episode({
     {who:'dot',face:'happy',say:'Tomorrow we find out. Tonight, fish pie.'},
     {who:'nibs',face:'smug',say:'Chips? Squawk.'},
     {who:'juno',face:'smug',say:'Fish, Nibs. You predicted it.'}
-  ],teaser:'Coming soon: The Runaway Balloon'}
+  ],teaser:'Next: The Runaway Balloon'}
 });
 })();

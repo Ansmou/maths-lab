@@ -224,8 +224,8 @@ NEXT.episode({
   ],
 
   more:[
-    {type:'num',c:'vol-fill',q:'A solid block is made of 1 cm cubes. You can see 20 of the cubes, and 7 more are hidden. What is its volume?',a:27,unit:'cm³',min:0,max:60,step:1,wrong:{'20':'vol-visible'},
-      why:'Hidden cubes fill space too: 20 + 7 = 27 cubes, so the volume is 27 cm³.'},
+    {type:'num',c:'vol-fill',q:'A solid block is made of 1 cm cubes. You can see 19 of the cubes, and 8 more are hidden. What is its volume?',a:27,unit:'cm³',min:0,max:60,step:1,wrong:{'19':'vol-visible'},
+      why:'Hidden cubes fill space too: 19 + 8 = 27 cubes, so the volume is 27 cm³.'},
     {c:'vol-fill',q:'30 cubes fill Box A. Box B is taller, but only 24 of the same cubes fill it. Which box has the bigger volume?',
       opts:[{t:'Box B, as it is the taller one',m:'vol-tallest'},'They tie, as both boxes are full','Box A, as more cubes fill it'],a:2,
       why:'Volume is how many cubes fill the box. 30 is more than 24, however tall the boxes are.'},
@@ -260,6 +260,6 @@ NEXT.episode({
     {who:'dot',face:'smug',say:'The prize for the pointiest corner is... a fish.'},
     {who:'pip',face:'cheer',say:'What is next, Keeper Dot?'},
     {who:'dot',face:'think',say:'The summer fair on the pier. A magician says he can predict every game. We shall see.'}
-  ],teaser:'Coming soon: The Summer Fair'}
+  ],teaser:'Next: The Summer Fair'}
 });
 })();

@@ -211,7 +211,7 @@ NEXT.episode({
     {who:'juno',face:'think',say:'From the dune steps I can count the blocks on top. The tower top is 3 blocks by 3. The fort top is 6 blocks by 3.'}
   ],
   why:[
-    {q:'But WHY is the corner line of a rectangle not a mirror line?',a:'Fold a rectangle from corner to corner. A long side lands on a short side, so the corners stick out. Only the two middle folds match.'},
+    {q:'But WHY is the corner line of a rectangle not a mirror line?',a:'Fold a rectangle from corner to corner. The long side does not line up with the short side, so the corners stick out. Only the two middle folds match.'},
     {q:'But WHY is the order never 0?',a:'After one full turn, every shape is back where it began, so it looks the same at least once. That is why the smallest order is 1.'},
     {q:'But WHY can the windmill spin-match but not fold?',a:'Its blades all lean the same way. A mirror flips the lean, so a fold does not match. A spin keeps the lean the same, so the windmill matches 4 times.'}
   ],

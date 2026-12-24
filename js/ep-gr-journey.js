@@ -20,7 +20,7 @@ NEXT.concept({id:'trv-read',name:'Reading a journey graph',world:'balloon',room:
   dinner:'A journey graph goes up, then stays flat for a while, then goes up again. What happened on the journey? How could you find how long the stop lasted?',
   home:'Draw a graph of a walk to the shop: time across, distance from home up. Add a stop to tie a shoelace. Does the stop look flat?'});
 NEXT.concept({id:'trv-steep',name:'Steeper means faster',world:'balloon',room:'5.6',
-  sum:'In the same time, a steeper part of the graph covers more distance, so it is faster. Speed is the distance each minute, such as 600 m in 10 minutes.',
+  sum:'In the same time, a steeper part of the graph covers more distance, so it is faster. Speed is the distance each minute: 600 m in 10 minutes is 60 m each minute.',
   dinner:'Two parts of a journey graph each take 10 minutes. One climbs 300 m and one climbs 600 m. Which is faster, and how many times as fast?',
   home:'Walk 10 steps slowly and 10 steps quickly, timing both. Draw both on one graph. Which line is steeper, and why?'});
 
@@ -247,6 +247,6 @@ NEXT.episode({
     {who:'juno',face:'smug',say:'Riddle me this: what has flour, sugar and a secret? Tomorrow we find out.'},
     {who:'nibs',face:'smug',say:'Buns? Squawk.'},
     {who:'dot',face:'happy',say:'Fish pie tonight, Nibs. Buns tomorrow, maybe.'}
-  ],teaser:'Coming soon: The Secret Recipe'}
+  ],teaser:'Next: The Secret Recipe'}
 });
 })();

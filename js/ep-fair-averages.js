@@ -30,7 +30,7 @@ NEXT.concept({id:'avg-middle',name:'Mode, median and range',world:'fair',room:'4
 NEXT.concept({id:'avg-level',name:'The mean levels the towers',world:'fair',room:'4.5',
   sum:'The mean is what every tower would be if the cubes were shared equally. Add all the cubes, then divide by the number of towers.',
   dinner:'Three piles hold 2, 4 and 9 coins. If you share them out equally, how many in each pile? Did any pile start with that many?',
-  home:'Build towers from blocks of different heights. Move blocks from tall to short until all are level, then count one tower.'});
+  home:'Use 12 blocks to build three towers of different heights. Move blocks from tall to short until all are level, then count one tower.'});
 
 NEXT.misc({id:'avg-modebig',c:'avg-middle',
   kid:'The mode is not the biggest score. It is the score that comes up most often, even if it is a small one.',
@@ -230,7 +230,7 @@ NEXT.episode({
       ask:{type:'num',q:'How tall is each tower after levelling?',a:7,unit:'cubes',min:0,max:25,step:1,wrong:{'21':'avg-meantotal','6':'avg-meanmid'},hint:'21 cubes shared by 3 towers. How many 3s make 21?',why:'21 ÷ 3 = 7. The 21 is the total, and 6 is the middle tower.'}},
     {q:'Four towers: 2, 3, 5 and 10 cubes. Level them.',
       steps:['All the cubes: 2 + 3 + 5 + 10 = 20.','Share between 4 towers: 20 ÷ 4 = 5.','The mean is 5.'],
-      ask:{type:'num',q:'How tall is each tower after levelling?',a:5,unit:'cubes',min:0,max:25,step:1,wrong:{'20':'avg-meantotal','4':'avg-meanmid'},hint:'Add all four towers, then share between 4.',why:'2 + 3 + 5 + 10 = 20, and 20 ÷ 4 = 5. The 20 is the total, and 4 is the middle score.'}}
+      ask:{type:'num',q:'How tall is each tower after levelling?',a:5,unit:'cubes',min:0,max:25,step:1,wrong:{'20':'avg-meantotal','4':'avg-meanmid'},hint:'Add all four towers, then share between 4.',why:'2 + 3 + 5 + 10 = 20, and 20 ÷ 4 = 5. The 20 is the total. The 4 is halfway between the two middle towers, 3 and 5.'}}
   ],
   turn:[
     {type:'teach',c:'avg-middle',uses:['mode'],q:'Nibs counts fish in buckets: 3, 5, 5 and 9. He says: "The mode is the biggest: 9! Squawk." What do you tell him?',

@@ -36,9 +36,9 @@ NEXT.misc({id:'seq-firstterm',c:'seq-rule',
   parent:'Children think the rule fixes the pattern and forget that the starting number matters.',
   talk:'Ask: if I say "add 2", can you tell me the third number? What else do you need?'});
 NEXT.misc({id:'seq-scalefirst',c:'seq-continue',
-  kid:'Post 1 has 4 lights because of the gate star. Every later post adds only 3, so 6 posts do not have 6 × 4 lights.',
+  kid:'At post 1 there are 4 lights in all: 3 lanterns and the gate star. Every later post adds only 3, so 6 posts do not have 6 × 4 lights.',
   parent:'Children multiply the first term by the position number, as if the pattern were a times table.',
-  talk:'Ask: the first post has 4 lights. Does the second post have 8? Count the lights on it.'});
+  talk:'Ask: at the first post there are 4 lights in all. At the second post, are there 8 in all? Count them.'});
 NEXT.misc({id:'seq-double',c:'seq-continue',
   kid:'Twice as many posts does not give twice as many lights, because the gate star is only there once.',
   parent:'Children assume doubling the position doubles the term.',
@@ -193,8 +193,8 @@ NEXT.episode({
   reveal:[
     {who:'dot',face:'happy',say:function(E){
       if(E.pred==='n19')return 'You said 19. Yes! Let us see why it works. The gate star gives 1 light, then each lamp post adds 3 lanterns.';
-      if(E.pred==='n24')return 'You said 24, six lots of 4. Interesting! Let us check. Only the gate has a star, so the first post has 4 lights and each post after it adds only 3.';
-      return 'You said 22. Interesting! Let us check. The first post already has 4 lights, so from post 1 to post 6 there are 5 jumps of 3, not 6.';
+      if(E.pred==='n24')return 'You said 24, six lots of 4. Interesting! Let us check. Only the gate has a star, so there are 4 lights at the first post, and each post after it adds only 3.';
+      return 'You said 22. Interesting! Let us check. There are already 4 lights in all at the first post, so from post 1 to post 6 there are 5 jumps of 3, not 6.';
     }},
     {who:'narrator',say:'On the toy, the lights run 4, 7, 10, 13, 16, 19. Six posts make 19 lights. You never needed to see the posts in the snow.'},
     {who:'juno',face:'smug',say:'A list of numbers that follows a pattern is a {{sequence}}. Each number in it is a {{term}}. Post 6 gives the sixth term: 19.'},
@@ -204,7 +204,7 @@ NEXT.episode({
     {who:'crumb',face:'cheer',say:'Nineteen sugar stars! La la la! Line 1 is cracked, my little dumplings.'}
   ],
   why:[
-    {q:'But WHY is it not 6 × 4 = 24?',a:'Only the gate has a star, so the first group has 4 lights. Every post after it brings just 3 lanterns. Counting 4 lights for each post would count the gate star again and again.'},
+    {q:'But WHY is it not 6 × 4 = 24?',a:'Only the gate has a star, so there are 4 lights in all at the first post. Every post after it brings just 3 lanterns. Counting 4 lights for each post would count the gate star again and again.'},
     {q:'But WHY do we need the first term as well as the rule?',a:'The rule "add 3" starting at 1 gives 1, 4, 7. Starting at 4 it gives 4, 7, 10. Same rule, different pattern. The rule tells you the jumps, and the first term tells you where to start.'},
     {q:'But WHY can a rule go down?',a:'A rule is just the step from one term to the next. If the step makes the number smaller, the rule takes away. "Take away 3" starting at 20 gives 20, 17, 14.'}
   ],
@@ -224,7 +224,7 @@ NEXT.episode({
   turn:[
     {type:'teach',c:'seq-continue',q:'Nibs shows his working: "1 lamp post has 4 lights. So 6 posts have 6 × 4 = 24." Where is the slip?',
       opts:['New posts add 3, not 4: it is 19',{t:'No slip: 6 lots of 4 is 24',m:'seq-scalefirst'},{t:'6 posts, 6 more lights: it is 10',m:'seq-counton1'}],a:0,
-      why:'The gate star counts once. The first post has 4 lights and each new post adds 3: 4, 7, 10, 13, 16, 19.'},
+      why:'The gate star counts once. At the first post there are 4 lights in all, and each new post adds 3: 4, 7, 10, 13, 16, 19.'},
     {type:'num',c:'seq-continue',q:'Bun trays in a pattern: 5, 9, 13, 17. What is the next term?',a:21,min:0,max:40,step:1,wrong:{'18':'seq-counton1','34':'seq-double'},hint:'What is added each time?',
       why:'The numbers jump by 4 each time: 17 + 4 = 21.'},
     {c:'seq-rule',q:'A sequence goes 30, 26, 22, 18. What is the term-to-term rule?',
@@ -238,7 +238,7 @@ NEXT.episode({
       why:'From 10 lights on 3 posts, add 3 for each of 3 more posts: 13, 16, 19. The gate star is only there once.'},
     {type:'num',c:'seq-continue',transfer:true,q:'A staircase of blocks: step 1 uses 3 blocks, step 2 uses 5, step 3 uses 7. How many blocks for step 6?',a:13,min:0,max:30,step:1,wrong:{'18':'seq-scalefirst','15':'seq-sixjumps'},hint:'Add 2 for each new step.',
       why:'The rule is add 2. After step 3 (7 blocks): step 4 is 9, step 5 is 11, step 6 is 13. That is 5 jumps of 2 from the 3 blocks of step 1.'},
-    {type:'num',c:'seq-continue',hard:true,q:'How many lights would 10 lamp posts have?',a:31,min:0,max:40,step:1,wrong:{'40':'seq-scalefirst','34':'seq-sixjumps'},hint:'One gate star, and 3 on every post.',
+    {type:'num',c:'seq-continue',hard:true,q:'With 10 lamp posts, how many lights are there in all, with the gate star?',a:31,min:0,max:40,step:1,wrong:{'40':'seq-scalefirst','34':'seq-sixjumps'},hint:'One gate star, and 3 on every post.',
       why:'3 × 10 = 30 lanterns, plus the gate star: 31.'}
   ],
   more:[

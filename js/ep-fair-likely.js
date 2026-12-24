@@ -16,7 +16,7 @@ PL.word({id:'even-chance',w:'even chance',say:'EE-ven chans',room:'4.3',
 NEXT.concept({id:'lik-words',name:'Chance words',world:'fair',room:'4.3',
   sum:'We describe chance with words: impossible, unlikely, even chance, likely and certain. The more parts a colour has on the wheel, the more likely it is.',
   dinner:'A bag holds 1 red sweet and 7 green sweets. You pick one without looking. Is red unlikely or impossible?',
-  home:'Put 8 coloured counters in a bag, 6 of one colour and 2 of another. Guess the chance word, then pull one out 8 times and see.'});
+  home:'Put 8 coloured counters in a bag, 6 of one colour and 2 of another. Guess the chance word. Then pull one out, look and put it back, 8 times, and see.'});
 NEXT.concept({id:'lik-scale',name:'The chance line',world:'fair',room:'4.3',
   sum:'Chance sits on a line from 0 (impossible) to 1 (certain). Even chance is halfway, at one half. A chance is never below 0 or above 1.',
   dinner:'Where on the line from 0 to 1 would you put "even chance"? Why not at the very top?',

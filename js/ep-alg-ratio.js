@@ -48,7 +48,7 @@ NEXT.episode({
   concepts:['rat-parts','rat-scale'],words:['ratio'],
   hook:[
     {who:'narrator',say:'At the bakery counter, three bowls wait for line 2. Nibs has already tipped one extra scoop into each: 4 flour, 2 snow sugar and 3 eggs.'},
-    {who:'crumb',face:'worry',say:'A pinch of this dough, a taste, and oh dear! Too sweet! Far too sweet, my little dumplings!'},
+    {who:'crumb',face:'worry',say:'One tiny test bun, a taste, and oh dear! Too sweet! Far too sweet, my little dumplings!'},
     {who:'pip',face:'worry',say:'But we added the same to everything: one more scoop each. That is fair!'},
     {who:'nibs',face:'smug',say:'One more of each is fair. I would also like one more fish. Squawk.'},
     {who:'narrator',say:'Madame Crumb claps her hands, and flour puffs up like a tiny snowstorm. Dot taps the page: 3 scoops of flour for every 1 of sugar.'},
@@ -59,7 +59,7 @@ NEXT.episode({
     {k:'double',label:'Double it all: 6 flour, 2 sugar',icon:ART.prop('recipe-scaler')},
     {k:'plus1',label:'One more of each: 4 flour, 2 sugar',icon:ART.prop('bun'),m:'rat-addsame'},
     {k:'flour',label:'Double the flour: 6 flour, 1 sugar',icon:ART.prop('bun'),m:'rat-onlyone'}]},
-  toyTip:'Pick 1 to 4 trays, try Nibs’s way, show the parts, then press Mix and taste.',
+  toyTip:'Pick 1 to 4 trays, try Nibs’s way, show the parts, then press Bake and taste.',
   toy:function(api){
     var S=api.state;
     S.t=1;S.nibs=false;S.parts=false;S.mix=false;S.mt=0;S.tasted=false;S.nx=260;S.tgt=260;S.time=0;
@@ -82,7 +82,7 @@ NEXT.episode({
     api.stepper('Trays',1,4,1,function(v){S.t=v;reset();});
     api.toggle('Nibs’s way: one more of each',function(on){S.nibs=on;reset();});
     api.toggle('Show the parts',function(on){S.parts=on;});
-    api.button('Mix and taste ▶',function(){
+    api.button('Bake and taste ▶',function(){
       if(S.mix){snd('tap');return;}
       S.mix=true;S.mt=0;S.tasted=false;snd('whoosh');
     },'go big');
@@ -220,7 +220,7 @@ NEXT.episode({
   ],
   gadget:{id:'recipe-scaler',name:'Recipe Scaler',line:'Twice the trays, twice of everything. Nibs still wants to add one.'},
   next:{beats:[
-    {who:'narrator',say:'Two trays of dough sit ready: 6 scoops of flour, 2 of sugar and 4 eggs. Madame Crumb tastes it. Just right.'},
+    {who:'narrator',say:'Two trays of dough sit ready: 6 scoops of flour, 2 of sugar and 4 eggs. Madame Crumb bakes a tiny test bun and tastes it. Just right.'},
     {who:'crumb',face:'worry',say:'But line 3 is only a picture! A cup, a plus sign, 3 dots, an equals sign, and 10 dots. Milk, it says.'},
     {who:'pip',face:'wow',say:'A cup plus 3 makes 10? But a cup is not a number!'},
     {who:'dot',face:'happy',scene:'workshop',say:'Then we borrow some pebbles. Here at the workshop we have plenty.'}
