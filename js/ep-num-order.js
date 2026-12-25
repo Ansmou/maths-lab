@@ -5,7 +5,7 @@ PL.word({id:'order-of-operations',w:'order of operations',say:'OR-der of op-er-A
   mean:'The agreed order for the jobs in a sum: brackets first, then × and ÷, then + and −. Jobs of the same rank go from left to right.',
   ex:'The order of operations says 3 × 4 goes before the + in 2 + 3 × 4.',
   root:'An operation is a job you do to numbers, like adding or multiplying. The order tells you which job goes first.',
-  formal:'The order of operations: brackets first, then multiplication and division, then addition and subtraction, working from left to right.'});
+  formal:'The order of operations: brackets first, then powers, then multiplication and division, then addition and subtraction, working from left to right.'});
 PL.word({id:'brackets',w:'brackets',say:'BRACK-its',room:'1.6',
   mean:'Curved marks ( ) around part of a sum. They mean: do this part first.',
   ex:'In (2 + 3) × 4, the brackets say to add first.',

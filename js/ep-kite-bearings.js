@@ -6,7 +6,7 @@ PL.word({id:'bearing',w:'bearing',say:'BAIR-ing',room:'7.5',
   mean:'A way to say which direction a place is in. Face north, then turn clockwise until you face the place. The turn in degrees is the bearing, written with three figures.',
   ex:'From the kite post, the judges’ flag is a quarter turn clockwise from north, so its bearing is 090.',
   root:'A sailors’ word: the way a ship bears, or points.',
-  formal:'A three-figure bearing is an angle measured clockwise from north, from 000 to 359 degrees.'});
+  formal:'A three-figure bearing is an angle measured clockwise from north, from 000 to 360 degrees.'});
 PL.word({id:'compass-point',w:'compass point',say:'KUM-pus POINT',room:'7.5',
   mean:'One of the named directions on a compass: north, east, south and west, and the four in between, like north-east and south-west.',
   ex:'South-east sits halfway between south and east, so it is a compass point with bearing 135.',
