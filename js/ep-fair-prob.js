@@ -6,7 +6,7 @@ PL.word({id:'outcome',w:'outcome',say:'OWT-kum',room:'4.4',
   mean:'One thing that could happen. Picking a duck has two outcomes: a star, or no star.',
   ex:'The duck I lifted had no star, so "no star" was the outcome.',
   root:'From two old words that mean "come out": what comes out at the end.',
-  formal:'An outcome is one possible result of an event.'});
+  formal:'An outcome is one possible result of an experiment, such as one throw of a dice.'});
 
 NEXT.concept({id:'prb-outof',name:'Chance as "out of all"',world:'fair',room:'4.4',
   sum:'When every duck has the same chance of being picked, the chance of a star is the star ducks out of ALL the ducks: 3 out of 10, written 3/10.',
